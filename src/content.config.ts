@@ -49,6 +49,7 @@ const blog = defineCollection({
     coverAlt: z.string().optional(),
     heroTall: image().optional(),
     socialImage: image().optional(),
+    teaser: z.object({ src: z.string(), poster: image().optional() }).optional(),
     card: image().optional(),
   }),
 });

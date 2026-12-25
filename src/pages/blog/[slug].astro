@@ -29,6 +29,9 @@ const date = post.data.date.toISOString().slice(0, 10);
     {post.id === 'cmd-hero-fights-history' && <ThemeOffer client:load />}
     <article class="post-shell">
       <a class="post-back" href="/blog/">All posts</a>
+      {post.data.teaser && (
+        <video class="post-teaser" controls playsinline preload="none" poster={post.data.teaser.poster?.src} src={post.data.teaser.src}></video>
+      )}
       <div class="post-body"><Content /></div>
     </article>
   </main>
@@ -41,6 +44,7 @@ const date = post.data.date.toISOString().slice(0, 10);
     width: fit-content; padding: var(--space-2) var(--space-3); color: var(--text-accent); text-decoration: none;
     border: 1px solid var(--border-muted-strong);
   }
+  .post-teaser { display: block; width: 100%; max-width: 360px; max-height: 80vh; margin: 0 0 var(--space-5); background: #000; }
   .post-body { max-width: 70ch; display: grid; gap: var(--space-4); min-width: 0; }
   .post-body :global(p), .post-body :global(h2), .post-body :global(blockquote), .post-body :global(figure) { margin: 0; }
   .post-body :global(h2) { margin-top: var(--space-4); }

@@ -35,10 +35,11 @@ coverImage: "./media/cmd/media/cover-card.webp"
 heroImage: "./media/cmd/media/cover-hero-wide.webp"
 heroTall: "./media/cmd/media/cover-hero-tall.webp"
 socialImage: "./media/cmd/media/cover-social.webp"
-# teaser: place for the vertical teaser once it is hosted:
-# teaser:
-#   src: "/data/cmd/media/teaser.mp4"
-#   poster: "./media/cmd/media/cover-hero-tall.webp"
+# Teaser slot. teaser-standin.mp4 is a stand-in (teaser-v10, compressed) until the final cut is chosen;
+# swap the file in public/data/cmd/ or change src. Remove this block to hide the slot.
+teaser:
+  src: "/data/cmd/teaser-standin.mp4"
+  poster: "./media/cmd/media/cover-hero-tall.webp"
 ---
 
 import { CONTACT_EMAIL, CONTACT_LINKEDIN } from '../../data/game-link';

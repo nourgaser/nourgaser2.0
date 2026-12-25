@@ -58,7 +58,7 @@
 </script>
 
 {#if manifest?.backdrop}
-  {@const Backdrop = manifest.backdrop}
+  {@const Backdrop = manifest.backdrop as unknown as Component}
   <Backdrop />
 {/if}
 

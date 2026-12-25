@@ -68,6 +68,7 @@ export function closeTerminal(): void {
   ngx.terminal.open = false;
   ngx.mode = 'normal';
   persistTerminalState();
+  emit('ngxos:terminal-close');
 }
 
 // Ctrl+Backquote is the VS Code-style terminal toggle. Exported so

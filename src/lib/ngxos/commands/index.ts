@@ -8,6 +8,7 @@ import { themeCommand } from './theme';
 import { neofetchCommand } from './neofetch';
 import { exitCommand } from './exit';
 import { poweroffCommand } from './poweroff';
+import { cmdCommand } from './cmd';
 
 let registered = false;
 
@@ -27,4 +28,5 @@ export function registerBaseCommands(): void {
   registerCommand(neofetchCommand);
   registerCommand(exitCommand);
   registerCommand(poweroffCommand);
+  registerCommand(cmdCommand);
 }

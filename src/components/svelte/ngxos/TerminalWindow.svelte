@@ -12,6 +12,7 @@
     tabComplete,
     resetCompletion,
     moveCompletionSelection,
+    interruptProgram,
   } from '../../../lib/ngxos/core/shell.svelte';
   import { themes, applyThemeChoice } from '../../../lib/ngxos/effects/themes';
   import TerminalLine from './TerminalLine.svelte';
@@ -198,6 +199,7 @@
     void shellState.lines.length;
     void shellState.programPrompt;
     void shellState.completion;
+    void shellState.screen;
 
     tick().then(scrollToBottom);
   });
@@ -235,6 +237,15 @@
   }
 
   function handleInputKeydownInner(event: KeyboardEvent): void {
+    // Ctrl+C quits a running full-screen program (e.g. `cmd`), like a real terminal.
+    if (event.ctrlKey && !event.altKey && !event.metaKey && event.key.toLowerCase() === 'c' && shellState.screen) {
+      if (!window.getSelection()?.toString()) {
+        event.preventDefault();
+        interruptProgram();
+        return;
+      }
+    }
+
     if (event.key === 'Tab') {
       // Tab must never move focus off the input, whether or not there's
       // anything to complete.
@@ -409,7 +420,7 @@
         <img src={shieldUrl} alt="" aria-hidden="true" class="ngxos-terminal-brand-icon" />
         <span>ngxos</span>
       </span>
-      <span class="ngxos-terminal-breadcrumb">guest@ngxos:{cwdDisplay()}</span>
+      <span class="ngxos-terminal-breadcrumb">{shellState.screen ? 'CMD Hero Fights - Ctrl+C to quit' : `guest@ngxos:${cwdDisplay()}`}</span>
       <span class="ngxos-terminal-actions">
         <button
           type="button"
@@ -477,12 +488,18 @@
     {/if}
 
     <div class="ngxos-terminal-body" bind:this={bodyEl}>
-      {#each shellState.lines as line, index (index)}
-        <TerminalLine {line} />
-      {/each}
+      {#if shellState.screen}
+        <pre class="ngxos-game-screen">{shellState.screen.head}</pre>
+      {:else}
+        {#each shellState.lines as line, index (index)}
+          <TerminalLine {line} />
+        {/each}
+      {/if}
 
       <form class="ngxos-terminal-prompt" onsubmit={handleSubmit}>
-        <span class="ngxos-terminal-prompt-label">{promptLabel()}</span>
+        <span class="ngxos-terminal-prompt-label" class:ngxos-game-tail={!!shellState.screen}
+          >{shellState.screen ? shellState.screen.tail : promptLabel()}</span
+        >
         <input
           type="text"
           class="ngxos-terminal-input"
@@ -775,6 +792,23 @@
     color: var(--text-primary);
     white-space: nowrap;
     flex-shrink: 0;
+  }
+
+  .ngxos-game-screen {
+    margin: 0;
+    font: inherit;
+    line-height: var(--leading-base);
+    white-space: pre-wrap;
+    word-break: break-word;
+    tab-size: 8;
+    color: var(--text-primary);
+  }
+
+  .ngxos-game-tail {
+    white-space: pre-wrap;
+    word-break: break-word;
+    flex-shrink: 1;
+    tab-size: 8;
   }
 
   .ngxos-terminal-input {

@@ -60,7 +60,7 @@
           {#if playing}<path d="M6 5h4v14H6zM14 5h4v14h-4z" />{:else}<path d="M8 5v14l11-7z" />{/if}
         </svg>
       </button>
-      <input class="teaser-seek" type="range" min="0" max={duration || 1} step="0.1" value={time} oninput={seek} aria-label="Seek" />
+      <input class="teaser-seek" type="range" min="0" max={duration || 1} step="0.1" value={time} oninput={seek} aria-label="Seek" aria-valuetext={`${fmt(time)} of ${fmt(duration)}`} style:--p={`${(duration ? time / duration : 0) * 100}%`} />
       <span class="teaser-time">{fmt(time)}</span>
       <button type="button" class="teaser-btn" onclick={mute} aria-label={muted ? 'Sound on' : 'Sound off'}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -98,14 +98,19 @@
   .teaser-play svg { width: 34px; height: 34px; fill: currentColor; margin-left: 4px; }
   .teaser-bar {
     position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: var(--space-2);
-    padding: var(--space-2) var(--space-3); background: linear-gradient(transparent, rgba(20, 16, 12, 0.85)); color: #fff8e8;
+    padding: var(--space-2) var(--space-3); background: rgba(20, 16, 12, 0.88); color: #fff8e8;
   }
   .teaser-bar--idle { opacity: 0.0; pointer-events: none; }
   .teaser-btn { width: 36px; height: 36px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; border-radius: 8px; padding: 0; }
   .teaser-btn:hover { background: rgba(255, 248, 232, 0.18); }
   .teaser-btn svg { width: 22px; height: 22px; fill: currentColor; }
   .teaser-time { font-size: var(--text-xs); min-width: 2.6em; font-variant-numeric: tabular-nums; }
-  .teaser-seek { flex: 1; min-width: 0; accent-color: #facb54; height: 24px; }
+  /* Drawn like the music player's slider; the input itself keeps keyboard, touch and screen reader support. */
+  .teaser-seek { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 36px; margin: 0; background: transparent; cursor: pointer; }
+  .teaser-seek::-webkit-slider-runnable-track { box-sizing: border-box; height: 10px; border-radius: 999px; border: 2px solid #14100c; background: linear-gradient(to right, #c35d24 var(--p, 0%), #fff8e8 var(--p, 0%)); }
+  .teaser-seek::-moz-range-track { box-sizing: border-box; height: 10px; border-radius: 999px; border: 2px solid #14100c; background: linear-gradient(to right, #c35d24 var(--p, 0%), #fff8e8 var(--p, 0%)); }
+  .teaser-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 3px solid #14100c; background: #facb54; margin-top: -7px; }
+  .teaser-seek::-moz-range-thumb { width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 3px solid #14100c; background: #facb54; }
   .teaser-play:focus-visible, .teaser-btn:focus-visible, .teaser-seek:focus-visible { outline: 3px solid #facb54; outline-offset: 2px; }
   .teaser-credit { margin: 0; font-size: var(--text-xs); color: color-mix(in srgb, var(--text-primary) 62%, transparent); text-align: center; max-width: 40ch; }
   .teaser-credit a { color: inherit; text-decoration: underline; }

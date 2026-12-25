@@ -486,3 +486,7 @@ html[data-theme="cmd"] .page-hero:not(:has(.page-hero-media img:is([src*="space"
   z-index: 1;
   pointer-events: none;
 }
+
+/* On phones the gallery frame is as low as the picture: the hint would cover it. Arrows and thumbnails say the same. */
+@media (max-width: 700px) { html[data-theme="cmd"] .showcase-nav-hint { display: none; } }
+html[data-theme="cmd"] .showcase-thumb-item { border-radius: 14px; overflow: hidden; }

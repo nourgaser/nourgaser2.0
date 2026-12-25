@@ -111,6 +111,10 @@
     font-family: 'Nunito', system-ui, sans-serif;
     overflow: hidden;
   }
+  /* Theme dots first, player below, whichever mounts first. */
+  :global([data-ngx-slot="theme-dock"]) { display: flex; flex-direction: column; align-items: center; }
+  :global([data-ngx-slot="theme-dock"] > .ngx-theme-dock) { order: 0; }
+  .ngx-music-dock--slotted { order: 1; }
   /* In the footer dock: normal flow, centered, never over content. */
   .ngx-music-dock--slotted {
     position: static;

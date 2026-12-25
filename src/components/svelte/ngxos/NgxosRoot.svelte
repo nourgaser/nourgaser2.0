@@ -62,6 +62,10 @@
   <Backdrop />
 {/if}
 
+{#if manifest?.music}
+  <MusicDock />
+{/if}
+
 {#if ngx.poweredOn && ngx.terminal.open && TerminalWindowComponent}
   <TerminalWindowComponent />
 {/if}
@@ -70,9 +74,6 @@
   <HelpOverlay />
   <StatusHint />
   <ThemeDock />
-  {#if manifest?.music}
-    <MusicDock />
-  {/if}
 {/if}
 
 {#if ngx.poweredOn && ngx.mode === 'hints'}

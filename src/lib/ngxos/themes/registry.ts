@@ -19,7 +19,8 @@ export interface ThemeManifest {
   /** Tracks for the footer player and the `music` command. */
   music?: { tracks: ThemeTrack[] };
   /** A decorative layer drawn behind the page while the theme is active. */
-  backdrop?: Component;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  backdrop?: Component<any>;
   /** Extra terminal commands that exist while the theme is registered. */
   commands?: CommandModule[];
 }

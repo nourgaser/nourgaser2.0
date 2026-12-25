@@ -12,13 +12,13 @@
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 700; font-display: swap; src: url('/themes/cmd/nunito-700.woff2') format('woff2'); }
 
 [data-theme="cmd"] {
-  --bg-page:                #17163c;
+  --bg-page:                #1b1838;
   --bg-nav:                 #fff8e8;
   --bg-terminal:            #fff8e8;
   --bg-terminal-header:     #eccc9b;
   --bg-terminal-statusbar:  #fff8e8;
-  --bg-button:              #28296a;
-  --surface-panel:          rgba(23, 22, 60, 0.82);
+  --bg-button:              #28234c;
+  --surface-panel:          rgba(27, 24, 56, 0.82);
 
   --border-button:          #14100c;
   --border-terminal:        #14100c;
@@ -29,15 +29,15 @@
   --text-primary:           #fff8e8;
   --text-accent:            #facb54;
   --text-accent-2:          #f0a35a;
-  --text-dimmed:            #b0b2d8;
+  --text-dimmed:            #b6b1cf;
   --button-muted-bg:        #c35d24;
   --button-muted-border:    #14100c;
   --button-muted-hover:     #d46a2e;
 
-  --portfolio-gallery-bg:         #1f1f52;
+  --portfolio-gallery-bg:         #211d40;
   --portfolio-gallery-border:     #eccc9b;
   --portfolio-gallery-tab-active: #fff8e8;
-  --portfolio-gallery-tab-muted:  #28296a;
+  --portfolio-gallery-tab-muted:  #28234c;
 
   --shadow-terminal:        0 5px 0 #14100c;
   --glow-accent:            none;
@@ -59,7 +59,7 @@
 
 /* The gradient sits on <html> (the canvas), so the snow layer at z-index -1 shows above it
    and below the page. */
-html[data-theme="cmd"] { background: linear-gradient(#17163c 0%, #28296a 55%, #3c3e84 100%); }
+html[data-theme="cmd"] { background: linear-gradient(#1b1838 0%, #28234c 55%, #38305f 100%); }
 [data-theme="cmd"] body {
   background: transparent;
   font-family: 'Nunito', system-ui, sans-serif;
@@ -127,7 +127,7 @@ html[data-theme="cmd"] .page-hero-scroll-indicator {
   font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif;
 }
 html[data-theme="cmd"] .page-hero-cta { background: #facb54; color: #2b2118; }
-html[data-theme="cmd"] .page-hero-scroll-indicator { background: #28296a; color: #fff8e8; }
+html[data-theme="cmd"] .page-hero-scroll-indicator { background: #28234c; color: #fff8e8; }
 
 /* Cards: parchment with ink outline, a gold inlay line just inside it, small
    gold corner studs and faint paper grain; a slow warm glint travels along the
@@ -278,7 +278,7 @@ html[data-theme="cmd"] .page-hero-media:has(img:is([src*="space"], [src*="statue
     radial-gradient(1.5px 1.5px at 63% 22%, #fff8e8, transparent 60%),
     radial-gradient(2px 2px at 78% 12%, #fff3c4, transparent 60%),
     radial-gradient(1.5px 1.5px at 91% 34%, #fff8e8, transparent 60%),
-    linear-gradient(#17163c 0%, #28296a 45%, #5b4a96 80%, #7e6cb6 100%);
+    linear-gradient(#1b1838 0%, #28234c 45%, #40376a 80%, #4f4b81 100%);
 }
 html[data-theme="cmd"] .page-hero-media:has(img:is([src*="space"], [src*="statue"], [src*="control_room"], [src*="galaxy"], [src*="sunset"], [src*="sword"])) picture,
 html[data-theme="cmd"] .page-hero-media:has(img:is([src*="space"], [src*="statue"], [src*="control_room"], [src*="galaxy"], [src*="sunset"], [src*="sword"])) img { display: none; }
@@ -340,13 +340,13 @@ html[data-theme="cmd"] .featured-game-cta {
 html[data-theme="cmd"] .site-header { background-image: none !important; background-color: #fff8e8 !important; border-radius: 0; border-width: 0 0 3px 0 !important; box-shadow: 0 3px 0 rgba(20, 16, 12, 0.35) !important; }
 /* The game page gallery keeps the dark purple look: its overlays mix in --bg-nav, which is cream here */
 html[data-theme="cmd"] .project-showcase {
-  --bg-nav: #17163c;
+  --bg-nav: #1b1838;
   --text-primary: #fff8e8; --text-accent: #facb54; --text-accent-2: #eccc9b; --text-dimmed: #c9bfd9;
   color: #fff8e8;
 }
-html[data-theme="cmd"] .project-showcase .showcase-thumb-button { background: #17163c; border-color: #eccc9b; box-shadow: none; border-width: 2px; border-radius: 8px; padding: 0; }
+html[data-theme="cmd"] .project-showcase .showcase-thumb-button { background: #1b1838; border-color: #eccc9b; box-shadow: none; border-width: 2px; border-radius: 8px; padding: 0; }
 html[data-theme="cmd"] .project-showcase .showcase-thumb-button--selected { border-color: #facb54; box-shadow: 0 0 0 2px #facb54; }
-html[data-theme="cmd"] .project-showcase .showcase-nav { background: rgba(23, 22, 60, 0.8); color: #fff8e8; border: 2px solid #eccc9b; box-shadow: none; border-radius: 12px; }
+html[data-theme="cmd"] .project-showcase .showcase-nav { background: rgba(27, 24, 56, 0.8); color: #fff8e8; border: 2px solid #eccc9b; box-shadow: none; border-radius: 12px; }
 /* List cards on the blog page: always parchment with ink text */
 html[data-theme="cmd"] .blog-list a { background: #faf0e1 !important; color: #2b2118 !important; }
 html[data-theme="cmd"] .blog-list a time { color: #9e461a; }

@@ -27,9 +27,24 @@ import { resumePageContent } from '../data/pages/resume';
 
     <section class="resume-shell resume-preview" data-ngx-section="resume-preview" data-ngx-label="Resume Preview" data-ngx-frame>
       <iframe src={resumePageContent.resumeFile} title={resumePageContent.previewTitle}></iframe>
+      <div class="resume-fallback">
+        <p class="resume-fallback-name">{resumePageContent.resumeFile.split('/').pop()}</p>
+        <p class="resume-fallback-links">
+          <a href={resumePageContent.resumeFile} target="_blank" rel="noopener">Open resume</a>
+          <a href={resumePageContent.resumeFile} download>Download</a>
+        </p>
+      </div>
     </section>
   </main>
 </MainLayout>
+
+<script>
+  // Browsers that can't show a PDF inline (most phones) get a tidy panel instead of an empty grey frame.
+  // Only the game's theme styles it; elsewhere nothing changes.
+  if (navigator.pdfViewerEnabled === false) {
+    document.querySelector('.resume-preview')?.setAttribute('data-no-pdf', '');
+  }
+</script>
 
 <style>
   .resume-page {
@@ -58,6 +73,8 @@ import { resumePageContent } from '../data/pages/resume';
     border: 1px solid color-mix(in srgb, var(--text-accent) 32%, transparent);
     padding: var(--space-2) var(--space-4);
   }
+
+  .resume-fallback { display: none; }
 
   .resume-preview iframe {
     width: 100%;

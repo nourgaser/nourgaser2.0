@@ -369,6 +369,8 @@ html[data-theme="cmd"] .about-box-media { min-height: 0 !important; }
 html[data-theme="cmd"] .about-box-content a,
 html[data-theme="cmd"] .about-business-links a,
 html[data-theme="cmd"] .post-back,
+html[data-theme="cmd"] .resume-actions a,
+html[data-theme="cmd"] .resume-fallback-links a,
 html[data-theme="cmd"] .project-back-link {
   display: inline-block;
   background: #facb54 !important;
@@ -397,3 +399,90 @@ html[data-theme="cmd"] .games-section { overflow: hidden; }
 .look-switch-slot { display: none; }
 html[data-season] .look-switch-slot { display: flex; justify-content: center; min-height: 44px; margin: var(--space-3) 0; }
 html[data-theme="cmd"] .look-switch { color: #fff8e8; }
+
+/* Round 4: project pages, resume, and no square corners */
+/* Previous / current / next picker: one rounded piece, current project clear but calm */
+html[data-theme="cmd"] .showcase-tabs,
+html[data-theme="cmd"] .showcase-shell {
+  border: 3px solid #eccc9b !important;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 0 #14100c;
+}
+html[data-theme="cmd"] .showcase-tabs { background: #211d40 !important; }
+html[data-theme="cmd"] .showcase-tab { border-color: rgba(236, 204, 155, 0.35) !important; }
+html[data-theme="cmd"] .showcase-tab--muted { background: #211d40 !important; color: #fff8e8; }
+html[data-theme="cmd"] .showcase-tab--active {
+  background: #38305f !important;
+  color: #fff8e8 !important;
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 #e0b246;
+}
+html[data-theme="cmd"] .showcase-shell { background: #1b1838 !important; }
+html[data-theme="cmd"] .showcase-hero,
+html[data-theme="cmd"] .showcase-strip { border-color: rgba(236, 204, 155, 0.35) !important; }
+html[data-theme="cmd"] .showcase-nav-hint { border-radius: 10px; border-color: #eccc9b; background: rgba(27, 24, 56, 0.85); }
+html[data-theme="cmd"] .showcase-nav-hint kbd { border-radius: 6px; }
+html[data-theme="cmd"] .showcase-thumb-tag { border-radius: 6px; }
+html[data-theme="cmd"] .showcase-thumb-button { overflow: hidden; }
+html[data-theme="cmd"] .showcase-meta { gap: 12px; padding: 12px; background: transparent !important; }
+html[data-theme="cmd"] .showcase-meta-block {
+  border: 2px solid #eccc9b !important;
+  border-radius: 12px;
+  background: #211d40;
+  box-shadow: inset 0 0 0 3px #211d40, inset 0 0 0 5px rgba(224, 178, 70, 0.7);
+}
+@media (max-width: 860px) {
+  /* The frame follows the picture's shape on phones, and stays the same size when swiping */
+  html[data-theme="cmd"] .showcase-hero { height: auto !important; min-height: 0 !important; aspect-ratio: 16 / 10; }
+}
+
+/* "All projects": clip inner backgrounds to the rounded frame, closed and open */
+html[data-theme="cmd"] .project-nav-mobile,
+html[data-theme="cmd"] .project-nav-desktop { overflow: hidden; }
+html[data-theme="cmd"] .project-nav-summary,
+html[data-theme="cmd"] .project-nav-mobile .project-nav-body { background: transparent !important; }
+html[data-theme="cmd"] .project-nav-item--active { border-radius: 8px; }
+
+/* Resume: PDF frame clipped inside the rounded card; own panel where the browser can't show PDFs inline */
+html[data-theme="cmd"] .resume-preview { overflow: hidden; padding: 0; }
+html[data-theme="cmd"] .resume-preview iframe { display: block; border: 0 !important; border-radius: 11px; background: #faf0e1; }
+html[data-theme="cmd"] .resume-preview[data-no-pdf] iframe { display: none; }
+html[data-theme="cmd"] .resume-preview[data-no-pdf] .resume-fallback {
+  display: grid; justify-items: center; gap: 14px; padding: 40px 20px;
+}
+html[data-theme="cmd"] .resume-fallback-name { margin: 0; font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif; font-size: 1.5rem; }
+html[data-theme="cmd"] .resume-fallback-links { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+/* Round 4b: remaining square corners found by the corner scan */
+html[data-theme="cmd"] .site-nav-menu[open] .site-nav-links-mobile { border: 3px solid #14100c; border-top: 0; border-radius: 0 0 14px 14px; }
+html[data-theme="cmd"] .about-box-media,
+html[data-theme="cmd"] .portfolio-card-media,
+html[data-theme="cmd"] .game-card__media { border-radius: 10px; overflow: hidden; }
+html[data-theme="cmd"] .portfolio-tags li { border-radius: 8px; }
+html[data-theme="cmd"] .business-cta-links a,
+html[data-theme="cmd"] .not-found-links a {
+  display: inline-block;
+  background: #facb54 !important;
+  color: #2b2118 !important;
+  border: 3px solid #14100c !important;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #14100c;
+  padding: 6px 14px;
+  text-decoration: none;
+  font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif;
+  font-size: 1.05rem;
+}
+html[data-theme="cmd"] .games-panel { border-radius: 0 0 11px 11px; }
+html[data-theme="cmd"] .term { border-radius: 12px; overflow: hidden; }
+
+/* Heroes with real pictures (project pages): the strip below the text melts into the night */
+html[data-theme="cmd"] .page-hero:not(:has(.page-hero-media img:is([src*="space"], [src*="statue"], [src*="control_room"], [src*="galaxy"], [src*="sunset"], [src*="sword"])))::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 56px;
+  background: linear-gradient(rgba(27, 24, 56, 0), #1b1838);
+  z-index: 1;
+  pointer-events: none;
+}

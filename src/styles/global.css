@@ -186,6 +186,13 @@ main {
   display: block;
 }
 
+.ngx-power-button {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
 .ngx-power-button:hover,
 .ngx-power-button:focus-visible {
   filter: brightness(1.4);

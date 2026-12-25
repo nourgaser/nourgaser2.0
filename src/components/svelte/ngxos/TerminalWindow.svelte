@@ -40,6 +40,10 @@
   // functions (not `$derived`) since they're read directly in the template
   // on every render, which is all a `$derived` would do anyway here.
   function positionStyle(): string {
+    if (keyboardBox) {
+      return 'right: 8px; left: auto;';
+    }
+
     if (ngx.terminal.x === null || ngx.terminal.y === null) {
       return '';
     }
@@ -49,6 +53,10 @@
 
   function sizeStyle(): string {
     let style = '';
+
+    if (keyboardBox) {
+      return `top: ${keyboardBox.top}px; height: ${keyboardBox.height}px; max-height: ${keyboardBox.height}px;`;
+    }
 
     if (ngx.terminal.width !== null) {
       style += `width: ${ngx.terminal.width}px; `;
@@ -64,9 +72,28 @@
   // Stored position/size may be stale (or simply absent) relative to the
   // current viewport — e.g. the browser window was resized since the last
   // visit. Clamp once on mount so a restored window is never off-screen.
+  // On-screen keyboard: keep the window inside the visual viewport so the
+  // prompt never ends up behind the keyboard.
+  let keyboardBox = $state<{ top: number; height: number } | null>(null);
+
   onMount(() => {
+    const vv = window.visualViewport;
+    const sync = () => {
+      if (vv && vv.height < window.innerHeight * 0.8) {
+        keyboardBox = { top: vv.offsetTop + 8, height: vv.height - 16 };
+      } else {
+        keyboardBox = null;
+      }
+    };
+    sync();
+    vv?.addEventListener('resize', sync);
+    vv?.addEventListener('scroll', sync);
+
     if (!terminalEl) {
-      return;
+      return () => {
+        vv?.removeEventListener('resize', sync);
+        vv?.removeEventListener('scroll', sync);
+      };
     }
 
     const rect = terminalEl.getBoundingClientRect();
@@ -78,6 +105,11 @@
     if (ngx.terminal.y !== null) {
       ngx.terminal.y = clamp(ngx.terminal.y, 0, Math.max(0, window.innerHeight - rect.height));
     }
+
+    return () => {
+      vv?.removeEventListener('resize', sync);
+      vv?.removeEventListener('scroll', sync);
+    };
   });
 
   // --- Drag (title bar) ---------------------------------------------------
@@ -420,7 +452,7 @@
         <img src={shieldUrl} alt="" aria-hidden="true" class="ngxos-terminal-brand-icon" />
         <span>ngxos</span>
       </span>
-      <span class="ngxos-terminal-breadcrumb">{shellState.screen ? 'CMD Hero Fights - Ctrl+C to quit' : `guest@ngxos:${cwdDisplay()}`}</span>
+      <span class="ngxos-terminal-breadcrumb">{shellState.screen ? 'CMD Hero Fights - Ctrl+C or /quit' : `guest@ngxos:${cwdDisplay()}`}</span>
       <span class="ngxos-terminal-actions">
         <button
           type="button"
@@ -823,7 +855,10 @@
     caret-color: var(--text-accent);
   }
 
-  @media (max-width: 768px), (pointer: coarse) {
+  /* Decided by room, not by input device: tablets (touch, with or without a
+     keyboard/mouse, any desktop-mode user agent) get the terminal; phones
+     (narrow, or landscape with little height) do not. */
+  @media (max-width: 699px), (max-height: 449px) {
     .ngxos-terminal {
       display: none;
     }

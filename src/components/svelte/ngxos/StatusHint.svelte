@@ -6,8 +6,17 @@
   // dismissal state (localStorage) can be checked in `onMount`.
   let dismissed = $state(true);
 
+  // A key press proves a keyboard exists (touch tablets with a keyboard show the hint).
+  let keyed = $state(false);
+
   onMount(() => {
     dismissed = getItem('ngx.statushint') === 'dismissed';
+    const onKey = () => {
+      keyed = true;
+      window.removeEventListener('keydown', onKey);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   });
 
   function dismiss(): void {
@@ -17,7 +26,7 @@
 </script>
 
 {#if !dismissed}
-  <div class="ngx-status-hint" data-ngx-ui>
+  <div class="ngx-status-hint" class:ngx-status-hint--keyed={keyed} data-ngx-ui>
     <span>? keys &middot; ctrl+` terminal</span>
     <button type="button" class="ngx-status-hint-close" aria-label="Dismiss hint" onclick={dismiss}>&times;</button>
   </div>
@@ -51,7 +60,13 @@
   /* The hints it advertises (keyboard shortcuts, the terminal toggle) are
      desktop-only — the terminal itself is hidden under this same condition
      — so the hint is just noise on mobile/coarse pointers. */
-  @media (max-width: 768px), (pointer: coarse) {
+  @media (pointer: coarse) {
+    .ngx-status-hint:not(.ngx-status-hint--keyed) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 699px), (max-height: 449px) {
     .ngx-status-hint {
       display: none;
     }

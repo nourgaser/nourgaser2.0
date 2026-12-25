@@ -75,7 +75,7 @@ export function closeTerminal(): void {
 // `navigation/keybinds.ts` can recognize the same chord once ngxos is
 // powered on, without duplicating the modifier logic.
 export function isTerminalToggleChord(event: KeyboardEvent): boolean {
-  return event.ctrlKey && event.code === 'Backquote' && !event.altKey && !event.metaKey && !event.shiftKey;
+  return event.ctrlKey && (event.code === 'Backquote' || event.key === '`') && !event.altKey && !event.metaKey && !event.shiftKey;
 }
 
 // Always-on ignition listener (installed once in `boot()`, never removed):
@@ -108,7 +108,54 @@ function handleClick(event: MouseEvent): void {
   }
 
   if (target.closest('[data-ngx-command="power"]')) {
+    // A long press just opened the terminal; don't also toggle power.
+    if (Date.now() < suppressPowerClickUntil) {
+      return;
+    }
+
     togglePower();
+  }
+}
+
+// Touch-friendly way in: press and hold the footer shield to power on and open
+// the terminal (tablets often have no backtick key, or the system swallows
+// Ctrl+`). A quick tap still toggles power as before.
+const LONG_PRESS_MS = 600;
+let suppressPowerClickUntil = 0;
+let longPressTimer: ReturnType<typeof setTimeout> | null = null;
+
+function cancelLongPress(): void {
+  if (longPressTimer !== null) {
+    clearTimeout(longPressTimer);
+    longPressTimer = null;
+  }
+}
+
+function handlePointerDown(event: PointerEvent): void {
+  const target = event.target;
+
+  if (!(target instanceof Element) || !target.closest('[data-ngx-command="power"]')) {
+    return;
+  }
+
+  cancelLongPress();
+  longPressTimer = setTimeout(() => {
+    longPressTimer = null;
+    suppressPowerClickUntil = Date.now() + 1000;
+
+    if (!ngx.poweredOn) {
+      powerOn();
+    }
+
+    openTerminal();
+  }, LONG_PRESS_MS);
+}
+
+function handleContextMenu(event: Event): void {
+  const target = event.target;
+
+  if (target instanceof Element && target.closest('[data-ngx-command="power"]')) {
+    event.preventDefault();
   }
 }
 
@@ -191,6 +238,10 @@ export function boot(): void {
 
     window.addEventListener('keydown', handleKeydown);
     window.addEventListener('click', handleClick);
+    window.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('pointerup', cancelLongPress);
+    window.addEventListener('pointercancel', cancelLongPress);
+    window.addEventListener('contextmenu', handleContextMenu);
     window.addEventListener('pageshow', syncFromStorage);
 
     const powerButton = document.querySelector('[data-ngx-command="power"]');

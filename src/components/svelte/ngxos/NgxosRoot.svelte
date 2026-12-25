@@ -11,6 +11,7 @@
   import HelpOverlay from './HelpOverlay.svelte';
   import StatusHint from './StatusHint.svelte';
   import ThemeDock from './ThemeDock.svelte';
+  import MusicDock from './MusicDock.svelte';
 
   let { projectSlugs = [] }: { projectSlugs?: string[] } = $props();
 
@@ -61,6 +62,9 @@
   <HelpOverlay />
   <StatusHint />
   <ThemeDock />
+  {#if ngx.theme === 'cmd'}
+    <MusicDock />
+  {/if}
 {/if}
 
 {#if ngx.poweredOn && ngx.mode === 'hints'}

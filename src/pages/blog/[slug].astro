@@ -57,10 +57,9 @@ const date = post.data.date.toISOString().slice(0, 10);
   .post-body :global(em) { color: color-mix(in srgb, var(--text-primary) 70%, transparent); }
   @media (min-width: 721px) {
     .post-body { font-size: 1.125rem; line-height: 1.65; }
-    .post-body :global(.cmp) {
-      width: min(58rem, 100vw - 4rem);
-      justify-self: center;
-    }
+    /* Give the boards a little extra space beyond the text, clear of the timeline. */
+    .post-body :global(.era-body) { grid-template-columns: minmax(0, 1fr); }
+    .post-body :global(.cmp) { margin-right: clamp(-4rem, 24.5rem - 50vw, 0px); }
   }
   @media (max-width: 960px) { .post-page :global(.page-hero-inner), .post-shell { width: var(--content-shell-width-mobile); } }
 </style>

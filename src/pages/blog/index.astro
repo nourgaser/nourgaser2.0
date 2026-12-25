@@ -47,7 +47,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
     background: var(--surface-panel); border: 1px solid var(--border-muted-strong);
     color: var(--text-primary); text-decoration: none;
   }
-  @media (hover: hover) { .blog-list a:hover { border-color: color-mix(in srgb, var(--text-accent) 55%, transparent); } }
+  @media (hover: hover) and (pointer: fine) { .blog-list a:hover { border-color: color-mix(in srgb, var(--text-accent) 55%, transparent); } }
   .blog-copy { display: grid; gap: var(--space-2); min-width: 0; }
   .blog-copy strong { font-size: var(--text-xl); line-height: 1.2; }
   .blog-list :global(picture) { flex: 0 0 36%; }

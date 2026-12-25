@@ -6,7 +6,7 @@ import FeaturedGame from '../../components/astro/FeaturedGame.astro';
 import PageHero from '../../components/astro/PageHero.astro';
 import { portfolioCategoryMeta, portfolioCategoryOrder, portfolioPageContent } from '../../data/pages/portfolio';
 
-const visibleTagCount = 3;
+const visibleTagCount = 2;
 const projects = (await getCollection('projects')).sort((left, right) => {
   const leftOrder = left.data.order ?? Number.MAX_SAFE_INTEGER;
   const rightOrder = right.data.order ?? Number.MAX_SAFE_INTEGER;

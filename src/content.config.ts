@@ -32,6 +32,10 @@ const projects = defineCollection({
       isVideo: z.boolean().default(false),
     })).default([]),
     coverImage: image().optional(),
+    heroImage: image().optional(),
+    heroTall: image().optional(),
+    socialImage: image().optional(),
+    teaser: z.object({ src: z.string(), poster: image().optional() }).optional(),
   }),
 });
 
@@ -43,6 +47,9 @@ const blog = defineCollection({
     date: z.coerce.date(),
     cover: image(),
     coverAlt: z.string().optional(),
+    heroTall: image().optional(),
+    socialImage: image().optional(),
+    card: image().optional(),
   }),
 });
 

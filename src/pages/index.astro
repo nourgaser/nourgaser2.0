@@ -1,4 +1,5 @@
 ---
+import FeaturedGame from "../components/astro/FeaturedGame.astro";
 import PageHero from "../components/astro/PageHero.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 import { heroImages } from "../data/image-assets";
@@ -63,10 +64,14 @@ const homeSections = [
       ctaLabel="Explore sections"
       sectionId="home-intro"
       sectionLabel="Home Intro"
+      featuredHref="/portfolio/cmd-hero-fights/"
+      featuredLabel="Featured: CMD Hero Fights"
       copyWidth="min(640px, 100%)"
       descriptionMaxWidth="52ch"
       mobileImagePosition="62% center"
     />
+
+    <FeaturedGame />
 
     <section
       id="site-map"

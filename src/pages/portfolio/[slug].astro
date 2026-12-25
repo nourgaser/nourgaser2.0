@@ -5,6 +5,7 @@ import PageHero from '../../components/astro/PageHero.astro';
 import ProjectShowcaseGallery from '../../components/astro/ProjectShowcaseGallery.astro';
 import ProjectNav from '../../components/astro/ProjectNav.astro';
 import PortfolioProjectEnhancer from '../../components/svelte/PortfolioProjectEnhancer.svelte';
+import { GAME_URL, GAME_LINK_PUBLIC } from '../../data/game-link';
 import { heroImages } from '../../data/image-assets';
 import { portfolioCategoryLabels, portfolioCategoryOrder } from '../../data/pages/portfolio';
 
@@ -19,6 +20,8 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+const isGame = project.id === 'cmd-hero-fights';
+const projectLinks = isGame && GAME_LINK_PUBLIC ? { ...project.data.links, live: GAME_URL } : project.data.links;
 
 const orderedProjects = (await getCollection('projects')).sort((left, right) => {
   const leftOrder = left.data.order ?? Number.MAX_SAFE_INTEGER;
@@ -55,7 +58,7 @@ const navGroups = portfolioCategoryOrder
 <MainLayout
   title={project.data.title}
   description={project.data.description ?? project.data.summary}
-  ogImage={project.data.coverImage ?? heroImages.space3}
+  ogImage={project.data.socialImage ?? project.data.coverImage ?? heroImages.space3}
   ogType="article"
 >
   <main class="project-page" data-project-page="true" data-ngx-section="portfolio-detail" data-ngx-label={project.data.title} data-ngx-focusable="true" data-ngx-route={`/portfolio/${project.id}`}>
@@ -63,7 +66,8 @@ const navGroups = portfolioCategoryOrder
       kicker={project.data.status}
       title={project.data.title}
       description={project.data.summary}
-      image={project.data.coverImage ?? heroImages.space3}
+      image={project.data.heroImage ?? project.data.coverImage ?? heroImages.space3}
+      mobileImage={project.data.heroTall}
       sectionId="project-hero"
       sectionLabel="Project Hero"
       ctaHref="#project-showcase"
@@ -93,12 +97,27 @@ const navGroups = portfolioCategoryOrder
                   title={project.data.title}
                   media={project.data.media}
                   tags={project.data.tags}
-                  links={project.data.links}
+                  links={projectLinks}
+                  liveNote={isGame && !GAME_LINK_PUBLIC ? 'Closed beta for now.' : undefined}
                   previousTitle={previousProject?.data.title}
                   previousSlug={previousProject?.id}
                   nextTitle={nextProject?.data.title}
                   nextSlug={nextProject?.id}
                 />
+              </section>
+            )
+          }
+
+          {
+            project.data.teaser && (
+              <section id="project-teaser" class="project-teaser" aria-label="Teaser">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster={project.data.teaser.poster?.src}
+                  src={project.data.teaser.src}
+                ></video>
               </section>
             )
           }
@@ -195,6 +214,8 @@ const navGroups = portfolioCategoryOrder
     gap: var(--space-4);
     max-width: 70ch;
   }
+
+  .project-teaser video { display: block; width: 100%; max-width: 420px; max-height: 80vh; margin: 0 auto; border: 1px solid var(--border-muted-strong); background: #000; }
 
   .project-content :global(p) {
     margin: 0;

@@ -10,6 +10,7 @@ interface Props {
   media: ProjectMediaItem[];
   tags: string[];
   links?: ProjectLinks;
+  liveNote?: string;
   previousTitle?: string;
   previousSlug?: string;
   nextTitle?: string;
@@ -21,6 +22,7 @@ const {
   media,
   tags,
   links,
+  liveNote,
   previousTitle,
   previousSlug,
   nextTitle,
@@ -170,7 +172,7 @@ const liveLinks = [links?.live].filter((value): value is string => Boolean(value
                 <a href={url} target="_blank" rel="noreferrer">{url}</a>
               </p>
             ))
-            : <p>No public demo.</p>
+            : <p>{liveNote ?? 'No public demo.'}</p>
         }
       </section>
     </div>

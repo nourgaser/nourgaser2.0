@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
+import FeaturedGame from '../../components/astro/FeaturedGame.astro';
 import PageHero from '../../components/astro/PageHero.astro';
 import { portfolioCategoryMeta, portfolioCategoryOrder, portfolioPageContent } from '../../data/pages/portfolio';
 
@@ -33,7 +34,11 @@ const groupedProjects = portfolioCategoryOrder
       image={portfolioPageContent.hero.image}
       sectionId={portfolioPageContent.hero.sectionId}
       sectionLabel={portfolioPageContent.hero.sectionLabel}
+      featuredHref="/portfolio/cmd-hero-fights/"
+      featuredLabel="Featured: CMD Hero Fights"
     />
+
+    <FeaturedGame />
 
     {
       groupedProjects.map((entry) => (

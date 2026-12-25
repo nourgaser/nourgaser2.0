@@ -13,13 +13,14 @@ const { Content } = await render(post);
 const date = post.data.date.toISOString().slice(0, 10);
 ---
 
-<MainLayout title={post.data.title} description={post.data.summary} ogImage={post.data.cover} ogType="article">
+<MainLayout title={post.data.title} description={post.data.summary} ogImage={post.data.socialImage ?? post.data.cover} ogType="article">
   <main class="post-page" data-ngx-section="blog-post" data-ngx-label={post.data.title} data-ngx-route={`/blog/${post.id}`}>
     <PageHero
       kicker={date}
       title={post.data.title}
       description={post.data.summary}
       image={post.data.cover}
+      mobileImage={post.data.heroTall}
       imageAlt={post.data.coverAlt}
       sectionId="post-hero"
       sectionLabel="Post Hero"

@@ -1,0 +1,56 @@
+---
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
+
+const game = await getEntry('projects', 'cmd-hero-fights');
+---
+
+{game && game.data.coverImage && (
+  <section class="featured-game" aria-label="Featured project" data-ngx-section="featured-game" data-ngx-label="Featured project">
+    <a class="featured-game-card" href={`/portfolio/${game.id}/`}>
+      <Picture
+        class="featured-game-art"
+        src={game.data.coverImage}
+        alt=""
+        formats={['avif', 'webp']}
+        width={640}
+        height={400}
+        sizes="(min-width: 720px) 320px, 90vw"
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="featured-game-copy">
+        <span class="featured-game-kicker">Featured project, demo</span>
+        <span class="featured-game-title">{game.data.title}</span>
+        <span class="featured-game-text">A tactical card game with its own rules engine and boss campaigns. The demo is in closed beta.</span>
+        <span class="featured-game-cta">See the project</span>
+      </span>
+    </a>
+  </section>
+)}
+
+<style>
+  .featured-game { width: var(--content-shell-width-desktop); margin: var(--space-8) auto; }
+  .featured-game-card {
+    display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: var(--space-5); align-items: center;
+    padding: var(--space-4); text-decoration: none; color: var(--text-primary);
+    background: linear-gradient(135deg, rgba(240, 192, 74, 0.14), rgba(8, 13, 23, 0.85) 55%);
+    border: 1px solid #f0c04a; box-shadow: 0 0 0 1px rgba(240, 192, 74, 0.25), 0 0 28px rgba(240, 192, 74, 0.18);
+  }
+  .featured-game-card:hover, .featured-game-card:focus-visible { box-shadow: 0 0 0 1px #f0c04a, 0 0 36px rgba(240, 192, 74, 0.35); }
+  .featured-game-card:focus-visible { outline: 2px solid #fff3c4; outline-offset: 3px; }
+  .featured-game-card :global(.featured-game-art) { width: 100%; height: auto; display: block; border: 1px solid rgba(240, 192, 74, 0.6); }
+  .featured-game-copy { display: grid; gap: var(--space-2); }
+  .featured-game-kicker { color: #f0c04a; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8em; }
+  .featured-game-title { font-size: 1.8em; font-weight: 700; }
+  .featured-game-text { max-width: 56ch; color: color-mix(in srgb, var(--text-primary) 82%, transparent); }
+  .featured-game-cta {
+    width: fit-content; margin-top: var(--space-2); padding: var(--space-2) var(--space-4);
+    background: #f0c04a; color: #1b1405; font-weight: 700;
+  }
+  .featured-game-card:hover .featured-game-cta { background: #ffd978; }
+  @media (max-width: 720px) {
+    .featured-game { width: var(--content-shell-width-mobile); }
+    .featured-game-card { grid-template-columns: 1fr; }
+  }
+</style>

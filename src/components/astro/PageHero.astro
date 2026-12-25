@@ -7,9 +7,12 @@ interface Props {
   title?: string;
   description?: string;
   image: ImageMetadata;
+  mobileImage?: ImageMetadata;
   imageAlt?: string;
   ctaHref?: string;
   ctaLabel?: string;
+  featuredHref?: string;
+  featuredLabel?: string;
   sectionId?: string;
   sectionLabel?: string;
   className?: string;
@@ -23,9 +26,12 @@ const {
   title,
   description,
   image,
+  mobileImage,
   imageAlt,
   ctaHref,
   ctaLabel,
+  featuredHref,
+  featuredLabel,
   sectionId,
   sectionLabel,
   className,
@@ -53,6 +59,7 @@ const heroStyle = [
 >
   <div class="page-hero-media" aria-hidden="true">
     <Picture
+      class={mobileImage ? "page-hero-img-desktop" : undefined}
       src={image}
       alt={imageAlt ?? `${title ?? kicker} hero image`}
       formats={["avif", "webp"]}
@@ -62,6 +69,17 @@ const heroStyle = [
       decoding="async"
       fetchpriority="high"
     />
+    {mobileImage && (    <Picture
+      class="page-hero-img-mobile"
+      src={mobileImage}
+      alt={imageAlt ?? `${title ?? kicker} hero image`}
+      formats={["avif", "webp"]}
+      widths={[480, 720, 1080]}
+      sizes="100vw"
+      loading="lazy"
+      decoding="async"
+      fetchpriority="low"
+    />)}
   </div>
   <div class="page-hero-inner">
     <div class="page-hero-copy">
@@ -73,6 +91,13 @@ const heroStyle = [
           shouldRenderCta && (
             <a class="page-hero-cta" href={ctaHref}>
               {ctaLabel}
+            </a>
+          )
+        }
+        {
+          featuredHref && featuredLabel && (
+            <a class="page-hero-featured" href={featuredHref}>
+              {featuredLabel}
             </a>
           )
         }
@@ -164,6 +189,20 @@ const heroStyle = [
     object-fit: cover;
     object-position: center;
   }
+
+  .page-hero-media :global(.page-hero-img-mobile) { display: none; }
+  @media (max-width: 720px) {
+    .page-hero-media :global(.page-hero-img-desktop) { display: none; }
+    .page-hero-media :global(.page-hero-img-mobile) { display: block; }
+  }
+
+  .page-hero-featured {
+    display: inline-flex; align-items: center; padding: var(--space-2) var(--space-4);
+    background: #f0c04a; color: #1b1405; font-weight: 700; text-decoration: none;
+    border: 1px solid #fff3c4; box-shadow: 0 0 18px rgba(240, 192, 74, 0.4);
+  }
+  .page-hero-featured:hover { background: #ffd978; }
+  .page-hero-featured:focus-visible { outline: 2px solid #fff3c4; outline-offset: 3px; }
 
   .page-hero-inner {
     position: relative;

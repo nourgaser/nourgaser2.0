@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
 import MainLayout from '../../layouts/MainLayout.astro';
 import PageHero from '../../components/astro/PageHero.astro';
 import { heroImages } from '../../data/image-assets';
@@ -23,6 +24,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
         {posts.map((post) => (
           <li>
             <a href={`/blog/${post.id}/`}>
+              {post.data.card && <Picture src={post.data.card} alt="" formats={['avif','webp']} width={640} height={400} loading="lazy" />}
               <time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>
               <strong>{post.data.title}</strong>
               <span>{post.data.summary}</span>
@@ -44,6 +46,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
     color: var(--text-primary); text-decoration: none;
   }
   .blog-list a:hover { border-color: color-mix(in srgb, var(--text-accent) 55%, transparent); }
+  .blog-list :global(img) { width: 100%; max-width: 420px; height: auto; display: block; }
   .blog-list time { color: var(--text-accent); font-size: 0.85em; }
   .blog-list span { color: color-mix(in srgb, var(--text-primary) 76%, transparent); max-width: 72ch; }
   @media (max-width: 960px) { .blog-shell { width: var(--content-shell-width-mobile); } }

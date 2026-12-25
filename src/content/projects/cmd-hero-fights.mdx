@@ -9,8 +9,6 @@ clientType: "personal"
 status: "wip"
 featured: true
 order: 0
-links:
-  live: "https://cmdherofights.com"
 media:
   - path: "./media/cmd/media/evo-2020-cmd.webp"
     alt: "2020: the first version, a command-line game in C++."
@@ -33,10 +31,19 @@ media:
   - path: "./media/cmd/media/live-cards.webp"
     alt: "Today: the card library."
     caption: "Today: the card library."
-coverImage: "./media/cmd/media/live-menu.webp"
+coverImage: "./media/cmd/media/cover-card.webp"
+heroImage: "./media/cmd/media/cover-hero-wide.webp"
+heroTall: "./media/cmd/media/cover-hero-tall.webp"
+socialImage: "./media/cmd/media/cover-social.webp"
+# teaser: place for the vertical teaser once it is hosted:
+# teaser:
+#   src: "/data/cmd/media/teaser.mp4"
+#   poster: "./media/cmd/media/cover-hero-tall.webp"
 ---
 
-{/* TEASER: place the vertical teaser here, or add it as the first media item above once it is hosted. A newer version is coming. Nothing below depends on it. */}
+import { CONTACT_EMAIL, CONTACT_LINKEDIN } from '../../data/game-link';
+
+{/* TEASER: place the vertical teaser (teaser-v9.mp4, the general ending without an address) here, or add it as the first media item above once it is hosted. A newer version is coming. Nothing below depends on it. */}
 
 CMD Hero Fights is a tactical card game for two players. Each hero has a deck and a small grid board, and you win by bringing the other hero to zero health. What you can play today is a demo: a high-fidelity first version of the idea, not the final game.
 
@@ -46,5 +53,7 @@ CMD Hero Fights is a tactical card game for two players. Each hero has a deck an
 - **Tools for balance.** Bots up to a small neural network, and Studio, where I change any card or number without touching code.
 
 I design all of it. The demo is mostly implemented by AI coding agents that I direct, and the art is AI generated.
+
+The demo is in closed beta right now. If you want to take part, <a href={`mailto:${CONTACT_EMAIL}`}>let me know</a> or find me on <a href={CONTACT_LINKEDIN}>LinkedIn</a>. I'd also love to hear from artists, studios, or anyone who wants to help it grow.
 
 The idea started as a command-line game in 2020, and everything before the previous demo was made without AI. [Read the history](/blog/cmd-hero-fights-history/).

@@ -146,7 +146,7 @@ const navGroups = portfolioCategoryOrder
 
   .project-body {
     display: grid;
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: 240px minmax(0, 1fr);
     gap: var(--space-6);
     align-items: start;
     min-width: 0;
@@ -213,6 +213,29 @@ const navGroups = portfolioCategoryOrder
   }
 
   .project-teaser { display: grid; justify-items: center; margin: var(--space-6) 0; }
+
+  .project-content :global(li + li) {
+    margin-top: var(--space-3);
+  }
+
+  /* The sidebar disappears on tablets, so use the available column width. */
+  .project-main { container-type: inline-size; }
+  .project-main:has(.project-teaser) { grid-template-columns: minmax(0, 1fr); }
+  @container (min-width: 640px) {
+    .project-teaser {
+      grid-column: 2;
+      grid-row: 2;
+      width: clamp(248px, 31cqi, 320px);
+      margin: 0;
+      align-self: start;
+    }
+    .project-main:has(.project-teaser) #project-showcase { grid-column: 1 / 3; }
+    .project-main:has(.project-teaser) .project-content {
+      grid-column: 1;
+      grid-row: 2;
+      align-content: start;
+    }
+  }
 
   .project-content :global(p) {
     margin: 0;

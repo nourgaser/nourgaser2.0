@@ -217,9 +217,18 @@ html[data-theme="cmd"] .hobby-card h2::after {
   background: linear-gradient(90deg, #e0b246, rgba(224, 178, 70, 0));
 }
 
+/* Size the whole card so the lead and body share a measure beside the image. */
+@media (min-width: 721px) {
+  html[data-theme="cmd"] .about-section-inner { max-width: 60rem; }
+  html[data-theme="cmd"] .about-box { gap: var(--space-6); padding: var(--space-6); }
+  html[data-theme="cmd"] .about-box .about-box-media { flex-basis: 30%; }
+  html[data-theme="cmd"] .about-box-media picture { position: absolute; inset: 0; }
+  html[data-theme="cmd"] .about-box-content p { font-size: 1rem; }
+}
+
 /* Long texts: comfortable measure, leading and paragraph spacing; the first paragraph leads */
 html[data-theme="cmd"] .about-box-content p {
-  max-width: 64ch;
+  max-width: none;
   line-height: 1.72;
   margin: 0 0 1.1em;
 }

@@ -72,7 +72,8 @@ function persist(): void {
 }
 
 export function themeAllowsMusic(): boolean {
-  return ngx.poweredOn && hasMusic();
+  // A theme's player follows the look, not the power switch.
+  return hasMusic();
 }
 
 async function engine() {

@@ -197,7 +197,7 @@ html[data-theme="cmd"] .about-section h2 {
   display: block;
   width: fit-content;
   max-width: calc(100% - 28px);
-  margin: 0 0 -3px 16px;
+  margin: 0 0 -3px 16px !important;
   padding: 4px 16px 2px;
   background: #eccc9b;
   color: #2b2118;

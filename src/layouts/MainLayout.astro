@@ -5,6 +5,7 @@ import type { ImageMetadata } from 'astro';
 
 import Logo from '../assets/icons/logo.svg';
 import NgxosShield from '../assets/icons/ngxos-shield.svg';
+import LookSwitch from '../components/svelte/LookSwitch.svelte';
 import SiteNgxos from '../components/svelte/SiteNgxos.svelte';
 
 import '../styles/reset.css';
@@ -115,7 +116,12 @@ const projectSlugs = (await getCollection('projects')).map((project) => project.
           now >= new Date(season.from + 'T00:00:00').getTime() && now <= new Date(season.until + 'T23:59:59.999').getTime();
         // Same rule as the engine's lookTheme(): ngxos switched off = plain default;
         // otherwise the saved choice, else the seasonal default while it runs.
-        const look = power === 'off' ? 'default' : stored || (inSeason ? season.theme : 'default');
+        const choice = localStorage.getItem('ngx.lookchoice');
+        const look =
+          choice === 'classic' ? 'default'
+          : choice === 'season' && inSeason ? season.theme
+          : power === 'off' ? 'default'
+          : stored || (inSeason ? season.theme : 'default');
         if (power === 'on') root.setAttribute('data-ngxos', 'on');
         root.setAttribute('data-theme', validThemes.includes(look) ? look : 'default');
         if (inSeason) root.setAttribute('data-season', 'on');
@@ -218,6 +224,7 @@ const projectSlugs = (await getCollection('projects')).map((project) => project.
             <span>{siteShellContent.footer.poweredBy}</span>
           </p>
           <div data-ngx-slot="theme-dock"></div>
+          <div class="look-switch-slot"><LookSwitch client:idle /></div>
           <p class="site-footer-credit">{siteShellContent.footer.credit}</p>
           <p class="site-footer-copyright">&#169; {currentYear} {siteShellContent.footer.copyrightOwner}. All rights reserved.</p>
         </div>

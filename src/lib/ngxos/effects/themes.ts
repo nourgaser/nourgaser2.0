@@ -1,7 +1,7 @@
 // Applying a theme choice. The catalog lives in ../themes/registry; colors live
 // in the CSS of each theme (src/styles/themes.css and the site's own themes).
 import { ngx } from '../core/store.svelte';
-import { setItem } from '../core/persist';
+import { setItem, removeItem } from '../core/persist';
 import { emit } from '../core/events';
 import { applyTheme } from './power';
 
@@ -15,6 +15,7 @@ export function applyThemeChoice(id: string): void {
     return;
   }
 
+  removeItem('ngx.lookchoice');
   applyTheme(id);
   ngx.theme = id;
   setItem('ngx.theme', id);

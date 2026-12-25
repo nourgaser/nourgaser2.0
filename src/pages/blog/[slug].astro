@@ -36,12 +36,15 @@ const date = post.data.date.toISOString().slice(0, 10);
 
 <style>
   .post-page { background: #03070f; padding-bottom: var(--space-12); }
+  .post-page :global(.page-hero-inner), .post-shell { max-width: 45rem; }
+  .post-page :global(.page-hero-copy) { width: 100%; }
+  .post-page :global(h1) { text-wrap: balance; }
   .post-shell { width: var(--content-shell-width-desktop); margin: var(--space-8) auto; display: grid; gap: var(--space-5); }
   .post-back {
     width: fit-content; padding: var(--space-2) var(--space-3); color: var(--text-accent); text-decoration: none;
     border: 1px solid var(--border-muted-strong);
   }
-  .post-body { max-width: 74ch; display: grid; gap: var(--space-4); min-width: 0; }
+  .post-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; }
   .post-body :global(p), .post-body :global(h2), .post-body :global(blockquote), .post-body :global(figure) { margin: 0; }
   .post-body :global(img) { max-width: 100%; height: auto; display: block; }
   .post-body :global(blockquote) {
@@ -52,5 +55,12 @@ const date = post.data.date.toISOString().slice(0, 10);
   .post-body :global(.era-head h2) { margin-top: 0; }
   .post-body :global(pre) { overflow-x: auto; max-width: 100%; }
   .post-body :global(em) { color: color-mix(in srgb, var(--text-primary) 70%, transparent); }
-  @media (max-width: 960px) { .post-shell { width: var(--content-shell-width-mobile); } }
+  @media (min-width: 721px) {
+    .post-body { font-size: 1.125rem; line-height: 1.65; }
+    .post-body :global(.cmp) {
+      width: min(58rem, 100vw - 4rem);
+      justify-self: center;
+    }
+  }
+  @media (max-width: 960px) { .post-page :global(.page-hero-inner), .post-shell { width: var(--content-shell-width-mobile); } }
 </style>

@@ -25,9 +25,11 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
           <li>
             <a href={`/blog/${post.id}/`}>
               {post.data.card && <Picture src={post.data.card} alt="" formats={['avif','webp']} width={640} height={400} loading="lazy" />}
-              <time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>
-              <strong>{post.data.title}</strong>
-              <span>{post.data.summary}</span>
+              <div class="blog-copy">
+                <time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>
+                <strong>{post.data.title}</strong>
+                <span>{post.data.summary}</span>
+              </div>
             </a>
           </li>
         ))}
@@ -38,15 +40,23 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 
 <style>
   .blog-page { background: #03070f; padding-bottom: var(--space-12); }
-  .blog-shell { width: var(--content-shell-width-desktop); margin: var(--space-8) auto; }
+  .blog-shell { max-width: 60rem; width: var(--content-shell-width-desktop); margin: var(--space-8) auto; }
   .blog-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
   .blog-list a {
-    display: grid; gap: var(--space-2); padding: var(--space-5);
+    display: flex; align-items: center; gap: var(--space-6); padding: var(--space-5);
     background: var(--surface-panel); border: 1px solid var(--border-muted-strong);
     color: var(--text-primary); text-decoration: none;
   }
-  .blog-list a:hover { border-color: color-mix(in srgb, var(--text-accent) 55%, transparent); }
-  .blog-list :global(img) { width: 100%; max-width: 420px; height: auto; display: block; }
+  @media (hover: hover) { .blog-list a:hover { border-color: color-mix(in srgb, var(--text-accent) 55%, transparent); } }
+  .blog-copy { display: grid; gap: var(--space-2); min-width: 0; }
+  .blog-copy strong { font-size: var(--text-xl); line-height: 1.2; }
+  .blog-list :global(picture) { flex: 0 0 36%; }
+  @media (max-width: 640px) {
+    .blog-list a { flex-direction: column; align-items: stretch; gap: var(--space-4); }
+    .blog-list :global(picture) { flex: none; }
+    .blog-copy strong { font-size: var(--text-lg); }
+  }
+  .blog-list :global(img) { width: 100%; border-radius: var(--radius-md); height: auto; display: block; }
   .blog-list time { color: var(--text-accent); font-size: 0.85em; }
   .blog-list span { color: color-mix(in srgb, var(--text-primary) 76%, transparent); max-width: 72ch; }
   @media (max-width: 960px) { .blog-shell { width: var(--content-shell-width-mobile); } }

@@ -395,9 +395,6 @@ html[data-theme="cmd"] .games-section {
 }
 html[data-theme="cmd"] .games-section { overflow: hidden; }
 
-/* Footer look switch: space reserved during the season, so nothing jumps */
-.look-switch-slot { display: none; }
-html[data-season] .look-switch-slot { display: flex; justify-content: center; min-height: 44px; margin: var(--space-3) 0; }
 html[data-theme="cmd"] .look-switch { color: #fff8e8; }
 
 /* Round 4: project pages, resume, and no square corners */

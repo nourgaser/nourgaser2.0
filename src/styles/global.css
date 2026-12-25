@@ -139,6 +139,20 @@ main {
   margin: 0 auto;
 }
 
+.look-switch-slot {
+  display: none;
+}
+
+html[data-season] .look-switch-slot {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 .site-footer-center {
   display: grid;
   justify-items: center;
@@ -313,6 +327,12 @@ main {
 
   .site-footer-center {
     gap: var(--space-3);
+  }
+
+  html[data-season] .look-switch-slot {
+    position: static;
+    transform: none;
+    margin-bottom: var(--space-5);
   }
 
   .site-footer-social {

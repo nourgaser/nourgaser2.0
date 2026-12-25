@@ -13,7 +13,7 @@
   let slotted = $state(false);
 
   onMount(() => {
-    const slot = document.querySelector('[data-ngx-slot="theme-dock"]');
+    const slot = document.querySelector('[data-ngx-slot="music-dock"]');
     if (slot && rootEl) {
       slot.querySelectorAll('.ngx-music-dock').forEach((node) => node.remove());
       slot.appendChild(rootEl);
@@ -111,15 +111,11 @@
     font-family: 'Nunito', system-ui, sans-serif;
     overflow: hidden;
   }
-  /* Theme dots first, player below, whichever mounts first. */
-  :global([data-ngx-slot="theme-dock"]) { display: flex; flex-direction: column; align-items: center; }
-  :global([data-ngx-slot="theme-dock"] > .ngx-theme-dock) { order: 0; }
-  .ngx-music-dock--slotted { order: 1; }
   /* In the footer dock: normal flow, centered, never over content. */
   .ngx-music-dock--slotted {
     position: static;
     width: min(calc(100vw - 32px), 360px);
-    margin: var(--space-4) auto var(--space-3);
+    margin: 0 auto var(--space-8);
   }
   .m-head {
     display: flex;

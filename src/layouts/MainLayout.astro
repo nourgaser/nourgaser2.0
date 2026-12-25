@@ -215,7 +215,10 @@ const projectSlugs = (await getCollection('projects')).map((project) => project.
     <slot />
 
     <footer class="site-footer" data-ngx-section="site-footer" data-ngx-label="Footer" data-ngx-route="/">
+      <div data-ngx-slot="music-dock"></div>
       <div class="site-footer-inner">
+        <div class="look-switch-slot"><LookSwitch client:idle /></div>
+
         <div class="site-footer-center">
           <p class="site-footer-powered">
             <button type="button" data-ngx-command="power" aria-label="Toggle ngxos" class="ngx-power-button">
@@ -224,7 +227,6 @@ const projectSlugs = (await getCollection('projects')).map((project) => project.
             <span>{siteShellContent.footer.poweredBy}</span>
           </p>
           <div data-ngx-slot="theme-dock"></div>
-          <div class="look-switch-slot"><LookSwitch client:idle /></div>
           <p class="site-footer-credit">{siteShellContent.footer.credit}</p>
           <p class="site-footer-copyright">&#169; {currentYear} {siteShellContent.footer.copyrightOwner}. All rights reserved.</p>
         </div>

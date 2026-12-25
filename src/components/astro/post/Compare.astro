@@ -1,0 +1,15 @@
+---
+interface Props { thenLabel: string; nowLabel: string }
+const { thenLabel, nowLabel } = Astro.props;
+---
+<div class="cmp">
+  <div class="cmp-side"><span class="cmp-tag">{thenLabel}</span><slot name="then" /></div>
+  <div class="cmp-side"><span class="cmp-tag cmp-tag--now">{nowLabel}</span><slot name="now" /></div>
+</div>
+<style>
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start; }
+  .cmp-side { display: grid; gap: var(--space-2); min-width: 0; }
+  .cmp-tag { justify-self: start; font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; padding: 2px var(--space-2); border: 1px solid var(--border-muted-strong); border-radius: 999px; color: var(--text-accent-2); }
+  .cmp-tag--now { color: var(--text-accent); border-color: var(--text-accent); }
+  @media (max-width: 700px) { .cmp { grid-template-columns: 1fr; } }
+</style>

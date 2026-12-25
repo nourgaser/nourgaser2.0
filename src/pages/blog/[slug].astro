@@ -29,9 +29,6 @@ const date = post.data.date.toISOString().slice(0, 10);
     {post.id === 'cmd-hero-fights-history' && <ThemeOffer client:load />}
     <article class="post-shell">
       <a class="post-back" href="/blog/">All posts</a>
-      {post.data.teaser && (
-        <video class="post-teaser" controls playsinline preload="none" poster={post.data.teaser.poster?.src} src={post.data.teaser.src}></video>
-      )}
       <div class="post-body"><Content /></div>
     </article>
   </main>
@@ -44,12 +41,16 @@ const date = post.data.date.toISOString().slice(0, 10);
     width: fit-content; padding: var(--space-2) var(--space-3); color: var(--text-accent); text-decoration: none;
     border: 1px solid var(--border-muted-strong);
   }
-  .post-teaser { display: block; width: 100%; max-width: 360px; max-height: 80vh; margin: 0 0 var(--space-5); background: #000; }
-  .post-body { max-width: 70ch; display: grid; gap: var(--space-4); min-width: 0; }
+  .post-body { max-width: 74ch; display: grid; gap: var(--space-4); min-width: 0; }
   .post-body :global(p), .post-body :global(h2), .post-body :global(blockquote), .post-body :global(figure) { margin: 0; }
-  .post-body :global(h2) { margin-top: var(--space-4); }
-  .post-body :global(img) { max-width: 100%; height: auto; display: block; border: 1px solid var(--border-muted-strong); }
-  .post-body :global(blockquote) { padding-left: var(--space-4); border-left: 2px solid var(--text-accent); }
+  .post-body :global(img) { max-width: 100%; height: auto; display: block; }
+  .post-body :global(blockquote) {
+    margin: var(--space-2) 0; padding: var(--space-4) var(--space-5); border: 0; border-left: 4px solid var(--text-accent);
+    background: color-mix(in srgb, var(--text-accent) 8%, transparent); border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    font-size: var(--text-lg); line-height: var(--leading-base); font-style: normal;
+  }
+  .post-body :global(blockquote p)::after { content: '\2014  Nour'; display: block; margin-top: var(--space-2); font-size: var(--text-sm); color: var(--text-accent); }
+  .post-body :global(.era-head h2) { margin-top: 0; }
   .post-body :global(pre) { overflow-x: auto; max-width: 100%; }
   .post-body :global(em) { color: color-mix(in srgb, var(--text-primary) 70%, transparent); }
   @media (max-width: 960px) { .post-shell { width: var(--content-shell-width-mobile); } }

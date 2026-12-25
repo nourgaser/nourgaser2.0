@@ -449,6 +449,19 @@ html[data-theme="cmd"] .site-header {
   border-radius: 14px;
   box-shadow: 0 4px 0 #14100c;
 }
+/* The game page gallery keeps the dark purple look: its overlays mix in --bg-nav, which is cream here */
+html[data-theme="cmd"] .project-showcase {
+  --bg-nav: #1e1430;
+  --text-primary: #fff8e8; --text-accent: #facb54; --text-accent-2: #eccc9b; --text-dimmed: #c9bfd9;
+  color: #fff8e8;
+}
+html[data-theme="cmd"] .project-showcase .showcase-thumb-button { background: #1e1430; border-color: #eccc9b; box-shadow: none; border-width: 2px; border-radius: 8px; padding: 0; }
+html[data-theme="cmd"] .project-showcase .showcase-thumb-button--selected { border-color: #facb54; box-shadow: 0 0 0 2px #facb54; }
+html[data-theme="cmd"] .project-showcase .showcase-nav { background: rgba(30, 20, 48, 0.8); color: #fff8e8; border: 2px solid #eccc9b; box-shadow: none; border-radius: 12px; }
+/* List cards on the blog page: always parchment with ink text */
+html[data-theme="cmd"] .blog-list a { background: #faf0e1 !important; color: #2b2118 !important; }
+html[data-theme="cmd"] .blog-list a time { color: #9e461a; }
+html[data-theme="cmd"] .blog-list a span { color: #4a3b2c; }
 html[data-theme="cmd"] .site-header { background-color: #fff8e8; border-radius: 0; border-width: 0 0 3px 0; box-shadow: 0 3px 0 rgba(20, 16, 12, 0.35); }
 html[data-theme="cmd"] .site-header .site-logo-link svg { filter: none; }
 html[data-theme="cmd"] .site-header .site-logo-link svg path { fill: #14100c; }

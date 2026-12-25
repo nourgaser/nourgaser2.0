@@ -1,0 +1,18 @@
+---
+interface Props { items: { label: string; href: string }[] }
+const { items } = Astro.props;
+---
+<nav class="tl" aria-label="Timeline">
+  <ol>
+    {items.map((i) => (<li><a href={i.href}><span class="dot" aria-hidden="true"></span>{i.label}</a></li>))}
+  </ol>
+</nav>
+<style>
+  .tl { overflow-x: auto; padding: var(--space-3) 0; scrollbar-width: thin; }
+  .tl ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); max-width: 520px; position: relative; }
+  .tl ol::before { content: ''; position: absolute; left: 8px; right: 0; top: 15px; height: 2px; background: color-mix(in srgb, var(--text-accent) 45%, transparent); }
+  .tl li { flex: 1 0 auto; }
+  .tl a { position: relative; display: grid; justify-items: start; gap: var(--space-2); padding: 0; text-decoration: none !important; color: var(--text-primary) !important; font-size: var(--text-sm); white-space: nowrap; }
+  .tl .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--text-accent); margin: 8px 0 0 1px; box-shadow: 0 0 0 4px var(--bg-page, #03070f); position: relative; }
+  .tl a:hover { color: var(--text-accent) !important; }
+</style>

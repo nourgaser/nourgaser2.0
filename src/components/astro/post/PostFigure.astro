@@ -1,0 +1,22 @@
+---
+import { Picture } from 'astro:assets';
+interface Props { src: ImageMetadata; alt: string; caption?: string; size?: 'wide' | 'medium' | 'small'; widths?: number[] }
+const { src, alt, caption, size = 'wide' } = Astro.props;
+---
+<figure class:list={['pf', `pf--${size}`]}>
+  <div class="pf-frame"><Picture src={src} alt={alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 960px) 92vw, 720px" loading="lazy" /></div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .pf { margin: 0; display: grid; gap: var(--space-2); justify-items: center; min-width: 0; }
+  .pf--wide { width: 100%; }
+  .pf--medium { width: min(100%, 460px); justify-self: center; }
+  .pf--small { width: min(100%, 300px); justify-self: center; }
+  .pf-frame {
+    width: 100%; padding: var(--space-2); background: var(--surface-panel);
+    border: 2px solid var(--border-muted-strong); border-radius: var(--radius-lg);
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--border-muted-strong) 70%, #000);
+  }
+  .pf-frame :global(img) { display: block; width: 100%; height: auto; border-radius: calc(var(--radius-lg) - 6px); border: 0 !important; }
+  figcaption { font-size: var(--text-sm); color: color-mix(in srgb, var(--text-primary) 72%, transparent); text-align: center; max-width: 60ch; }
+</style>

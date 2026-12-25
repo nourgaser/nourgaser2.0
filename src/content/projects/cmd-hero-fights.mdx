@@ -2,7 +2,7 @@
 title: "CMD Hero Fights"
 summary: "A demo of my tactical card game. Two heroes on a small grid, one shared move budget, and a deck that only works if you place it well."
 description: "CMD Hero Fights is a one-versus-one tactical card game that I have been designing for over six years. This version is a demo, a high-fidelity first take on the vision. It has a custom deterministic rules engine, a campaign of boss fights, bots, and a Studio tool for balancing every card and number. It plays in the browser as an installable web app."
-note: "My passion project, shown here as a demo. I direct the design and the AI that builds it."
+note: "My passion project, shown here as a demo."
 tags: ["typescript", "card-game", "tactics", "turn-based", "deterministic", "grid", "strategy", "game-design"]
 category: "games"
 clientType: "personal"
@@ -10,15 +10,6 @@ status: "wip"
 featured: true
 order: 0
 media:
-  - path: "./media/cmd/media/evo-2020-cmd.webp"
-    alt: "2020: the first version, a command-line game in C++."
-    caption: "2020: the first version, a command-line game in C++."
-  - path: "./media/cmd/media/evo-figma-sketch.webp"
-    alt: "Early card designs, drawn by Nour."
-    caption: "Early card designs, drawn by Nour."
-  - path: "./media/cmd/media/evo-2026-earlier-demo.webp"
-    alt: "2026: the previous demo."
-    caption: "2026: the previous demo."
   - path: "./media/cmd/media/live-menu.webp"
     alt: "Today: the main menu."
     caption: "Today: the main menu."
@@ -31,6 +22,15 @@ media:
   - path: "./media/cmd/media/live-cards.webp"
     alt: "Today: the card library."
     caption: "Today: the card library."
+  - path: "./media/cmd/media/evo-2020-cmd.webp"
+    alt: "2020: the first version, a command-line game in C++."
+    caption: "2020: the first version, a command-line game in C++."
+  - path: "./media/cmd/media/evo-figma-sketch.webp"
+    alt: "Early card designs, drawn by me."
+    caption: "Early card designs, drawn by me."
+  - path: "./media/cmd/media/evo-2026-earlier-demo.webp"
+    alt: "2026: the previous demo."
+    caption: "2026: the previous demo."
 coverImage: "./media/cmd/media/cover-card.webp"
 heroImage: "./media/cmd/media/cover-hero-wide.webp"
 heroTall: "./media/cmd/media/cover-hero-tall.webp"
@@ -43,8 +43,6 @@ teaser:
 
 import { CONTACT_EMAIL, CONTACT_LINKEDIN } from '../../data/game-link';
 
-{/* TEASER: place the vertical teaser (teaser-v9.mp4, the general ending without an address) here, or add it as the first media item above once it is hosted. A newer version is coming. Nothing below depends on it. */}
-
 CMD Hero Fights is a tactical card game for two players. Each hero has a deck and a small grid board, and you win by bringing the other hero to zero health. What you can play today is a demo: a high-fidelity first version of the idea, not the final game.
 
 - **One move budget.** Every attack, card and luck press spends from the same moves each turn, so the order is most of the game.
@@ -52,8 +50,8 @@ CMD Hero Fights is a tactical card game for two players. Each hero has a deck an
 - **A campaign** of eight boss fights per hero, built to teach the game without explaining it.
 - **Tools for balance.** Bots up to a small neural network, and Studio, where I change any card or number without touching code.
 
-I design all of it. The demo is mostly implemented by AI coding agents that I direct, and the art is AI generated.
+I design and direct all of it, from the rules and the numbers to the cards and the campaign. I build the demo with AI tools, for both the code and the art.
 
-The demo is in closed beta right now. If you want to take part, <a href={`mailto:${CONTACT_EMAIL}`}>let me know</a> or find me on <a href={CONTACT_LINKEDIN}>LinkedIn</a>. I'd also love to hear from artists, studios, or anyone who wants to help it grow.
+The demo is in closed beta right now, and you're welcome to join. <a href={`mailto:${CONTACT_EMAIL}`}>Send me an email</a> or a message on <a href={CONTACT_LINKEDIN}>LinkedIn</a>, and I'll send you the link. I'd also love to hear from artists, studios, or anyone who wants to help it grow.
 
-The idea started as a command-line game in 2020, and everything before the previous demo was made without AI. [Read the history](/blog/cmd-hero-fights-history/).
+The idea started as a command-line game in 2020, then became hand-drawn cards and a Unity demo with my brother. [Read the history](/blog/cmd-hero-fights-history/).

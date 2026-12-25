@@ -10,7 +10,7 @@ interface Props {
   media: ProjectMediaItem[];
   tags: string[];
   links?: ProjectLinks;
-  liveNote?: string;
+  liveContact?: { email: string; linkedin: string };
   previousTitle?: string;
   previousSlug?: string;
   nextTitle?: string;
@@ -22,7 +22,7 @@ const {
   media,
   tags,
   links,
-  liveNote,
+  liveContact,
   previousTitle,
   previousSlug,
   nextTitle,
@@ -172,7 +172,9 @@ const liveLinks = [links?.live].filter((value): value is string => Boolean(value
                 <a href={url} target="_blank" rel="noreferrer">{url}</a>
               </p>
             ))
-            : <p>{liveNote ?? 'No public demo.'}</p>
+            : liveContact
+              ? <p>It's in closed beta, and you're welcome to join. <a href={`mailto:${liveContact.email}`}>Send me an email</a> or a message on <a href={liveContact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>, and I'll send you the link.</p>
+              : <p>No public demo.</p>
         }
       </section>
     </div>

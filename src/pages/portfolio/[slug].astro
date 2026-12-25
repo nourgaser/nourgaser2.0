@@ -7,7 +7,7 @@ import ProjectShowcaseGallery from '../../components/astro/ProjectShowcaseGaller
 import ProjectNav from '../../components/astro/ProjectNav.astro';
 import ThemeOffer from '../../themes/cmd/ThemeOffer.svelte';
 import PortfolioProjectEnhancer from '../../components/svelte/PortfolioProjectEnhancer.svelte';
-import { GAME_URL, GAME_LINK_PUBLIC } from '../../data/game-link';
+import { GAME_URL, GAME_LINK_PUBLIC, CONTACT_EMAIL, CONTACT_LINKEDIN } from '../../data/game-link';
 import { heroImages } from '../../data/image-assets';
 import { portfolioCategoryLabels, portfolioCategoryOrder } from '../../data/pages/portfolio';
 
@@ -101,7 +101,7 @@ const navGroups = portfolioCategoryOrder
                   media={project.data.media}
                   tags={project.data.tags}
                   links={projectLinks}
-                  liveNote={isGame && !GAME_LINK_PUBLIC ? 'Closed beta for now.' : undefined}
+                  liveContact={isGame && !GAME_LINK_PUBLIC ? { email: CONTACT_EMAIL, linkedin: CONTACT_LINKEDIN } : undefined}
                   previousTitle={previousProject?.data.title}
                   previousSlug={previousProject?.id}
                   nextTitle={nextProject?.data.title}

@@ -1,0 +1,76 @@
+---
+/* A strip of pictures to scroll sideways. Scrolling is plain CSS (touch, trackpad, arrow keys);
+   the script only adds the two arrows and the counter. */
+import { Picture } from 'astro:assets';
+interface Props { label: string; items: { src: ImageMetadata; alt: string; caption: string }[] }
+const { label, items } = Astro.props;
+---
+<section class="reel" aria-label={label}>
+  <div class="reel-bar" hidden>
+    <span class="reel-count"><span data-reel-now>1</span> / {items.length}</span>
+    <button type="button" data-reel-step="-1" aria-label="Previous picture">&lsaquo;</button>
+    <button type="button" data-reel-step="1" aria-label="Next picture">&rsaquo;</button>
+  </div>
+  <ul class="reel-track" tabindex="0" role="list" aria-label={`${label}, ${items.length} pictures`}>
+    {items.map((i) => (
+      <li>
+        <figure>
+          <Picture src={i.src} alt={i.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 720px) 84vw, 620px" loading="lazy" />
+          <figcaption>{i.caption}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .reel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); min-width: 0; }
+  .reel-bar { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); }
+  .reel-bar[hidden] { display: none; }
+  .reel-count { margin-right: auto; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--text-primary) 72%, transparent); }
+  .reel-bar button {
+    width: 44px; height: 40px; padding: 0 0 4px; font-size: 1.6rem; line-height: 1; cursor: pointer;
+    color: var(--text-primary); background: var(--surface-panel);
+    border: 2px solid var(--border-muted-strong); border-radius: var(--radius-lg);
+  }
+  .reel-bar button:focus-visible, .reel-track:focus-visible { outline: 3px solid var(--text-accent); outline-offset: 3px; }
+  .reel-bar button[aria-disabled='true'] { opacity: 0.45; cursor: default; }
+  .reel-track {
+    position: relative; list-style: none; margin: 0; padding: 0 0 var(--space-3); display: flex; gap: var(--space-4);
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--border-muted-strong) transparent;
+    border-radius: var(--radius-lg);
+  }
+  .reel-track li { flex: 0 0 88%; min-width: 0; scroll-snap-align: start; }
+  .reel-track figure { display: grid; gap: var(--space-2); }
+  .reel-track :global(img) {
+    width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; box-sizing: border-box;
+    border: 2px solid var(--border-muted-strong) !important; border-radius: var(--radius-lg);
+  }
+  .reel-track figcaption { font-size: var(--text-sm); line-height: 1.5; color: color-mix(in srgb, var(--text-primary) 78%, transparent); }
+  @media (prefers-reduced-motion: no-preference) { .reel-track { scroll-behavior: smooth; } }
+</style>
+<script>
+  for (const reel of document.querySelectorAll<HTMLElement>('.reel')) {
+    const track = reel.querySelector<HTMLElement>('.reel-track')!;
+    const slides = [...track.children] as HTMLElement[];
+    const now = reel.querySelector<HTMLElement>('[data-reel-now]')!;
+    const steps = [...reel.querySelectorAll<HTMLButtonElement>('[data-reel-step]')];
+    const current = () => {
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) return slides.length - 1;
+      return slides.reduce((best, s, i) => Math.abs(s.offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - track.scrollLeft) ? i : best, 0);
+    };
+    const update = () => {
+      const i = current();
+      now.textContent = String(i + 1);
+      steps[0].setAttribute('aria-disabled', String(i === 0));
+      steps[1].setAttribute('aria-disabled', String(i === slides.length - 1));
+    };
+    for (const b of steps) b.addEventListener('click', () => {
+      const to = slides[current() + Number(b.dataset.reelStep)];
+      if (to) track.scrollTo({ left: to.offsetLeft });
+    });
+    let frame = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }, { passive: true });
+    reel.querySelector<HTMLElement>('.reel-bar')!.hidden = false;
+    update();
+  }
+</script>

@@ -558,3 +558,6 @@ html[data-theme="cmd"] .ngx-theme-dock-dot:focus-visible { outline-color: #facb5
 html[data-theme="cmd"] .site-footer-social a:active { color: var(--text-primary); }
 html[data-theme="cmd"] .project-showcase .showcase-thumb-button:focus-visible { opacity: 1; }
 html[data-theme="cmd"] .game-card { transform: none; }
+
+/* Picture strip in blog posts: arrows like the gallery's */
+html[data-theme="cmd"] .reel-bar button { background: #211d40; color: #fff8e8; border-color: #eccc9b; border-radius: 12px; box-shadow: 0 var(--button-drop, 2px) 0 #14100c; }

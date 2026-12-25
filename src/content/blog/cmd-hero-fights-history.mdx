@@ -15,12 +15,21 @@ import Compare from '../../components/astro/post/Compare.astro';
 import Era from '../../components/astro/post/Era.astro';
 import Terminal from '../../components/astro/post/Terminal.astro';
 import PostTimeline from '../../components/astro/post/PostTimeline.astro';
+import Reel from '../../components/astro/post/Reel.astro';
 import Note from '../../components/astro/post/Note.astro';
 import TeaserPlayer from '../../components/svelte/post/TeaserPlayer.svelte';
 import earlyLogo from './media/early-logo.webp';
 import ideaNotes from './media/idea-notes-2021.webp';
 import cardSketch from './media/early-card-sketch.webp';
 import cardFrames from './media/early-card-frames.webp';
+import processScreens from './media/process-screens.webp';
+import processLuck from './media/process-luck.webp';
+import processSkillshots from './media/process-skillshots.webp';
+import processGrammar from './media/process-grammar.webp';
+import processCommanderX from './media/process-commander-x.webp';
+import processHeroes from './media/process-heroes.webp';
+import processTodo from './media/process-todo.webp';
+import processVault from './media/process-vault.webp';
 import earlierDemo from './media/earlier-demo-board.webp';
 import liveBattle from './media/live-battle-phone.webp';
 import liveCampaign from './media/live-campaign-phone.webp';
@@ -94,7 +103,21 @@ Then I started designing cards: numbers, names and effects, inspired by XCOM, He
 
 <PostFigure src={cardFrames} size="medium" alt="Card frames for four card types." caption="Four card frames, one per card type, drawn by me." />
 
-In 2024 I even had a script that saves the whole Figma file as JSON. The design grew into a vault of hundreds of notes.
+Everything else went into the same Figma file too, which was never the right tool for it: the rules, the screens, and every card of every hero.
+
+<Reel label="Inside the old Figma file" items={[
+  { src: processScreens, alt: "Four phone screen designs with health, mana and luck bars, a hand of cards, and the card Knight's Wrath opened up.", caption: "The battle screen, over and over." },
+  { src: processLuck, alt: "Notes on the luck system: rows of red and green clovers, a damage formula, and a clover button that costs three moves.", caption: "The luck system, with its clovers and its math." },
+  { src: processSkillshots, alt: "Many small grids. Orange squares mark the attacker, blue squares mark the area an attack covers.", caption: "Which squares an attack can hit." },
+  { src: processGrammar, alt: "A diagram that builds game events from a keyword, a noun such as hero or weapon, and a verb such as summon or attack.", caption: "A small grammar for everything that can happen in a fight." },
+  { src: processCommanderX, alt: "Four of Commander X's cards written as tables, with name, move cost, effect and rarity. Two of them have no name yet.", caption: "Commander X's first cards were tables. Some never got a name." },
+  { src: processHeroes, alt: "The Figma file zoomed far out: long columns of cards for the Tank, the Pirate, Cloud and Rain.", caption: "Zoomed out: the Tank, the Pirate, Cloud and Rain." },
+  { src: processTodo, alt: "Six long columns of tiny notes under a large heading that says: to do, update.", caption: "My very detailed to-do list." },
+]} />
+
+In 2024 I even had a script that saves the whole Figma file as JSON. From there, every card became its own Markdown note, with its numbers as properties. The design grew into a vault of hundreds of linked notes:
+
+<PostFigure src={processVault} alt="A graph of the vault: hundreds of small green dots, one per card, linked to larger dots for heroes, card types and rarities." caption="The vault as a graph. Every green dot is a card." />
 
 There were long gaps. I would leave the project for months, then come back.
 

@@ -31,6 +31,8 @@ export const music = $state({
   muted: saved.muted,
   playing: false,
   loading: false,
+  time: 0,
+  duration: 0,
 });
 
 // Where the previous page left off (same tab). Never autoplays: the visitor
@@ -110,6 +112,10 @@ export async function jump(delta: 1 | -1): Promise<boolean> {
   music.index = (music.index + delta + TRACKS.length) % TRACKS.length;
   persist();
   resumeAt = 0;
+  if (!music.playing) {
+    music.time = 0;
+    music.duration = 0;
+  }
   if (music.playing) {
     music.loading = true;
     try {
@@ -151,4 +157,10 @@ export function stopIfNotAllowed(): void {
   if (!themeAllowsMusic() && music.playing) {
     void engine().then((e) => e.stop());
   }
+}
+
+export async function seek(fraction: number): Promise<void> {
+  if (!music.duration) return;
+  const e = await engine();
+  e.seekTo(Math.min(1, Math.max(0, fraction)) * music.duration);
 }

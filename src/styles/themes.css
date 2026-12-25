@@ -266,7 +266,7 @@
   --bg-terminal:            #fff8e8;
   --bg-terminal-header:     #eccc9b;
   --bg-terminal-statusbar:  #fff8e8;
-  --bg-button:              #facb54;
+  --bg-button:              #3b2266;
   --surface-panel:          rgba(30, 20, 48, 0.82);
 
   --border-button:          #14100c;
@@ -333,6 +333,7 @@ html[data-theme="cmd"] main {
   --text-accent:   #9e461a;
   --text-accent-2: #7a3510;
   --text-dimmed:   #6b5a48;
+  --bg-button:     #facb54;
   --font-mono:     'Ubuntu Mono', 'Courier New', monospace;
 }
 html[data-theme="cmd"] .ngxos-terminal {
@@ -375,6 +376,11 @@ html[data-theme="cmd"] .page-hero-cta { background: #facb54; color: #2b2118; }
 html[data-theme="cmd"] .page-hero-scroll-indicator { background: #3b2266; color: #fff8e8; }
 
 /* Opt-in leaf cards: parchment card with ink outline instead of the neon ring */
+html[data-theme="cmd"][data-ngxos="on"] [data-ngx-frame]::after,
+html[data-theme="cmd"][data-ngxos="on"] .ngxos-terminal::after { display: none; }
+html[data-theme="cmd"][data-ngxos="on"] [data-ngx-frame]:not(.ngxos-terminal) {
+  border: 3px solid #14100c !important;
+}
 [data-theme="cmd"][data-ngxos="on"] [data-ngx-frame]:not(.ngxos-terminal) {
   background-color: #faf0e1;
   --text-primary:  #2b2118;
@@ -386,12 +392,20 @@ html[data-theme="cmd"] .page-hero-scroll-indicator { background: #3b2266; color:
   box-shadow: 0 4px 0 #14100c;
 }
 
-/* The game's golden hills (grass, flowers, flags) along the top of the footer */
-[data-theme="cmd"] .site-footer { position: relative; border-top: 3px solid #14100c; background: #14100c; padding-top: clamp(70px, 10vw, 120px); }
-[data-theme="cmd"] .site-footer::before {
+/* The game's golden hills along the top of the footer. The page's own sky
+   shows behind them (no band); below the hills the grass darkens into the
+   footer's ink ground so the text under it reads. */
+html[data-theme="cmd"] .site-footer {
+  --hills-h: clamp(70px, 10vw, 120px);
+  position: relative;
+  border-top: 0;
+  background: linear-gradient(to bottom, transparent 0, transparent var(--hills-h), #887533 var(--hills-h), #14100c calc(var(--hills-h) + 56px), #14100c 100%);
+  padding-top: calc(var(--hills-h) + 44px);
+}
+html[data-theme="cmd"] .site-footer::before {
   content: '';
   position: absolute; left: 0; right: 0; top: 0;
-  height: clamp(70px, 10vw, 120px);
+  height: var(--hills-h);
   background: url('/themes/cmd/hills-front.webp') center top / cover no-repeat;
   pointer-events: none;
 }
@@ -443,13 +457,31 @@ html[data-theme="cmd"] .site-header {
   --text-accent:   #9e461a;
   --text-accent-2: #7a3510;
   --text-dimmed:   #6b5a48;
-  background-color: #faf0e1;
-  color: #2b2118;
-  border: 3px solid #14100c;
+  background-color: #faf0e1 !important;
+  color: #2b2118 !important;
+  border: 3px solid #14100c !important;
   border-radius: 14px;
-  box-shadow: 0 4px 0 #14100c;
+  box-shadow: 0 4px 0 #14100c !important;
 }
-html[data-theme="cmd"] .site-header { background-color: #fff8e8; border-radius: 0; border-width: 0 0 3px 0; box-shadow: 0 3px 0 rgba(20, 16, 12, 0.35); }
+html[data-theme="cmd"] .about-box-media { background-color: #14100c; }
+html[data-theme="cmd"] .about-box-media::after { display: none; }
+html[data-theme="cmd"] .about-box-media img { object-fit: cover; }
+html[data-theme="cmd"] .featured-game-card {
+  --text-primary:  #2b2118;
+  background: #faf0e1 !important;
+  color: #2b2118 !important;
+  border: 3px solid #14100c !important;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #14100c !important;
+}
+html[data-theme="cmd"] .featured-game-card:hover { background: #fff8e8 !important; }
+html[data-theme="cmd"] .featured-game-kicker { color: #9e461a !important; }
+html[data-theme="cmd"] .featured-game-card .featured-game-art { border: 3px solid #14100c !important; border-radius: 8px; }
+html[data-theme="cmd"] .featured-game-cta {
+  background: #facb54 !important; color: #2b2118 !important; border: 3px solid #14100c !important; border-radius: 14px; box-shadow: 0 3px 0 #14100c !important;
+  font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif; letter-spacing: 0.04em;
+}
+html[data-theme="cmd"] .site-header { background-color: #fff8e8 !important; border-radius: 0; border-width: 0 0 3px 0 !important; box-shadow: 0 3px 0 rgba(20, 16, 12, 0.35) !important; }
 html[data-theme="cmd"] .site-header .site-logo-link svg { filter: none; }
 html[data-theme="cmd"] .site-header .site-logo-link svg path { fill: #14100c; }
 html[data-theme="cmd"] .showcase-tab--active { color: #2b2118; }

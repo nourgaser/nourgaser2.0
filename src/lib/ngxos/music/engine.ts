@@ -100,7 +100,7 @@ function listen(): void {
   document.addEventListener('ngxos:theme-change', onThemeOrPower);
   document.addEventListener('ngxos:power-off', onThemeOrPower);
   window.addEventListener('pagehide', savePos);
-  timer = setInterval(tick, 400);
+  timer = setInterval(tick, 250);
 }
 
 function unlisten(): void {
@@ -120,9 +120,25 @@ function savePos(): void {
   if (el && el.src && currentIndex >= 0) savePosition(el.currentTime);
 }
 
+function syncTime(): void {
+  const el = slots[active]?.el;
+  if (!el || !el.src) return;
+  music.time = el.currentTime || 0;
+  music.duration = Number.isFinite(el.duration) ? el.duration : 0;
+}
+
+export function seekTo(seconds: number): void {
+  const el = slots[active]?.el;
+  if (!el || !el.src || !Number.isFinite(el.duration)) return;
+  el.currentTime = Math.min(Math.max(0, seconds), Math.max(0, el.duration - CROSS - 0.5));
+  syncTime();
+  savePos();
+}
+
 function tick(): void {
   const s = slots[active];
   if (!s || !music.playing) return;
+  syncTime();
   savePos();
   const d = s.el.duration;
   if (!crossing && Number.isFinite(d) && d > CROSS * 2 && d - s.el.currentTime <= CROSS) {
@@ -165,6 +181,7 @@ async function start(index: number, at: number, fadeSeconds: number): Promise<vo
   active = (active + 1) % 2;
   currentIndex = index;
   music.playing = true;
+  syncTime();
   listen();
   applyVolume();
 }
@@ -199,6 +216,8 @@ export function stop(): void {
   if (!ctx) return;
   savePos();
   music.playing = false;
+  music.time = 0;
+  music.duration = 0;
   unlisten();
   const c = ctx;
   const old = slots;

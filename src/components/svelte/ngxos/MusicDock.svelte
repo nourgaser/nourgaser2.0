@@ -4,10 +4,12 @@
   // the visitor presses play.
   import { onMount } from 'svelte';
   import { music, toggle, jump, setVolume, setMuted, seek, stopIfNotAllowed } from '../../../lib/ngxos/music/music.svelte';
-  import { TRACKS } from '../../../lib/ngxos/music/tracks';
+  import { trackAt } from '../../../lib/ngxos/music/tracks';
   import GameSlider from './GameSlider.svelte';
 
-  let rootEl: HTMLDivElement | undefined;
+  let rootEl: HTMLElement | undefined;
+  let titleEl: HTMLSpanElement | undefined;
+  let overflow = $state(0);
   let slotted = $state(false);
 
   onMount(() => {
@@ -23,7 +25,17 @@
     };
   });
 
-  const track = $derived(TRACKS[music.index]);
+  const track = $derived(trackAt(music.index)!);
+
+  // If a track name is longer than its fixed area it scrolls slowly (not with
+  // reduced motion: it then stays cut off with an ellipsis).
+  $effect(() => {
+    void track.title;
+    queueMicrotask(() => {
+      const inner = titleEl?.firstElementChild as HTMLElement | null | undefined;
+      overflow = titleEl && inner ? Math.max(0, Math.ceil(inner.scrollWidth - titleEl.clientWidth)) : 0;
+    });
+  });
 
   function clock(t: number): string {
     const s = Math.max(0, Math.floor(t));
@@ -37,10 +49,10 @@
   const volume = $derived(music.muted ? 0 : music.volume);
 </script>
 
-<section class="ngx-music-dock" class:ngx-music-dock--slotted={slotted} data-ngx-ui aria-label="Game music" bind:this={rootEl}>
+<section class="ngx-music-dock" class:ngx-music-dock--slotted={slotted} data-ngx-ui aria-label="Music" bind:this={rootEl}>
   <header class="m-head">
     <svg class="m-note" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 14.5V4l8-1.5v10.5" /><circle cx="6" cy="14.5" r="2.4" /><circle cx="14" cy="13" r="2.4" /></svg>
-    <span class="m-title" aria-live="polite" title={`${track.title} - ${track.credit}`}>{track.title}</span>
+    <span class="m-title" class:m-title--scroll={overflow > 0} style:--shift={`-${overflow + 8}px`} bind:this={titleEl} aria-live="polite" title={`${track.title} - ${track.credit}`}><span class="m-title-text">{track.title}</span></span>
     <span class="m-time" aria-hidden="true">{clock(shownTime)} / {clock(total)}</span>
   </header>
   <div class="m-body">
@@ -109,23 +121,32 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 12px;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 12px;
     background: #eccc9b;
     border-bottom: 3px solid #14100c;
   }
   .m-note { flex: none; width: 20px; height: 20px; fill: #14100c; stroke: #14100c; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
   .m-note path { fill: none; }
   .m-title {
-    flex: 1 1 auto;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    flex: 1 1 0;
     min-width: 0;
+    height: 28px;
+    line-height: 28px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif;
-    font-size: 1.15rem;
-    line-height: 1.2;
+    font-size: 1.1rem;
   }
-  .m-time { flex: none; font-weight: 700; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: #2b2118; }
+  .m-title-text { display: inline-block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .m-title--scroll { text-overflow: clip; }
+    .m-title--scroll .m-title-text { animation: m-scroll 9s ease-in-out 1.5s infinite alternate; }
+    @keyframes m-scroll { to { transform: translateX(var(--shift)); } }
+  }
+  .m-time { flex: none; width: 6.4em; text-align: right; font-weight: 700; font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: #2b2118; }
   .m-body { display: flex; flex-direction: column; gap: 2px; padding: 6px 12px 12px; }
   .m-row { display: flex; align-items: center; gap: 8px; }
   .m-btn {

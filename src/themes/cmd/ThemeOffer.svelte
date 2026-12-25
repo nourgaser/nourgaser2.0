@@ -5,16 +5,18 @@
   // `data-cmd-offer` attribute set by MainLayout's head script), so it neither
   // covers content nor shifts the page while loading.
   import { onMount } from 'svelte';
-  import { getItem, setItem } from '../../../lib/ngxos/core/persist';
-  import { powerOn, powerOff } from '../../../lib/ngxos/core/kernel';
-  import { applyThemeChoice } from '../../../lib/ngxos/effects/themes';
+  import { getItem, setItem } from '../../lib/ngxos/core/persist';
+  import { powerOn, powerOff } from '../../lib/ngxos/core/kernel';
+  import { applyThemeChoice } from '../../lib/ngxos/effects/themes';
 
   const THEME = 'cmd';
   let mode = $state<'offer' | 'on' | 'closed'>('offer');
   let slotEl: HTMLDivElement | undefined;
 
+  // Not shown while the theme is already what the page looks like (for example
+  // when it is the seasonal default).
   function themeIsOn(): boolean {
-    return getItem('ngx.power') === 'on' && getItem('ngx.theme') === THEME;
+    return document.documentElement.getAttribute('data-theme') === THEME;
   }
 
   function sync(): void {

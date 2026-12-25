@@ -3,9 +3,9 @@
 // `cmd` command is typed (dynamic import).
 import { createGame, type Platform, type Stdin } from './engine';
 import { Screen } from './screen';
-import { shellState, attachProgram, detachProgram } from '../../core/shell.svelte';
-import { on } from '../../core/events';
-import { prefersReducedMotion } from '../../effects/motion';
+import { shellState, attachProgram, detachProgram } from '../../../lib/ngxos/core/shell.svelte';
+import { on } from '../../../lib/ngxos/core/events';
+import { prefersReducedMotion } from '../../../lib/ngxos/effects/motion';
 
 const isWs = (c: string) => c === ' ' || c === '\n' || c === '\t' || c === '\r' || c === '\v' || c === '\f';
 

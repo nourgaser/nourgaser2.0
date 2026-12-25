@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
 import PageHero from '../../components/astro/PageHero.astro';
-import ThemeOffer from '../../components/svelte/ngxos/ThemeOffer.svelte';
+import ThemeOffer from '../../themes/cmd/ThemeOffer.svelte';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');

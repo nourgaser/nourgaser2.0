@@ -2,7 +2,7 @@
 // routed through gain nodes, so tracks fade in/out and crossfade into each
 // other (the playlist loops without a gap). Works on iOS because volume is
 // applied by gain nodes, not element.volume.
-import { TRACKS } from './tracks';
+import { tracks, trackAt } from './tracks';
 import { music, persistChoice, savePosition, themeAllowsMusic } from './music.svelte';
 
 const FADE_IN = 1.8;
@@ -131,8 +131,8 @@ export function seekTo(seconds: number): void {
   const el = slots[active]?.el;
   if (!el || !el.src || !Number.isFinite(el.duration)) return;
   el.currentTime = Math.min(Math.max(0, seconds), Math.max(0, el.duration - CROSS - 0.5));
-  syncTime();
-  savePos();
+  // Show where the audio really is, not where we asked it to go.
+  el.addEventListener('seeked', () => { syncTime(); savePos(); }, { once: true });
 }
 
 function tick(): void {
@@ -143,7 +143,7 @@ function tick(): void {
   const d = s.el.duration;
   if (!crossing && Number.isFinite(d) && d > CROSS * 2 && d - s.el.currentTime <= CROSS) {
     crossing = true;
-    music.index = (music.index + 1) % TRACKS.length;
+    music.index = (music.index + 1) % tracks().length;
     persistChoice();
     void start(music.index, 0, CROSS).then(() => {
       crossing = false;
@@ -156,7 +156,7 @@ async function start(index: number, at: number, fadeSeconds: number): Promise<vo
   await ctx!.resume();
   const previous = slots[active];
   const next = slots[(active + 1) % 2];
-  next.el.src = TRACKS[index].file;
+  next.el.src = trackAt(index)!.file;
   await new Promise<void>((resolve, reject) => {
     const ok = () => {
       cleanup();

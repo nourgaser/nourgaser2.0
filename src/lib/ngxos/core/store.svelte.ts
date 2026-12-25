@@ -2,6 +2,9 @@
 export const ngx = $state({
   poweredOn: false,
   theme: 'default',
+  // The theme the page is showing right now (differs from `theme` when ngxos
+  // is off: then the look is the default, or the seasonal one for new visitors).
+  look: 'default',
   mode: 'normal' as 'normal' | 'hints' | 'terminal',
   // `x`/`y`/`width`/`height` are `null` until the user drags/resizes the
   // window — `null` means "use the default top-right CSS placement/size".

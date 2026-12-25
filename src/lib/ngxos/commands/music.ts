@@ -1,6 +1,6 @@
 import type { CommandModule, TermLine } from '../core/registry';
 import { music, play, pause, jump, select, setVolume, setMuted, themeAllowsMusic } from '../music/music.svelte';
-import { TRACKS } from '../music/tracks';
+import { tracks, trackAt } from '../music/tracks';
 
 const SUBS = ['play', 'pause', 'next', 'prev', 'list', 'volume', 'mute', 'unmute'];
 
@@ -9,25 +9,25 @@ function plain(text: string): TermLine {
 }
 
 function status(): TermLine {
-  const t = TRACKS[music.index];
+  const t = trackAt(music.index)!;
   const vol = music.muted ? 'muted' : `volume ${Math.round(music.volume * 100)}`;
   return plain(`${music.playing ? 'playing' : 'paused'}: ${t.title} (${t.credit}), ${vol}`);
 }
 
 export const musicCommand: CommandModule = {
   name: 'music',
-  description: 'game music: play, pause, next, prev, list, volume <0-100>, mute',
+  description: 'music: play, pause, next, prev, list, volume <0-100>, mute',
   usage: 'music [play|pause|next|prev|list|volume <0-100>|mute|unmute]',
   async run(args) {
     if (!themeAllowsMusic()) {
-      return { lines: [{ kind: 'error', text: "music: only in the game's theme. Try `theme cmd`." }] };
+      return { lines: [{ kind: 'error', text: "music: the current theme has no music." }] };
     }
 
     const sub = args[0] ?? 'status';
 
     if (sub === 'play') {
       const n = Number(args[1]);
-      if (args[1] && Number.isInteger(n) && n >= 1 && n <= TRACKS.length) await select(n - 1);
+      if (args[1] && Number.isInteger(n) && n >= 1 && n <= tracks().length) await select(n - 1);
       else await play();
       return { lines: [status()] };
     }
@@ -41,7 +41,7 @@ export const musicCommand: CommandModule = {
     }
     if (sub === 'list') {
       return {
-        lines: TRACKS.map((t, i) => plain(`${i === music.index ? '>' : ' '} ${i + 1}. ${t.title} - ${t.credit}`)),
+        lines: tracks().map((t, i) => plain(`${i === music.index ? '>' : ' '} ${i + 1}. ${t.title} - ${t.credit}`)),
       };
     }
     if (sub === 'volume') {

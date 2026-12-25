@@ -2,6 +2,7 @@ import { ngx } from './store.svelte';
 import { emit } from './events';
 import { getItem, setItem } from './persist';
 import { applyPowerState, applyTheme, syncFromStorage } from '../effects/power';
+import { seasonTheme } from '../effects/season';
 import { prefersReducedMotion } from '../effects/motion';
 
 let booted = false;
@@ -214,7 +215,7 @@ function initFromUrlParam(): void {
 
 function initStoreFromPersist(): void {
   ngx.poweredOn = getItem('ngx.power') === 'on';
-  ngx.theme = getItem('ngx.theme') ?? 'default';
+  ngx.theme = getItem('ngx.theme') ?? seasonTheme() ?? 'default';
   ngx.terminal = readTerminalState();
   ngx.route = location.pathname;
   ngx.reducedMotion = prefersReducedMotion();
@@ -232,9 +233,6 @@ export function boot(): void {
     initStoreFromPersist();
 
     applyPowerState(ngx.poweredOn);
-    if (ngx.poweredOn) {
-      applyTheme(ngx.theme);
-    }
 
     window.addEventListener('keydown', handleKeydown);
     window.addEventListener('click', handleClick);

@@ -5,11 +5,14 @@ import type { ImageMetadata } from 'astro';
 
 import Logo from '../assets/icons/logo.svg';
 import NgxosShield from '../assets/icons/ngxos-shield.svg';
-import NgxosRoot from '../components/svelte/ngxos/NgxosRoot.svelte';
+import SiteNgxos from '../components/svelte/SiteNgxos.svelte';
 
 import '../styles/reset.css';
 import '../styles/tokens.css';
 import '../styles/themes.css';
+import '../themes/cmd/theme.css';
+import { registerSiteThemes, season } from '../site/themes';
+import { themeIds } from '../lib/ngxos/themes/registry';
 import '../styles/ngxos.css';
 import '../styles/global.css';
 import '../styles/animations.css';
@@ -94,24 +97,31 @@ const structuredData = {
   ],
 };
 
+registerSiteThemes();
+const validThemes = themeIds();
 const currentYear = new Date().getFullYear();
 const projectSlugs = (await getCollection('projects')).map((project) => project.id);
 ---
 
 <html lang="en" data-theme="default">
   <head>
-    <script is:inline>
+    <script is:inline define:vars={{ validThemes, season }}>
       try {
+        const root = document.documentElement;
         const power = localStorage.getItem('ngx.power');
-        const theme = localStorage.getItem('ngx.theme');
-        const validThemes = ['default', 'vgcolors', 'ubuntu', 'fedora', 'cmd'];
-        if (power === 'on') {
-          document.documentElement.setAttribute('data-ngxos', 'on');
-          document.documentElement.setAttribute('data-theme', validThemes.includes(theme) ? theme : 'default');
-        }
-        // Reserve the CMD-theme offer's space before first paint (no layout shift).
-        if (!(power === 'on' && theme === 'cmd') && localStorage.getItem('ngx.cmdoffer') !== 'dismissed') {
-          document.documentElement.setAttribute('data-cmd-offer', '');
+        const stored = localStorage.getItem('ngx.theme');
+        const now = Date.now();
+        const inSeason =
+          now >= new Date(season.from + 'T00:00:00').getTime() && now <= new Date(season.until + 'T23:59:59.999').getTime();
+        // Same rule as the engine's lookTheme(): ngxos switched off = plain default;
+        // otherwise the saved choice, else the seasonal default while it runs.
+        const look = power === 'off' ? 'default' : stored || (inSeason ? season.theme : 'default');
+        if (power === 'on') root.setAttribute('data-ngxos', 'on');
+        root.setAttribute('data-theme', validThemes.includes(look) ? look : 'default');
+        if (inSeason) root.setAttribute('data-season', 'on');
+        // Reserve the theme offer's space before first paint (no layout shift).
+        if (look !== 'cmd' && localStorage.getItem('ngx.cmdoffer') !== 'dismissed') {
+          root.setAttribute('data-cmd-offer', '');
         }
       } catch {}
     </script>
@@ -278,6 +288,6 @@ const projectSlugs = (await getCollection('projects')).map((project) => project.
       }
     </script>
 
-    <NgxosRoot client:idle projectSlugs={projectSlugs} />
+    <SiteNgxos client:idle projectSlugs={projectSlugs} />
   </body>
 </html>

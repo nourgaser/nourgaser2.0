@@ -2,7 +2,7 @@
 // files) are only imported/fetched on the first press of play.
 import { ngx } from '../core/store.svelte';
 import { getItem, setItem } from '../core/persist';
-import { TRACKS } from './tracks';
+import { tracks, hasMusic } from './tracks';
 
 const KEY = 'ngx.music';
 const POS_KEY = 'ngx.music.pos';
@@ -14,7 +14,7 @@ function readSaved(): { index: number; volume: number; muted: boolean } {
     if (!raw) return base;
     const p = JSON.parse(raw);
     return {
-      index: Number.isInteger(p.index) && p.index >= 0 && p.index < TRACKS.length ? p.index : 0,
+      index: Number.isInteger(p.index) && p.index >= 0 ? p.index : 0,
       volume: typeof p.volume === 'number' ? Math.min(1, Math.max(0, p.volume)) : 0.6,
       muted: Boolean(p.muted),
     };
@@ -43,7 +43,7 @@ try {
     const raw = window.sessionStorage.getItem(POS_KEY);
     if (raw) {
       const p = JSON.parse(raw);
-      if (Number.isInteger(p.i) && p.i >= 0 && p.i < TRACKS.length && typeof p.t === 'number') {
+      if (Number.isInteger(p.i) && p.i >= 0 && typeof p.t === 'number') {
         music.index = p.i;
         resumeAt = p.t;
       }
@@ -72,7 +72,7 @@ function persist(): void {
 }
 
 export function themeAllowsMusic(): boolean {
-  return ngx.poweredOn && ngx.theme === 'cmd';
+  return ngx.poweredOn && hasMusic();
 }
 
 async function engine() {
@@ -109,7 +109,8 @@ export async function toggle(): Promise<boolean> {
 
 export async function jump(delta: 1 | -1): Promise<boolean> {
   if (!themeAllowsMusic()) return false;
-  music.index = (music.index + delta + TRACKS.length) % TRACKS.length;
+  const n = tracks().length;
+  music.index = (Math.min(music.index, n - 1) + delta + n) % n;
   persist();
   resumeAt = 0;
   if (!music.playing) {
@@ -128,7 +129,7 @@ export async function jump(delta: 1 | -1): Promise<boolean> {
 }
 
 export async function select(index: number): Promise<boolean> {
-  if (index < 0 || index >= TRACKS.length) return false;
+  if (index < 0 || index >= tracks().length) return false;
   music.index = index;
   persist();
   resumeAt = 0;

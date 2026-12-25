@@ -12,8 +12,11 @@
   import StatusHint from './StatusHint.svelte';
   import ThemeDock from './ThemeDock.svelte';
   import MusicDock from './MusicDock.svelte';
+  import { getThemeManifest } from '../../../lib/ngxos/themes/registry';
 
   let { projectSlugs = [] }: { projectSlugs?: string[] } = $props();
+
+  const manifest = $derived(getThemeManifest(ngx.look));
 
   let TerminalWindowComponent: Component | null = $state(null);
 
@@ -54,6 +57,11 @@
   });
 </script>
 
+{#if manifest?.backdrop}
+  {@const Backdrop = manifest.backdrop}
+  <Backdrop />
+{/if}
+
 {#if ngx.poweredOn && ngx.terminal.open && TerminalWindowComponent}
   <TerminalWindowComponent />
 {/if}
@@ -62,7 +70,7 @@
   <HelpOverlay />
   <StatusHint />
   <ThemeDock />
-  {#if ngx.theme === 'cmd'}
+  {#if manifest?.music}
     <MusicDock />
   {/if}
 {/if}

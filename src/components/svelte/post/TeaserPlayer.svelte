@@ -1,7 +1,7 @@
 <script lang="ts">
   // Framed teaser player. Nothing is downloaded until the visitor presses play.
   // Own controls (no native look): play/pause, seek bar, time, sound, fullscreen.
-  let { src, poster, caption = '' }: { src: string; poster?: string; caption?: string } = $props();
+  let { src, poster, caption = '', credit = false }: { src: string; poster?: string; caption?: string; credit?: boolean } = $props();
 
   let video: HTMLVideoElement | undefined = $state();
   let frame: HTMLDivElement | undefined = $state();
@@ -74,6 +74,7 @@
     </div>
   </div>
   {#if caption}<figcaption>{caption}</figcaption>{/if}
+  {#if credit}<p class="teaser-credit">Music: &ldquo;The Ride&rdquo; by Yubatake (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>), edited</p>{/if}
 </figure>
 
 <style>
@@ -106,5 +107,7 @@
   .teaser-time { font-size: var(--text-xs); min-width: 2.6em; font-variant-numeric: tabular-nums; }
   .teaser-seek { flex: 1; min-width: 0; accent-color: #facb54; height: 24px; }
   .teaser-play:focus-visible, .teaser-btn:focus-visible, .teaser-seek:focus-visible { outline: 3px solid #facb54; outline-offset: 2px; }
+  .teaser-credit { margin: 0; font-size: var(--text-xs); color: color-mix(in srgb, var(--text-primary) 62%, transparent); text-align: center; max-width: 40ch; }
+  .teaser-credit a { color: inherit; text-decoration: underline; }
   figcaption { font-size: var(--text-sm); color: color-mix(in srgb, var(--text-primary) 72%, transparent); text-align: center; max-width: 36ch; }
 </style>

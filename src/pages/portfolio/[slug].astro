@@ -114,7 +114,7 @@ const navGroups = portfolioCategoryOrder
           {
             project.data.teaser && (
               <section id="project-teaser" class="project-teaser" aria-label="Teaser">
-                <TeaserPlayer client:visible src={project.data.teaser.src} poster={project.data.teaser.poster?.src} caption="A short look at the demo." />
+                <TeaserPlayer client:visible src={project.data.teaser.src} poster={project.data.teaser.poster?.src} caption="A short look at the demo." credit />
               </section>
             )
           }

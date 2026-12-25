@@ -21,16 +21,16 @@ import earlyLogo from './media/early-logo.webp';
 import ideaNotes from './media/idea-notes-2021.webp';
 import cardSketch from './media/early-card-sketch.webp';
 import cardFrames from './media/early-card-frames.webp';
-import earlierDemo from './media/earlier-demo-2026.webp';
-import liveBattle from './media/live-battle.webp';
-import liveCampaign from './media/live-campaign.webp';
-import posterTall from './media/cover-hero-tall.webp';
+import earlierDemo from './media/earlier-demo-board.webp';
+import liveBattle from './media/live-battle-phone.webp';
+import liveCampaign from './media/live-campaign-phone.webp';
+import posterTall from './media/teaser-poster.webp';
 
 *Written with the help of AI, from Nour's ideas, direction, files and memories.*
 
 <PostFigure src={earlyLogo} size="medium" alt="An early hand-lettered logo for the project." caption="An early logo, drawn by Nour." />
 
-CMD Hero Fights is a two-player tactical card game, and it has been Nour's passion project for more than five years. Quick warning up front: **what exists today is a demo.** A very high-fidelity first version of the idea, not the finished game. This is how it got here.
+CMD Hero Fights is a two-player tactical card game, and it has been Nour's passion project for more than six years. Quick warning up front: **what exists today is a demo.** A very high-fidelity first version of the idea, not the finished game. This is how it got here.
 
 <PostTimeline items={[
   { label: '2020', href: '#y2020' },
@@ -109,13 +109,13 @@ In spring 2026 came another demo ([code](https://github.com/nourgaser/cmd-hero-f
 The current demo is a rebuild that keeps that demo's rules engine. It has two heroes (Commander X and Cloud), over 120 cards, a boss campaign for each hero, and bots up to a small neural network that runs in the browser. Everything is deterministic, so a match is just its setup plus its list of moves.
 
 <Compare thenLabel="Spring 2026" nowLabel="Today's demo">
-<PostFigure slot="then" src={earlierDemo} alt="The earlier demo, spring 2026." caption="The earlier demo." />
-<PostFigure slot="now" src={liveBattle} alt="The first fight in today's demo." caption="The first fight today." />
+<PostFigure slot="then" src={earlierDemo} alt="The board of the earlier demo, spring 2026." caption="The earlier demo's board." />
+<PostFigure slot="now" src={liveBattle} alt="The board in the first fight of today's demo." caption="Today's board, first fight." />
 </Compare>
 
-<TeaserPlayer client:visible src="/data/cmd/teaser-standin.mp4" poster={posterTall.src} caption="A short look at today's demo." />
+<TeaserPlayer client:visible src="/data/cmd/teaser.mp4" poster={posterTall.src} caption="A short look at today's demo." credit />
 
-<PostFigure src={liveCampaign} alt="The campaign map." caption="The campaign map." />
+<PostFigure src={liveCampaign} size="small" alt="The campaign map in today's demo." caption="The campaign map." />
 
 **Made with AI.** Everything before the spring 2026 demo was made without AI: the 2020 game, the drawings, the Figma cards and the Unity demo. AI came in with that demo, and this one is built with it.
 

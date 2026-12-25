@@ -1,7 +1,7 @@
 // Theme registry. A theme is a manifest: id, label and, optionally, music,
 // a backdrop layer, a page offer and extra terminal commands. The engine only
 // knows this shape; the themes themselves live outside src/lib/ngxos and are
-// registered by the site (see src/site/themes.ts).
+// registered by the site (by the site, in its own folder).
 import type { Component } from 'svelte';
 import { registerCommand, type CommandModule } from '../core/registry';
 

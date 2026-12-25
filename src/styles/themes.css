@@ -262,7 +262,7 @@
 
 [data-theme="cmd"] {
   --bg-page:                #1e1430;
-  --bg-nav:                 rgba(20, 16, 12, 0.88);
+  --bg-nav:                 #fff8e8;
   --bg-terminal:            #fff8e8;
   --bg-terminal-header:     #eccc9b;
   --bg-terminal-statusbar:  #fff8e8;
@@ -307,7 +307,7 @@
 }
 
 [data-theme="cmd"] body {
-  background: linear-gradient(#1e1430 0%, #3b2266 55%, #5a2f6a 100%) fixed;
+  background: linear-gradient(#1e1430 0%, #3b2266 55%, #5a2f6a 100%);
   font-family: 'Nunito', system-ui, sans-serif;
 }
 
@@ -386,15 +386,70 @@ html[data-theme="cmd"] .page-hero-scroll-indicator { background: #3b2266; color:
   box-shadow: 0 4px 0 #14100c;
 }
 
-/* The game's golden hills along the top of the footer */
-[data-theme="cmd"] .site-footer { position: relative; border-top: 3px solid #14100c; background: #14100c; padding-top: clamp(60px, 9vw, 110px); }
+/* The game's golden hills (grass, flowers, flags) along the top of the footer */
+[data-theme="cmd"] .site-footer { position: relative; border-top: 3px solid #14100c; background: #14100c; padding-top: clamp(70px, 10vw, 120px); }
 [data-theme="cmd"] .site-footer::before {
   content: '';
   position: absolute; left: 0; right: 0; top: 0;
-  height: clamp(60px, 9vw, 110px);
-  background: url('/themes/cmd/hills.webp') center bottom / cover no-repeat;
+  height: clamp(70px, 10vw, 120px);
+  background: url('/themes/cmd/hills-front.webp') center bottom / cover no-repeat;
   pointer-events: none;
 }
+
+/* The game's world behind the first screen. Only heroes that use the site's
+   generic space pictures are swapped; heroes with real pictures (the game's
+   cover) are left alone. Dusk sky, a few stars, the game's clouds, and the
+   hills with grass and flowers along the bottom. Static, small files. */
+html[data-theme="cmd"] .page-hero:has(.page-hero-media img[src*="space"])::before { display: none; }
+html[data-theme="cmd"] .page-hero-media:has(img[src*="space"]) {
+  background:
+    radial-gradient(1.5px 1.5px at 8% 14%, #fff8e8, transparent 60%),
+    radial-gradient(1.5px 1.5px at 22% 30%, #fff8e8, transparent 60%),
+    radial-gradient(2px 2px at 41% 10%, #fff3c4, transparent 60%),
+    radial-gradient(1.5px 1.5px at 63% 22%, #fff8e8, transparent 60%),
+    radial-gradient(2px 2px at 78% 12%, #fff3c4, transparent 60%),
+    radial-gradient(1.5px 1.5px at 91% 34%, #fff8e8, transparent 60%),
+    linear-gradient(#1e1430 0%, #3b2266 45%, #7a3f7a 76%, #c9707a 100%);
+}
+html[data-theme="cmd"] .page-hero-media:has(img[src*="space"]) picture,
+html[data-theme="cmd"] .page-hero-media:has(img[src*="space"]) img { display: none; }
+html[data-theme="cmd"] .page-hero-media:has(img[src*="space"])::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 14%; height: 26%;
+  background: url('/themes/cmd/clouds.webp') 0 center / auto 100% repeat-x;
+  opacity: 0.4; pointer-events: none;
+}
+html[data-theme="cmd"] .page-hero-media:has(img[src*="space"])::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 22vh, 220px);
+  background: url('/themes/cmd/hills-front.webp') center bottom / cover no-repeat;
+  pointer-events: none;
+}
+
+/* Cream card look (ink outline, sticker shadow) for panels, list cards and the menu bar */
+html[data-theme="cmd"] .not-found-card,
+html[data-theme="cmd"] .business-panel,
+html[data-theme="cmd"] .hobby-card,
+html[data-theme="cmd"] .about-box,
+html[data-theme="cmd"] .blog-list a,
+html[data-theme="cmd"] .project-header,
+html[data-theme="cmd"] .portfolio-card,
+html[data-theme="cmd"] .project-nav-mobile,
+html[data-theme="cmd"] .project-nav-desktop,
+html[data-theme="cmd"] .game-card,
+html[data-theme="cmd"] .resume-actions,
+html[data-theme="cmd"] .site-header {
+  --text-primary:  #2b2118;
+  --text-accent:   #9e461a;
+  --text-accent-2: #7a3510;
+  --text-dimmed:   #6b5a48;
+  background-color: #faf0e1;
+  color: #2b2118;
+  border: 3px solid #14100c;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #14100c;
+}
+html[data-theme="cmd"] .site-header { background-color: #fff8e8; border-radius: 0; border-width: 0 0 3px 0; box-shadow: 0 3px 0 rgba(20, 16, 12, 0.35); }
+html[data-theme="cmd"] .site-logo { filter: brightness(0); }
+html[data-theme="cmd"] .site-nav-menu[open] .site-nav-links-mobile { background-color: #fff8e8; }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-theme="cmd"] .button:active,

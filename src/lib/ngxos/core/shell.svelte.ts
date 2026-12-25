@@ -101,7 +101,34 @@ export const shellState = $state({
   // ambiguous. `selected` is the highlighted candidate's index (zsh
   // menu-select style). `null` when not completing.
   completion: null as { candidates: string[]; selected: number } | null,
+  // Full-screen program output (e.g. `cmd`). While set, the terminal body shows
+  // this console instead of the scrollback; `tail` is the cursor row, shown as
+  // the prompt label so typing happens right where the game's cursor is.
+  screen: null as { head: string; tail: string } | null,
 });
+
+// While a full-screen program runs, submitted lines go to it instead of the shell.
+let programSink: ((raw: string) => void) | null = null;
+let programInterrupt: (() => void) | null = null;
+
+export function attachProgram(sink: (raw: string) => void, interrupt: () => void): void {
+  programSink = sink;
+  programInterrupt = interrupt;
+}
+
+export function detachProgram(): void {
+  programSink = null;
+  programInterrupt = null;
+}
+
+export function interruptProgram(): boolean {
+  if (!programInterrupt) {
+    return false;
+  }
+
+  programInterrupt();
+  return true;
+}
 
 interface PendingRead {
   resolve(value: string): void;
@@ -172,6 +199,11 @@ function buildContext(): CommandContext {
 }
 
 export async function submitLine(raw: string): Promise<void> {
+  if (programSink) {
+    programSink(raw);
+    return;
+  }
+
   const trimmed = raw.trim();
 
   // A pending `readLine` (program mode) claims this input instead of it

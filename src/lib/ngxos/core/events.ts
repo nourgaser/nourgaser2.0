@@ -6,6 +6,7 @@ export type NgxEventName =
   | 'ngxos:theme-change'
   | 'ngxos:section-focus'
   | 'ngxos:terminal-open'
+  | 'ngxos:terminal-close'
   | 'ngxos:content-swapped';
 
 export function emit(name: NgxEventName, detail?: unknown): void {

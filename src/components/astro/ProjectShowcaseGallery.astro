@@ -173,7 +173,7 @@ const liveLinks = [links?.live].filter((value): value is string => Boolean(value
               </p>
             ))
             : liveContact
-              ? <p>It's in closed beta, and you're welcome to join. <a href={`mailto:${liveContact.email}`}>Send me an email</a> or a message on <a href={liveContact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>, and I'll send you the link.</p>
+              ? <p class="showcase-contact">It's in closed beta, and you're welcome to join. <a href={`mailto:${liveContact.email}`}>Send me an email</a> or a message on <a href={liveContact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>, and I'll send you the link.</p>
               : <p>No public demo.</p>
         }
       </section>
@@ -182,6 +182,8 @@ const liveLinks = [links?.live].filter((value): value is string => Boolean(value
 </section>
 
 <style>
+  .showcase-live-heading { margin-top: var(--space-4); }
+  .showcase-contact a { color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px; }
   .showcase-caption { flex: none; margin: 0; padding: var(--space-2) var(--space-3) var(--space-2); font-size: var(--text-sm); line-height: 1.35; text-align: center; background: color-mix(in srgb, var(--bg-nav) 92%, transparent); border-top: 1px solid var(--portfolio-gallery-border); }
   .project-showcase {
     display: grid;

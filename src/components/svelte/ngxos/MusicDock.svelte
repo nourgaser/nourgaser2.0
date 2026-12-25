@@ -31,7 +31,8 @@
   }
   // While the visitor drags the seek bar the clock follows the thumb.
   let scrub = $state<number | null>(null);
-  const shownTime = $derived(scrub !== null ? scrub * music.duration : music.time);
+  const total = $derived(music.duration || track.seconds);
+  const shownTime = $derived(scrub !== null ? scrub * total : music.time);
   const progress = $derived(music.duration ? Math.min(1, music.time / music.duration) : 0);
   const volume = $derived(music.muted ? 0 : music.volume);
 </script>
@@ -40,7 +41,7 @@
   <header class="m-head">
     <svg class="m-note" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 14.5V4l8-1.5v10.5" /><circle cx="6" cy="14.5" r="2.4" /><circle cx="14" cy="13" r="2.4" /></svg>
     <span class="m-title" aria-live="polite" title={`${track.title} - ${track.credit}`}>{track.title}</span>
-    <span class="m-time" aria-hidden="true">{clock(shownTime)} / {music.duration ? clock(music.duration) : '-:--'}</span>
+    <span class="m-time" aria-hidden="true">{clock(shownTime)} / {clock(total)}</span>
   </header>
   <div class="m-body">
     <GameSlider
@@ -89,19 +90,20 @@
     left: var(--space-4);
     z-index: var(--z-overlay);
     box-sizing: border-box;
-    width: min(calc(100% - 24px), 440px);
+    width: min(calc(100vw - 24px), 440px);
     background: #fff8e8;
     color: #2b2118;
-    border: 3px solid #14100c;
+    border: 3px solid #eccc9b;
     border-radius: 14px;
-    box-shadow: 0 4px 0 #14100c;
+    box-shadow: 0 0 0 3px #14100c, 0 7px 0 #14100c, 0 0 0 5px rgba(236, 204, 155, 0.35);
     font-family: 'Nunito', system-ui, sans-serif;
     overflow: hidden;
   }
   /* In the footer dock: normal flow, centered, never over content. */
   .ngx-music-dock--slotted {
     position: static;
-    margin: var(--space-4) auto var(--space-2);
+    width: min(calc(100vw - 32px), 360px);
+    margin: var(--space-4) auto var(--space-3);
   }
   .m-head {
     display: flex;
@@ -115,11 +117,13 @@
   .m-note path { fill: none; }
   .m-title {
     flex: 1 1 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     min-width: 0;
     font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif;
     font-size: 1.15rem;
     line-height: 1.2;
-    overflow-wrap: anywhere;
   }
   .m-time { flex: none; font-weight: 700; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: #2b2118; }
   .m-body { display: flex; flex-direction: column; gap: 2px; padding: 6px 12px 12px; }

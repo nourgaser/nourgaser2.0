@@ -399,23 +399,26 @@ html[data-theme="cmd"] .site-footer {
   --hills-h: clamp(70px, 10vw, 120px);
   position: relative;
   border-top: 0;
-  background: linear-gradient(to bottom, transparent 0, transparent var(--hills-h), #887533 var(--hills-h), #14100c calc(var(--hills-h) + 56px), #14100c 100%);
+  background: linear-gradient(to bottom, transparent var(--hills-h), #14100c var(--hills-h));
   padding-top: calc(var(--hills-h) + 44px);
 }
 html[data-theme="cmd"] .site-footer::before {
   content: '';
   position: absolute; left: 0; right: 0; top: 0;
-  height: var(--hills-h);
-  background: url('/themes/cmd/hills-front.webp') center top / cover no-repeat;
+  height: calc(var(--hills-h) + 36px);
+  background:
+    url('/themes/cmd/hills-front.webp') center top / 100% var(--hills-h) no-repeat,
+    linear-gradient(to bottom, transparent var(--hills-h), #887533 var(--hills-h), #14100c 100%);
   pointer-events: none;
 }
+html[data-theme="cmd"] a.showcase-tab--muted { opacity: 1; }
 
 /* The game's world behind the first screen. Only heroes that use the site's
    generic space pictures are swapped; heroes with real pictures (the game's
    cover) are left alone. Dusk sky, a few stars, the game's clouds, and the
    hills with grass and flowers along the bottom. Static, small files. */
-html[data-theme="cmd"] .page-hero:has(.page-hero-media img[src*="space"])::before { display: none; }
-html[data-theme="cmd"] .page-hero-media:has(img[src*="space"]) {
+html[data-theme="cmd"] .page-hero:has(.page-hero-media img:is([src*="space"], [src*="statue"], [src*="control_room"], [src*="galaxy"], [src*="sunset"], [src*="sword"]))::before { display: none; }
+html[data-theme="cmd"] .page-hero-media:has(img:is([src*="space"], [src*="statue"], [src*="control_room"], [src*="galaxy"], [src*="sunset"], [src*="sword"])) {
   background:
     radial-gradient(1.5px 1.5px at 8% 14%, #fff8e8, transparent 60%),
     radial-gradient(1.5px 1.5px at 22% 30%, #fff8e8, transparent 60%),
@@ -425,14 +428,14 @@ html[data-theme="cmd"] .page-hero-media:has(img[src*="space"]) {
     radial-gradient(1.5px 1.5px at 91% 34%, #fff8e8, transparent 60%),
     linear-gradient(#1e1430 0%, #3b2266 45%, #7a3f7a 76%, #c9707a 100%);
 }
-html[data-theme="cmd"] .page-hero-media:has(img[src*="space"]) picture,
-html[data-theme="cmd"] .page-hero-media:has(img[src*="space"]) img { display: none; }
-html[data-theme="cmd"] .page-hero-media:has(img[src*="space"])::before {
+html[data-theme="cmd"] .page-hero-media:has(img:is([src*="space"], [src*="statue"], [src*="control_room"], [src*="galaxy"], [src*="sunset"], [src*="sword"])) picture,
+html[data-theme="cmd"] .page-hero-media:has(img:is([src*="space"], [src*="statue"], [src*="control_room"], [src*="galaxy"], [src*="sunset"], [src*="sword"])) img { display: none; }
+html[data-theme="cmd"] .page-hero-media:has(img:is([src*="space"], [src*="statue"], [src*="control_room"], [src*="galaxy"], [src*="sunset"], [src*="sword"]))::before {
   content: ''; position: absolute; left: 0; right: 0; top: 14%; height: 26%;
   background: url('/themes/cmd/clouds.webp') 0 center / auto 100% repeat-x;
   opacity: 0.4; pointer-events: none;
 }
-html[data-theme="cmd"] .page-hero-media:has(img[src*="space"])::after {
+html[data-theme="cmd"] .page-hero-media:has(img:is([src*="space"], [src*="statue"], [src*="control_room"], [src*="galaxy"], [src*="sunset"], [src*="sword"]))::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 22vh, 220px);
   background: url('/themes/cmd/hills-front.webp') center top / cover no-repeat;
   -webkit-mask-image: linear-gradient(#000 70%, transparent);
@@ -508,3 +511,34 @@ html[data-theme="cmd"] .site-nav-menu[open] .site-nav-links-mobile { background-
 /* ------------------------------------------------------------------ */
 /* ngxos power state — activation-visual rules live in ngxos.css        */
 /* ------------------------------------------------------------------ */
+
+
+/* Round 3: small links, panels and leftovers get the game's shape */
+html[data-theme="cmd"] .hobby-card::before { display: none; }
+html[data-theme="cmd"] .about-box-media { min-height: 0 !important; }
+html[data-theme="cmd"] .about-box-content a,
+html[data-theme="cmd"] .about-business-links a,
+html[data-theme="cmd"] .post-back,
+html[data-theme="cmd"] .project-back-link {
+  display: inline-block;
+  background: #facb54 !important;
+  color: #2b2118 !important;
+  border: 3px solid #14100c !important;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #14100c;
+  padding: 6px 14px;
+  text-decoration: none;
+  font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+}
+html[data-theme="cmd"] .about-box-content a:active,
+html[data-theme="cmd"] .post-back:active,
+html[data-theme="cmd"] .project-back-link:active { transform: translateY(2px); box-shadow: 0 1px 0 #14100c; }
+html[data-theme="cmd"] .home-links-inner,
+html[data-theme="cmd"] .games-section {
+  border: 3px solid #eccc9b !important;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #14100c;
+}
+html[data-theme="cmd"] .games-section { overflow: hidden; }

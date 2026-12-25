@@ -1,4 +1,5 @@
 ---
+import TeaserPlayer from '../../components/svelte/post/TeaserPlayer.svelte';
 import { getCollection, render } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
 import PageHero from '../../components/astro/PageHero.astro';
@@ -113,13 +114,7 @@ const navGroups = portfolioCategoryOrder
           {
             project.data.teaser && (
               <section id="project-teaser" class="project-teaser" aria-label="Teaser">
-                <video
-                  controls
-                  playsinline
-                  preload="none"
-                  poster={project.data.teaser.poster?.src}
-                  src={project.data.teaser.src}
-                ></video>
+                <TeaserPlayer client:visible src={project.data.teaser.src} poster={project.data.teaser.poster?.src} caption="A short look at the demo." credit />
               </section>
             )
           }
@@ -217,7 +212,7 @@ const navGroups = portfolioCategoryOrder
     max-width: 70ch;
   }
 
-  .project-teaser video { display: block; width: 100%; max-width: 420px; max-height: 80vh; margin: 0 auto; border: 1px solid var(--border-muted-strong); background: #000; }
+  .project-teaser { display: grid; justify-items: center; margin: var(--space-6) 0; }
 
   .project-content :global(p) {
     margin: 0;

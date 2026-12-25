@@ -1,0 +1,18 @@
+---
+interface Props { year: string; title: string; id: string }
+const { year, title, id } = Astro.props;
+---
+<section class="era" id={id}>
+  <header class="era-head"><span class="era-year">{year}</span><h2>{title}</h2></header>
+  <div class="era-body"><slot /></div>
+</section>
+<style>
+  .era { position: relative; padding-left: var(--space-6); scroll-margin-top: calc(var(--nav-height) + var(--space-4)); }
+  .era::before { content: ''; position: absolute; left: 6px; top: 14px; bottom: calc(var(--space-8) * -1); width: 2px; background: color-mix(in srgb, var(--text-accent) 45%, transparent); }
+  .era::after { content: ''; position: absolute; left: 0; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-accent); box-shadow: 0 0 0 4px var(--bg-page, #03070f); }
+  .era-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
+  .era-year { font-size: var(--text-sm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-accent); border: 1px solid var(--text-accent); border-radius: 999px; padding: 2px var(--space-3); white-space: nowrap; }
+  .era-head :global(h2) { margin: 0; font-size: var(--text-xl); line-height: var(--leading-tight); }
+  .era-body { display: grid; gap: var(--space-4); min-width: 0; padding-bottom: var(--space-8); }
+  .era-body :global(p), .era-body :global(blockquote) { margin: 0; }
+</style>

@@ -7,7 +7,7 @@ and replaces the container `nourgaser-com` behind nginx-proxy (nourgaser.com, Le
 Before going live
 1. `agent/cmd-hero-fights-page` already contains `main` and `agent/terminal-game` (16 commits ahead of main, no conflicts).
 2. Build there with exit 0 and `astro check` 0 errors (done on the desktop copy).
-3. Final teaser: replace `public/data/cmd/teaser-standin.mp4` (or change `teaser.src` in the project and blog frontmatter). Remove the `teaser` block to hide the slot.
+3. Final teaser: replace `public/data/cmd/teaser.mp4` (or change `teaser.src` in the project and blog frontmatter). Remove the `teaser` block to hide the slot.
 4. The game address stays hidden while `GAME_LINK_PUBLIC = false` in `src/data/game-link.ts`.
    To show the link later: set it to `true`, build, push. One step.
 

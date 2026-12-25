@@ -1,6 +1,6 @@
 import { getItem } from '../core/persist';
 
-const VALID_THEMES = ['default', 'vgcolors', 'ubuntu', 'fedora'];
+const VALID_THEMES = ['default', 'vgcolors', 'ubuntu', 'fedora', 'cmd'];
 
 export function applyTheme(id: string): void {
   const theme = VALID_THEMES.includes(id) ? id : 'default';

@@ -104,10 +104,14 @@ const projectSlugs = (await getCollection('projects')).map((project) => project.
       try {
         const power = localStorage.getItem('ngx.power');
         const theme = localStorage.getItem('ngx.theme');
-        const validThemes = ['default', 'vgcolors', 'ubuntu', 'fedora'];
+        const validThemes = ['default', 'vgcolors', 'ubuntu', 'fedora', 'cmd'];
         if (power === 'on') {
           document.documentElement.setAttribute('data-ngxos', 'on');
           document.documentElement.setAttribute('data-theme', validThemes.includes(theme) ? theme : 'default');
+        }
+        // Reserve the CMD-theme offer's space before first paint (no layout shift).
+        if (!(power === 'on' && theme === 'cmd') && localStorage.getItem('ngx.cmdoffer') !== 'dismissed') {
+          document.documentElement.setAttribute('data-cmd-offer', '');
         }
       } catch {}
     </script>

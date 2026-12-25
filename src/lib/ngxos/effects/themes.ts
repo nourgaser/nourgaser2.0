@@ -16,6 +16,7 @@ export const themes: ThemeInfo[] = [
   { id: 'vgcolors', label: 'VG Colors' },
   { id: 'ubuntu', label: 'Ubuntu' },
   { id: 'fedora', label: 'Fedora' },
+  { id: 'cmd', label: 'CMD Hero Fights' },
 ];
 
 export function isThemeId(id: string): boolean {

@@ -172,9 +172,11 @@ const homeSections = [
     color: inherit;
   }
 
-  .home-link-card:not(.home-link-card--home):hover {
-    border-color: color-mix(in srgb, var(--text-accent) 56%, transparent);
-    background: rgba(9, 16, 30, 0.88);
+  @media (hover: hover) and (pointer: fine) {
+    .home-link-card:not(.home-link-card--home):hover {
+      border-color: color-mix(in srgb, var(--text-accent) 56%, transparent);
+      background: rgba(9, 16, 30, 0.88);
+    }
   }
 
   .home-link-card--home {
@@ -186,11 +188,13 @@ const homeSections = [
     filter: brightness(1.22) contrast(1.1);
   }
 
-  .home-link-card--home:hover {
-    border-color: color-mix(in srgb, var(--text-accent) 56%, transparent);
-    background-color: transparent;
-    background-image: var(--home-link-bg-image);
-    filter: brightness(1.26) contrast(1.12);
+  @media (hover: hover) and (pointer: fine) {
+    .home-link-card--home:hover {
+      border-color: color-mix(in srgb, var(--text-accent) 56%, transparent);
+      background-color: transparent;
+      background-image: var(--home-link-bg-image);
+      filter: brightness(1.26) contrast(1.12);
+    }
   }
 
   .home-link-title {

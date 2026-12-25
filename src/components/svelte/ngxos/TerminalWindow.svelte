@@ -654,7 +654,11 @@
     transition: background-color 120ms ease;
   }
 
-  .ngxos-terminal-icon-button:hover,
+  @media (hover: hover) and (pointer: fine) {
+    .ngxos-terminal-icon-button:hover {
+      background: color-mix(in srgb, var(--text-accent) 15%, transparent);
+    }
+  }
   .ngxos-terminal-icon-button:focus-visible {
     background: color-mix(in srgb, var(--text-accent) 15%, transparent);
   }
@@ -769,7 +773,11 @@
     cursor: pointer;
   }
 
-  .ngxos-terminal-menu-row:hover,
+  @media (hover: hover) and (pointer: fine) {
+    .ngxos-terminal-menu-row:hover {
+      background: var(--bg-button);
+    }
+  }
   .ngxos-terminal-menu-row:focus-visible {
     background: var(--bg-button);
   }

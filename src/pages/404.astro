@@ -73,8 +73,10 @@ import MainLayout from '../layouts/MainLayout.astro';
     padding: var(--space-1) var(--space-3);
   }
 
-  .not-found-links a:hover {
-    color: color-mix(in srgb, var(--text-accent) 75%, transparent);
+  @media (hover: hover) and (pointer: fine) {
+    .not-found-links a:hover {
+      color: color-mix(in srgb, var(--text-accent) 75%, transparent);
+    }
   }
 
   @media (max-width: 720px) {

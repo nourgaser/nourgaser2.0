@@ -54,7 +54,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
       </button>
     {/if}
-    <div class="teaser-bar" class:teaser-bar--idle={!started}>
+    <div class="teaser-bar" inert={!started} class:teaser-bar--idle={!started}>
       <button type="button" class="teaser-btn" onclick={toggle} aria-label={playing ? 'Pause' : 'Play'}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           {#if playing}<path d="M6 5h4v14H6zM14 5h4v14h-4z" />{:else}<path d="M8 5v14l11-7z" />{/if}
@@ -93,7 +93,7 @@
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
     width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
     background: var(--bg-button, #facb54); color: var(--text-primary, #fff);
-    border: 3px solid var(--teaser-ink, #14100c); box-shadow: 0 4px 0 var(--teaser-ink, #14100c);
+    border: 3px solid var(--teaser-ink, #14100c); box-shadow: 0 var(--button-drop, 4px) 0 var(--teaser-ink, #14100c);
   }
   .teaser-play svg { width: 34px; height: 34px; fill: currentColor; margin-left: 4px; }
   .teaser-bar {
@@ -102,7 +102,9 @@
   }
   .teaser-bar--idle { opacity: 0.0; pointer-events: none; }
   .teaser-btn { width: 36px; height: 36px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; border-radius: 8px; padding: 0; }
-  .teaser-btn:hover { background: rgba(255, 248, 232, 0.18); }
+  @media (hover: hover) and (pointer: fine) {
+    .teaser-btn:hover { background: rgba(255, 248, 232, 0.18); }
+  }
   .teaser-btn svg { width: 22px; height: 22px; fill: currentColor; }
   .teaser-time { font-size: var(--text-xs); min-width: 2.6em; font-variant-numeric: tabular-nums; }
   /* Drawn like the music player's slider; the input itself keeps keyboard, touch and screen reader support. */

@@ -37,8 +37,10 @@ const game = await getEntry('projects', 'cmd-hero-fights');
     background: linear-gradient(135deg, rgba(240, 192, 74, 0.14), rgba(8, 13, 23, 0.85) 55%);
     border: 1px solid #f0c04a; box-shadow: 0 0 0 1px rgba(240, 192, 74, 0.25), 0 0 28px rgba(240, 192, 74, 0.18);
   }
-  .featured-game-card:hover, .featured-game-card:focus-visible { box-shadow: 0 0 0 1px #f0c04a, 0 0 36px rgba(240, 192, 74, 0.35); }
-  .featured-game-card:focus-visible { outline: 2px solid #fff3c4; outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) {
+    .featured-game-card:hover { box-shadow: 0 0 0 1px #f0c04a, 0 0 36px rgba(240, 192, 74, 0.35); }
+  }
+  .featured-game-card:focus-visible { box-shadow: 0 0 0 1px #f0c04a, 0 0 36px rgba(240, 192, 74, 0.35); outline: 2px solid #fff3c4; outline-offset: 3px; }
   .featured-game-card :global(.featured-game-art) { width: 100%; height: auto; display: block; border: 1px solid rgba(240, 192, 74, 0.6); }
   .featured-game-copy { display: grid; gap: var(--space-2); }
   .featured-game-kicker { color: #f0c04a; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8em; }
@@ -48,7 +50,9 @@ const game = await getEntry('projects', 'cmd-hero-fights');
     width: fit-content; margin-top: var(--space-2); padding: var(--space-2) var(--space-4);
     background: #f0c04a; color: #1b1405; font-weight: 700;
   }
-  .featured-game-card:hover .featured-game-cta { background: #ffd978; }
+  @media (hover: hover) and (pointer: fine) {
+    .featured-game-card:hover .featured-game-cta { background: #ffd978; }
+  }
   @media (max-width: 720px) {
     .featured-game { width: var(--content-shell-width-mobile); }
     .featured-game-card { grid-template-columns: 1fr; }

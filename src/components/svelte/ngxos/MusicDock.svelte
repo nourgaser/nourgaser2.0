@@ -161,13 +161,12 @@
     border: 3px solid #14100c;
     border-radius: 12px;
     background: #eccc9b;
-    box-shadow: 0 3px 0 #14100c;
+    box-shadow: 0 var(--button-drop, 3px) 0 #14100c;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   .m-btn--main { background: #facb54; }
   .m-btn--vol { margin-left: 4px; }
-  .m-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #14100c; }
   .m-btn:focus-visible { outline: 3px solid #4fb8f2; outline-offset: 2px; }
   .m-btn svg { width: 20px; height: 20px; fill: #14100c; stroke: #14100c; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .m-dots { font-weight: 700; letter-spacing: 1px; }
@@ -175,5 +174,4 @@
     .m-btn { width: 42px; height: 42px; }
     .m-row { gap: 6px; }
   }
-  @media (prefers-reduced-motion: reduce) { .m-btn:active { transform: none; } }
 </style>

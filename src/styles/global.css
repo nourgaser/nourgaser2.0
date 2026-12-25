@@ -93,8 +93,10 @@ body {
   transition: color var(--duration-base) var(--ease-default);
 }
 
-.site-nav-links a:hover {
-  color: color-mix(in srgb, var(--text-accent) 78%, transparent);
+@media (hover: hover) and (pointer: fine) {
+  .site-nav-links a:hover {
+    color: color-mix(in srgb, var(--text-accent) 78%, transparent);
+  }
 }
 
 .site-nav-links a:active {
@@ -111,8 +113,10 @@ body {
   text-decoration-thickness: 1px;
 }
 
-.site-nav-links a[aria-current="page"]:hover {
-  color: var(--text-accent);
+@media (hover: hover) and (pointer: fine) {
+  .site-nav-links a[aria-current="page"]:hover {
+    color: var(--text-accent);
+  }
 }
 
 .site-logo {
@@ -207,7 +211,12 @@ html[data-season] .look-switch-slot {
   touch-action: manipulation;
 }
 
-.ngx-power-button:hover,
+@media (hover: hover) and (pointer: fine) {
+  .ngx-power-button:hover {
+    filter: brightness(1.4);
+    transform: scale(1.08);
+  }
+}
 .ngx-power-button:focus-visible {
   filter: brightness(1.4);
   transform: scale(1.08);
@@ -241,8 +250,10 @@ html[data-season] .look-switch-slot {
   transition: color var(--duration-base) var(--ease-default);
 }
 
-.site-footer-social a:hover {
-  color: color-mix(in srgb, var(--text-primary) 75%, transparent);
+@media (hover: hover) and (pointer: fine) {
+  .site-footer-social a:hover {
+    color: color-mix(in srgb, var(--text-primary) 75%, transparent);
+  }
 }
 
 .site-footer-social a:active {
@@ -359,10 +370,12 @@ html[data-season] .look-switch-slot {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
-.post-body a:not([class]):hover,
-.project-content a:not([class]):hover {
-  color: var(--text-primary);
-  text-decoration-thickness: 2px;
+@media (hover: hover) and (pointer: fine) {
+  .post-body a:not([class]):hover,
+  .project-content a:not([class]):hover {
+    color: var(--text-primary);
+    text-decoration-thickness: 2px;
+  }
 }
 .post-body a:not([class]):focus-visible,
 .project-content a:not([class]):focus-visible {

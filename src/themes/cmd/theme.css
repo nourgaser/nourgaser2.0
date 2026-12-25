@@ -111,7 +111,7 @@ html[data-theme="cmd"] .ngx-theme-dock {
 [data-theme="cmd"] button[class*="button"]:not(.ngxos-terminal-icon-button):not(.ngx-power-button) {
   border: 3px solid #14100c;
   border-radius: 14px;
-  box-shadow: 0 4px 0 #14100c;
+  box-shadow: 0 var(--button-drop, 4px) 0 #14100c;
   background: #facb54;
   color: #2b2118;
   font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif;
@@ -123,7 +123,7 @@ html[data-theme="cmd"] .page-hero-cta,
 html[data-theme="cmd"] .page-hero-scroll-indicator {
   border: 3px solid #14100c;
   border-radius: 14px;
-  box-shadow: 0 4px 0 #14100c;
+  box-shadow: 0 var(--button-drop, 4px) 0 #14100c;
   font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif;
 }
 html[data-theme="cmd"] .page-hero-cta { background: #facb54; color: #2b2118; }
@@ -190,7 +190,7 @@ html[data-theme="cmd"] .blog-list a::after {
   html[data-theme="cmd"] [data-ngx-frame]:not(.ngxos-terminal)::after,
   html[data-theme="cmd"] .blog-list a::after { animation: none; display: none; }
 }
-html[data-theme="cmd"] .blog-list a { position: relative; background-image: var(--cmd-paper) !important; box-shadow: var(--cmd-inlay), 0 4px 0 #14100c !important; }
+html[data-theme="cmd"] .blog-list a { position: relative; background-image: var(--cmd-paper) !important; box-shadow: var(--cmd-inlay), 0 var(--button-drop, 4px) 0 #14100c !important; }
 
 /* Section title as a tab sitting on its card, and a small flourish under card titles */
 html[data-theme="cmd"] .about-section h2 {
@@ -326,7 +326,7 @@ html[data-theme="cmd"] .site-header {
   border: 3px solid #14100c !important;
   border-radius: 14px;
   background-image: var(--cmd-paper) !important;
-  box-shadow: var(--cmd-inlay), 0 4px 0 #14100c !important;
+  box-shadow: var(--cmd-inlay), 0 var(--button-drop, 4px) 0 #14100c !important;
 }
 html[data-theme="cmd"] .about-box-media { background-color: #14100c; }
 html[data-theme="cmd"] .about-box-media::after { display: none; }
@@ -339,11 +339,13 @@ html[data-theme="cmd"] .featured-game-card {
   border-radius: 14px;
   box-shadow: 0 4px 0 #14100c !important;
 }
-html[data-theme="cmd"] .featured-game-card:hover { background: #fff8e8 !important; }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="cmd"] .featured-game-card:hover { background: #fff8e8 !important; }
+}
 html[data-theme="cmd"] .featured-game-kicker { color: #9e461a !important; }
 html[data-theme="cmd"] .featured-game-card .featured-game-art { border: 3px solid #14100c !important; border-radius: 8px; }
 html[data-theme="cmd"] .featured-game-cta {
-  background: #facb54 !important; color: #2b2118 !important; border: 3px solid #14100c !important; border-radius: 14px; box-shadow: 0 3px 0 #14100c !important;
+  background: #facb54 !important; color: #2b2118 !important; border: 3px solid #14100c !important; border-radius: 14px; box-shadow: 0 var(--button-drop, 3px) 0 #14100c !important;
   font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif; letter-spacing: 0.04em;
 }
 html[data-theme="cmd"] .site-header { background-image: none !important; background-color: #fff8e8 !important; border-radius: 0; border-width: 0 0 3px 0 !important; box-shadow: 0 3px 0 rgba(20, 16, 12, 0.35) !important; }
@@ -365,13 +367,6 @@ html[data-theme="cmd"] .site-header .site-logo-link svg path { fill: #14100c; }
 html[data-theme="cmd"] .showcase-tab--active { color: #2b2118; }
 html[data-theme="cmd"] .site-nav-menu[open] .site-nav-links-mobile { background-color: #fff8e8; }
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-theme="cmd"] .button:active,
-  [data-theme="cmd"] a[class*="button"]:active { transform: translateY(3px); box-shadow: 0 1px 0 #14100c; }
-}
-
-
-
 /* Round 3: small links, panels and leftovers get the game's shape */
 html[data-theme="cmd"] .hobby-card::before { display: none; }
 html[data-theme="cmd"] .about-box-media { min-height: 0 !important; }
@@ -386,16 +381,13 @@ html[data-theme="cmd"] .project-back-link {
   color: #2b2118 !important;
   border: 3px solid #14100c !important;
   border-radius: 12px;
-  box-shadow: 0 3px 0 #14100c;
+  box-shadow: 0 var(--button-drop, 3px) 0 #14100c;
   padding: 6px 14px;
   text-decoration: none;
   font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif;
   font-size: 1.05rem;
   letter-spacing: 0.03em;
 }
-html[data-theme="cmd"] .about-box-content a:active,
-html[data-theme="cmd"] .post-back:active,
-html[data-theme="cmd"] .project-back-link:active { transform: translateY(2px); box-shadow: 0 1px 0 #14100c; }
 html[data-theme="cmd"] .home-links-inner,
 html[data-theme="cmd"] .games-section {
   border: 3px solid #eccc9b !important;
@@ -473,7 +465,7 @@ html[data-theme="cmd"] .not-found-links a {
   color: #2b2118 !important;
   border: 3px solid #14100c !important;
   border-radius: 12px;
-  box-shadow: 0 3px 0 #14100c;
+  box-shadow: 0 var(--button-drop, 3px) 0 #14100c;
   padding: 6px 14px;
   text-decoration: none;
   font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif;
@@ -496,3 +488,73 @@ html[data-theme="cmd"] .page-hero:not(:has(.page-hero-media img:is([src*="space"
 /* On phones the gallery frame is as low as the picture: the hint would cover it. Arrows and thumbnails say the same. */
 @media (max-width: 700px) { html[data-theme="cmd"] .showcase-nav-hint { display: none; } }
 html[data-theme="cmd"] .showcase-thumb-item { border-radius: 14px; overflow: hidden; }
+
+/* Move the control face independently of transforms used to center media controls.
+   The feature link owns the interaction, but only its gold label moves. */
+html[data-theme="cmd"] :is(
+  button:not(.ngxos-terminal-menu-backdrop), summary, .button, a[class*="button"],
+  .featured-game-card, .page-hero-buttons a, .about-box-content a, .blog-list a,
+  .post-back, .tl a, .resume-actions a, .resume-fallback-links a, .project-back-link,
+  .portfolio-links a, .portfolio-card-media, .portfolio-card-body h3 a,
+  a.showcase-tab, .project-nav-item, .business-cta-links a, .not-found-links a,
+  .site-nav-links a, .site-logo-link, .site-footer-social a, a.home-link-inner, .game-card__link
+) {
+  --cmd-depth: 2px;
+  --cmd-ring-offset: 3px;
+  touch-action: manipulation;
+
+  &:is(.page-hero-cta, .page-hero-scroll-indicator, .teaser-play, .blog-list a, .button, a[class*="button"]) {
+    --cmd-depth: 4px;
+  }
+  &:is(.featured-game-card, .m-btn, .theme-offer-btn, .post-back, .project-back-link,
+      .about-box-content a, .resume-actions a, .resume-fallback-links a, .business-cta-links a, .not-found-links a) {
+    --cmd-depth: 3px;
+  }
+  &:is(.showcase-thumb-button, .showcase-tab, .portfolio-card-media, .games-toggle,
+      .project-nav-summary, .game-card__link, .tl a) {
+    --cmd-ring-offset: -4px;
+  }
+
+  &:is(:disabled, [aria-disabled="true"], [data-project-loading="true"] [data-project-switch]) {
+    cursor: not-allowed;
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+
+  &:focus-visible, &.featured-game-card:focus-visible .featured-game-cta {
+    outline: 3px solid var(--text-accent);
+    outline-offset: var(--cmd-ring-offset);
+  }
+
+  &:not(:disabled, [aria-disabled="true"], [data-project-loading="true"] [data-project-switch]) {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(.featured-game-card), &.featured-game-card:hover .featured-game-cta {
+        filter: brightness(1.08);
+        @media (prefers-reduced-motion: no-preference) {
+          translate: 0 -1px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          outline: 2px solid currentColor;
+          outline-offset: var(--cmd-ring-offset);
+        }
+      }
+    }
+
+    &:active:not(.featured-game-card), &.featured-game-card:active .featured-game-cta {
+      --button-drop: 0px;
+      filter: brightness(0.92);
+      @media (prefers-reduced-motion: no-preference) {
+        translate: 0 var(--cmd-depth);
+      }
+    }
+  }
+}
+
+html[data-theme="cmd"] .portfolio-card-body h3 a { display: inline-block; }
+html[data-theme="cmd"] .project-showcase .showcase-nav { opacity: 1; box-shadow: 0 var(--button-drop, 2px) 0 #14100c; }
+html[data-theme="cmd"] .site-nav-links a { color: var(--text-accent); }
+html[data-theme="cmd"] .ngx-power-button { transform: none; }
+html[data-theme="cmd"] .ngx-theme-dock-dot:focus-visible { outline-color: #facb54; }
+html[data-theme="cmd"] .site-footer-social a:active { color: var(--text-primary); }
+html[data-theme="cmd"] .project-showcase .showcase-thumb-button:focus-visible { opacity: 1; }
+html[data-theme="cmd"] .game-card { transform: none; }

@@ -50,7 +50,7 @@ const { currentSlug, groups } = Astro.props;
   </details>
 
   <!-- Desktop: always visible -->
-  <div class="project-nav-desktop" aria-hidden="true">
+  <div class="project-nav-desktop">
     {groups.map((group) => (
       <section class="project-nav-group">
         <h2 class="project-nav-group-label">{group.label}</h2>
@@ -122,9 +122,11 @@ const { currentSlug, groups } = Astro.props;
     transition: color 100ms ease, border-color 100ms ease;
   }
 
-  .project-nav-item:hover {
-    color: var(--text-primary);
-    border-left-color: var(--border-muted-strong);
+  @media (hover: hover) and (pointer: fine) {
+    .project-nav-item:hover {
+      color: var(--text-primary);
+      border-left-color: var(--border-muted-strong);
+    }
   }
 
   .project-nav-item--active {

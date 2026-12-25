@@ -46,6 +46,8 @@
     font-size: var(--text-sm);
     cursor: pointer;
   }
-  .look-switch:hover { color: var(--text-accent); }
+  @media (hover: hover) and (pointer: fine) {
+    .look-switch:hover { color: var(--text-accent); }
+  }
   .look-switch:focus-visible { outline: 3px solid var(--text-accent); outline-offset: 3px; }
 </style>

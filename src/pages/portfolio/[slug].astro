@@ -194,10 +194,12 @@ const navGroups = portfolioCategoryOrder
     background: color-mix(in srgb, var(--bg-terminal-header) 44%, transparent);
   }
 
-  .project-back-link:hover {
-    color: var(--text-primary);
-    border-color: color-mix(in srgb, var(--text-accent) 55%, transparent);
-    background: color-mix(in srgb, var(--bg-terminal-header) 68%, transparent);
+  @media (hover: hover) and (pointer: fine) {
+    .project-back-link:hover {
+      color: var(--text-primary);
+      border-color: color-mix(in srgb, var(--text-accent) 55%, transparent);
+      background: color-mix(in srgb, var(--bg-terminal-header) 68%, transparent);
+    }
   }
 
   .project-note {

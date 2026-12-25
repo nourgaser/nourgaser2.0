@@ -14,5 +14,7 @@ const { items } = Astro.props;
   .tl li { flex: 1 0 auto; }
   .tl a { position: relative; display: grid; justify-items: start; gap: var(--space-2); padding: 0; text-decoration: none !important; color: var(--text-primary) !important; font-size: var(--text-sm); white-space: nowrap; }
   .tl .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--text-accent); margin: 8px 0 0 1px; box-shadow: 0 0 0 4px var(--bg-page, #03070f); position: relative; }
-  .tl a:hover { color: var(--text-accent) !important; }
+  @media (hover: hover) and (pointer: fine) {
+    .tl a:hover { color: var(--text-accent) !important; }
+  }
 </style>

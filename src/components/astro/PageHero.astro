@@ -275,8 +275,10 @@ const heroStyle = [
     color: #e8f0ff;
   }
 
-  .page-hero-cta:hover {
-    background: var(--button-muted-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .page-hero-cta:hover {
+      background: var(--button-muted-hover);
+    }
   }
 
   .page-hero-scroll-indicator {
@@ -290,9 +292,11 @@ const heroStyle = [
     transition: color 0.2s, border-color 0.2s;
   }
 
-  .page-hero-scroll-indicator:hover {
-    color: var(--text-primary);
-    border-color: var(--hero-strip-border);
+  @media (hover: hover) and (pointer: fine) {
+    .page-hero-scroll-indicator:hover {
+      color: var(--text-primary);
+      border-color: var(--hero-strip-border);
+    }
   }
 
   .page-hero-scroll-indicator svg {

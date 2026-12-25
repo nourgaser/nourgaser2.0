@@ -251,7 +251,12 @@ const liveLinks = [links?.live].filter((value): value is string => Boolean(value
     transition: opacity 120ms ease;
   }
 
-  a.showcase-tab--muted:hover,
+  @media (hover: hover) and (pointer: fine) {
+    a.showcase-tab--muted:hover {
+      opacity: 1;
+      text-decoration: none;
+    }
+  }
   a.showcase-tab--muted:focus-visible {
     opacity: 1;
     text-decoration: none;
@@ -311,7 +316,12 @@ const liveLinks = [links?.live].filter((value): value is string => Boolean(value
     opacity: 0.72;
   }
 
-  .showcase-nav:hover,
+  @media (hover: hover) and (pointer: fine) {
+    .showcase-nav:hover {
+      opacity: 1;
+      background: color-mix(in srgb, var(--bg-nav) 92%, transparent);
+    }
+  }
   .showcase-nav:focus-visible {
     opacity: 1;
     background: color-mix(in srgb, var(--bg-nav) 92%, transparent);
@@ -442,9 +452,11 @@ const liveLinks = [links?.live].filter((value): value is string => Boolean(value
     outline-offset: -1px;
   }
 
-  .showcase-thumb-button:hover {
-    opacity: 0.65;
-    filter: saturate(0.88) brightness(0.9);
+  @media (hover: hover) and (pointer: fine) {
+    .showcase-thumb-button:hover {
+      opacity: 0.65;
+      filter: saturate(0.88) brightness(0.9);
+    }
   }
 
   .showcase-thumb-button--selected {

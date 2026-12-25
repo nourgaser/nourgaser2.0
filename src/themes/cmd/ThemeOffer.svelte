@@ -97,7 +97,7 @@
   .theme-offer-btn {
     padding: 4px 14px; min-height: 36px; cursor: pointer;
     background: #eccc9b; color: #2b2118; font: inherit; font-weight: 700;
-    border: 3px solid #14100c; border-radius: 10px; box-shadow: 0 3px 0 #14100c;
+    border: 3px solid #14100c; border-radius: 10px; box-shadow: 0 var(--button-drop, 3px) 0 #14100c;
   }
   .theme-offer-btn--primary { background: #c35d24; color: #fff8e8; }
   .theme-offer-x {

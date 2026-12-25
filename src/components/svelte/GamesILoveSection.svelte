@@ -489,7 +489,12 @@
     text-align: left;
   }
 
-  .games-toggle:hover,
+  @media (hover: hover) and (pointer: fine) {
+    .games-toggle:hover {
+      background: rgba(255, 255, 255, 0.03);
+      outline: none;
+    }
+  }
   .games-toggle:focus-visible {
     background: rgba(255, 255, 255, 0.03);
     outline: none;
@@ -580,8 +585,10 @@
     padding: 0 var(--space-2);
   }
 
-  .search-clear:hover {
-    color: var(--text-primary);
+  @media (hover: hover) and (pointer: fine) {
+    .search-clear:hover {
+      color: var(--text-primary);
+    }
   }
 
   .filters {
@@ -630,9 +637,11 @@
     transition: background var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default);
   }
 
-  .chip:hover {
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-primary);
+  @media (hover: hover) and (pointer: fine) {
+    .chip:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
   }
 
   .chip--active {
@@ -668,8 +677,10 @@
     align-self: flex-end;
   }
 
-  .reset-btn:hover {
-    color: var(--text-primary);
+  @media (hover: hover) and (pointer: fine) {
+    .reset-btn:hover {
+      color: var(--text-primary);
+    }
   }
 
   .result-count {
@@ -700,9 +711,11 @@
     transition: transform var(--duration-fast) var(--ease-default), border-color var(--duration-fast) var(--ease-default);
   }
 
-  .game-card:hover {
-    border-color: var(--text-accent);
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    .game-card:hover {
+      border-color: var(--text-accent);
+      transform: translateY(-2px);
+    }
   }
 
   .game-card__link {
@@ -826,9 +839,11 @@
       border-color var(--duration-fast) var(--ease-default);
   }
 
-  .page-btn:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-primary);
+  @media (hover: hover) and (pointer: fine) {
+    .page-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
   }
 
   .page-btn--active {
@@ -869,8 +884,10 @@
     border-bottom: 1px dotted currentColor;
   }
 
-  .attribution a:hover {
-    color: var(--text-accent);
+  @media (hover: hover) and (pointer: fine) {
+    .attribution a:hover {
+      color: var(--text-accent);
+    }
   }
 
   @media (max-width: 780px) {

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
 import PageHero from '../../components/astro/PageHero.astro';
+import ThemeOffer from '../../components/svelte/ngxos/ThemeOffer.svelte';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -25,6 +26,7 @@ const date = post.data.date.toISOString().slice(0, 10);
       sectionId="post-hero"
       sectionLabel="Post Hero"
     />
+    {post.id === 'cmd-hero-fights-history' && <ThemeOffer client:load />}
     <article class="post-shell">
       <a class="post-back" href="/blog/">All posts</a>
       <div class="post-body"><Content /></div>

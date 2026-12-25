@@ -4,6 +4,7 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import PageHero from '../../components/astro/PageHero.astro';
 import ProjectShowcaseGallery from '../../components/astro/ProjectShowcaseGallery.astro';
 import ProjectNav from '../../components/astro/ProjectNav.astro';
+import ThemeOffer from '../../components/svelte/ngxos/ThemeOffer.svelte';
 import PortfolioProjectEnhancer from '../../components/svelte/PortfolioProjectEnhancer.svelte';
 import { GAME_URL, GAME_LINK_PUBLIC } from '../../data/game-link';
 import { heroImages } from '../../data/image-assets';
@@ -74,6 +75,7 @@ const navGroups = portfolioCategoryOrder
       ctaLabel="Jump to showcase"
     />
 
+    {project.id === 'cmd-hero-fights' && <ThemeOffer client:load />}
     <article class="project-shell">
       <header class="project-header" data-ngx-section="portfolio-header" data-ngx-label="Project Intro" data-ngx-frame>
         <div id="project-links" class="project-links">

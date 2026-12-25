@@ -130,9 +130,9 @@
   }
 
   /* Shown only on mobile/coarse pointers — the exact inverse (De Morgan's)
-     of the terminal's own `(max-width: 768px), (pointer: coarse)` hide
+     of the terminal's own `(max-width: 699px), (max-height: 449px)` hide
      query, so the two conditions can never both be true or both be false. */
-  @media (min-width: 769px) and (pointer: fine) {
+  @media (min-width: 700px) and (min-height: 450px) {
     .ngx-theme-dock {
       display: none;
     }

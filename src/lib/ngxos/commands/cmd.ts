@@ -2,7 +2,7 @@ import type { CommandModule } from '../core/registry';
 
 export const cmdCommand: CommandModule = {
   name: 'cmd',
-  description: 'play CMD Hero Fights (Ctrl+C to quit)',
+  description: 'play CMD Hero Fights (Ctrl+C or /quit to quit)',
   async run() {
     // Loaded only now, so the game costs nothing until someone asks for it.
     const { runCmdHeroFights } = await import('../games/cmdherofights/session');

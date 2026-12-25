@@ -114,7 +114,7 @@
   /* In the footer dock: normal flow, centered, never over content. */
   .ngx-music-dock--slotted {
     position: static;
-    width: min(calc(100vw - 32px), 360px);
+    width: min(100%, 360px);
     margin: 0 auto var(--space-8);
   }
   .m-head {

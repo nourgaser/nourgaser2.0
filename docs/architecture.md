@@ -929,3 +929,14 @@ The system is defined as:
 **A static/SSR-first Astro portfolio enhanced by a Svelte-powered client runtime called ngxos that attaches to semantic section containers and augments them with terminal interaction, keyboard navigation, theme control, and system-like visual effects.**
 
 This architecture prioritizes performance, progressive enhancement, maintainability, and experiential design.
+
+## How to make a theme
+
+The ngxos engine (`src/lib/ngxos`, `src/components/svelte/ngxos`) has no theme-specific code. A theme is a folder outside it, plus one registration. `tools/check-engine-boundary.sh` fails if the engine imports the site or a theme.
+
+1. **Look.** Write the theme's CSS under `[data-theme="<id>"]` (see `src/themes/cmd/theme.css`; the built-in themes are in `src/styles/themes.css`). Import it from `MainLayout.astro`. Style through the CSS variables the engine already reads (`--bg-page`, `--text-primary`, `--text-accent`, ...).
+2. **Manifest.** Export a `ThemeManifest` (`src/lib/ngxos/themes/registry.ts`): `id`, `label`, and optionally `music: { tracks }` (shows the footer player and enables the `music` command), `backdrop` (a Svelte component drawn behind the page while the theme is active) and `commands` (extra terminal commands).
+3. **Register.** Add it in `src/site/themes.ts` (`registerTheme(...)`). The same registry gives `MainLayout.astro` its list of valid themes for the pre-paint script.
+4. **Season (optional).** `season` in `src/site/themes.ts` (`theme`, `from`, `until`) makes a theme the default for new visitors in that window, checked in the visitor's browser. It only changes the look: a visitor who picked a theme or switched ngxos off keeps that, and the terminal, keyboard layer and music stay behind the power switch.
+
+Accessibility rules for themes: keep focus outlines visible, text contrast at least 4.5:1 (3:1 for large text), decorative layers `aria-hidden` and behind content, and no motion with `prefers-reduced-motion`.

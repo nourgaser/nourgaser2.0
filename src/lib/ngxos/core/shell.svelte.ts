@@ -101,10 +101,12 @@ export const shellState = $state({
   // ambiguous. `selected` is the highlighted candidate's index (zsh
   // menu-select style). `null` when not completing.
   completion: null as { candidates: string[]; selected: number } | null,
-  // Full-screen program output (e.g. `cmd`). While set, the terminal body shows
+  // Full-screen program output (a theme command). While set, the terminal body shows
   // this console instead of the scrollback; `tail` is the cursor row, shown as
   // the prompt label so typing happens right where the game's cursor is.
   screen: null as { head: string; tail: string } | null,
+  // Breadcrumb text shown in the header while a full-screen program runs.
+  screenTitle: '',
 });
 
 // While a full-screen program runs, submitted lines go to it instead of the shell.

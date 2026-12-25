@@ -269,7 +269,7 @@
   }
 
   function handleInputKeydownInner(event: KeyboardEvent): void {
-    // Ctrl+C quits a running full-screen program (e.g. `cmd`), like a real terminal.
+    // Ctrl+C quits a running full-screen program (a theme command), like a real terminal.
     if (event.ctrlKey && !event.altKey && !event.metaKey && event.key.toLowerCase() === 'c' && shellState.screen) {
       if (!window.getSelection()?.toString()) {
         event.preventDefault();
@@ -452,7 +452,7 @@
         <img src={shieldUrl} alt="" aria-hidden="true" class="ngxos-terminal-brand-icon" />
         <span>ngxos</span>
       </span>
-      <span class="ngxos-terminal-breadcrumb">{shellState.screen ? 'CMD Hero Fights - Ctrl+C or /quit' : `guest@ngxos:${cwdDisplay()}`}</span>
+      <span class="ngxos-terminal-breadcrumb">{shellState.screen ? shellState.screenTitle : `guest@ngxos:${cwdDisplay()}`}</span>
       <span class="ngxos-terminal-actions">
         <button
           type="button"

@@ -83,7 +83,8 @@ export async function runCmdHeroFights(): Promise<'finished' | 'quit'> {
 		if (raf) return;
 		raf = requestAnimationFrame(() => {
 			raf = 0;
-			shellState.screen = screen.snapshot();
+			shellState.screenTitle = 'CMD Hero Fights - Ctrl+C or /quit';
+	shellState.screen = screen.snapshot();
 		});
 	});
 	const stdin = new LineStdin(signal);
@@ -112,6 +113,7 @@ export async function runCmdHeroFights(): Promise<'finished' | 'quit'> {
 	};
 
 	const offs = [on('ngxos:terminal-close', () => abort.abort()), on('ngxos:power-off', () => abort.abort())];
+	shellState.screenTitle = 'CMD Hero Fights - Ctrl+C or /quit';
 	shellState.screen = screen.snapshot();
 	attachProgram(
 		(raw) => {

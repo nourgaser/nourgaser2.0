@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Music player for the CMD Hero Fights theme. Lives in the footer dock slot
+  // Music player for themes that have tracks. Lives in the footer dock slot
   // (in normal flow, never over content). Nothing is loaded or played until
   // the visitor presses play.
   import { onMount } from 'svelte';

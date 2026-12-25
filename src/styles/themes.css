@@ -315,7 +315,7 @@
 [data-theme="cmd"] h2,
 [data-theme="cmd"] h3,
 [data-theme="cmd"] .site-title,
-htmlhtml[data-theme="cmd"] .ngxos-terminal-brand {
+html[data-theme="cmd"] .ngxos-terminal-brand {
   font-family: 'Gochi Hand', 'Comic Sans MS', system-ui, sans-serif;
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -340,10 +340,10 @@ html[data-theme="cmd"] .ngxos-terminal {
   border-radius: 14px;
   box-shadow: 0 5px 0 #14100c;
 }
-htmlhtml[data-theme="cmd"] .ngxos-terminal-header { border-bottom: 3px solid #14100c; border-radius: 11px 11px 0 0; }
-htmlhtml[data-theme="cmd"] .ngxos-terminal-body { border-radius: 0 0 11px 11px; }
-htmlhtml[data-theme="cmd"] .ngxos-terminal-brand { font-size: 1.2rem; }
-htmlhtml[data-theme="cmd"] .ngxos-terminal-menu,
+html[data-theme="cmd"] .ngxos-terminal-header { border-bottom: 3px solid #14100c; border-radius: 11px 11px 0 0; }
+html[data-theme="cmd"] .ngxos-terminal-body { border-radius: 0 0 11px 11px; }
+html[data-theme="cmd"] .ngxos-terminal-brand { font-size: 1.2rem; }
+html[data-theme="cmd"] .ngxos-terminal-menu,
 html[data-theme="cmd"] .ngx-status-hint,
 html[data-theme="cmd"] .ngx-theme-dock {
   border: 3px solid #14100c;
@@ -392,7 +392,7 @@ html[data-theme="cmd"] .page-hero-scroll-indicator { background: #3b2266; color:
   content: '';
   position: absolute; left: 0; right: 0; top: 0;
   height: clamp(70px, 10vw, 120px);
-  background: url('/themes/cmd/hills-front.webp') center bottom / cover no-repeat;
+  background: url('/themes/cmd/hills-front.webp') center top / cover no-repeat;
   pointer-events: none;
 }
 
@@ -420,7 +420,9 @@ html[data-theme="cmd"] .page-hero-media:has(img[src*="space"])::before {
 }
 html[data-theme="cmd"] .page-hero-media:has(img[src*="space"])::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(90px, 22vh, 220px);
-  background: url('/themes/cmd/hills-front.webp') center bottom / cover no-repeat;
+  background: url('/themes/cmd/hills-front.webp') center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
   pointer-events: none;
 }
 
@@ -448,7 +450,9 @@ html[data-theme="cmd"] .site-header {
   box-shadow: 0 4px 0 #14100c;
 }
 html[data-theme="cmd"] .site-header { background-color: #fff8e8; border-radius: 0; border-width: 0 0 3px 0; box-shadow: 0 3px 0 rgba(20, 16, 12, 0.35); }
-html[data-theme="cmd"] .site-logo { filter: brightness(0); }
+html[data-theme="cmd"] .site-header .site-logo-link svg { filter: none; }
+html[data-theme="cmd"] .site-header .site-logo-link svg path { fill: #14100c; }
+html[data-theme="cmd"] .showcase-tab--active { color: #2b2118; }
 html[data-theme="cmd"] .site-nav-menu[open] .site-nav-links-mobile { background-color: #fff8e8; }
 
 @media (prefers-reduced-motion: no-preference) {

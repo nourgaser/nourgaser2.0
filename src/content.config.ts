@@ -28,10 +28,22 @@ const projects = defineCollection({
     media: z.array(z.object({
       path: z.union([image(), z.string()]),
       alt: z.string().optional(),
+      caption: z.string().optional(),
       isVideo: z.boolean().default(false),
     })).default([]),
     coverImage: image().optional(),
   }),
 });
 
-export const collections = { projects };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/blog' }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+    cover: image(),
+    coverAlt: z.string().optional(),
+  }),
+});
+
+export const collections = { projects, blog };

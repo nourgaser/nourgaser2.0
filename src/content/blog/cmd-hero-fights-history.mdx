@@ -1,0 +1,103 @@
+---
+title: "CMD Hero Fights: a short history"
+summary: "From a command-line game in 2020 to today's demo. A report on how one idea kept coming back."
+date: 2026-12-25
+cover: "./media/live-menu.webp"
+coverAlt: "The CMD Hero Fights main menu."
+---
+
+*Written with the help of AI, from Nour's ideas, direction, files and memories.*
+
+![An early logo for the project, from the old Figma file.](./media/early-logo.webp)
+
+CMD Hero Fights is a two-player tactical card game, and it has been Nour's passion project for more than five years. Quick warning up front: **what you can play today is a demo.** A very high-fidelity first version of the idea, not the finished game. This is how it got here.
+
+{/* NOUR: please check every line. Dates come from files and repos; the Figma years and "university" are Nour's own account and could not be checked. */}
+
+## 2020: a command-line game
+
+The first version was written in C++ while Nour was learning the language from a YouTube tutorial. Two players shared one Windows console and typed commands. There was a warrior, a mage, a rogue, a tank and a psychic. Files in an old Drive folder show the game going by a few names in June 2020: "CMD PvP Heros", then "CMD Hero Legends", then "CMD Hero Fights".
+
+This is real output from that code, run again today with two hero names:
+
+```text
+Turn 1 - Nour - 310 HP
+Ziad has 240 HP.
+
+Available actions:
+
+/sword_attack	(20-60 physical damage)
+/hunker_down	increase dodge chance
+/stats	view your stats
+/battle_log
+/help
+
+What would you like to do, Nour?
+Nour swings his sword at Ziad and deals 37 damage.
+```
+
+{/* PLAYABLE-TERMINAL (enable when the terminal prototype exists): You can still play it, by the way. There is a terminal hidden on this site. Try Ctrl and the key above Tab, then type cmd. */}
+
+## What survived
+
+More than you would think. *Hunker Down* is a card today. So is the mage's *Unleash Energy*, now one of Cloud's. The 2020 psychic could peek at the opponent and carried a handgun with 2 ammo. That psychic became Rain, the boss in Cloud's campaign today: she turns your cards face up, and her gun also starts with 2 ammo. The character was there from the start. The name came later.
+
+## 2021: the idea notes
+
+In January 2021 the idea got written down: collectable heroes, abilities, a practice mode against bots, progression.
+
+![The first page of the 2021 idea notes.](./media/idea-notes-2021.webp)
+
+## 2021: Unity, with Ziad
+
+The first online version was a Unity demo, made with Nour's brother [Ziad Gaser](https://ziadgaser.com) before AI was any help. A [public repo](https://github.com/nourgaser/CMDHeroFightsOnline) from March to August 2021 holds the client and a Node server: matchmaking, turn timers, reconnects, and a luck system that decides crits and dodges. Luck is still in the game.
+
+## The cards, and the breaks
+
+Then Nour started designing cards: numbers, names and effects, inspired by XCOM, Hearthstone and League of Legends. Some of the early designs survive: a pencilled sketch turned into a finished card, and the four colour frames that told card types apart.
+
+{/* NOUR: confirm who drew these before the text says so. To swap a picture, replace the file in src/content/blog/media with the same name. */}
+
+![Pencil sketches turned into a finished card, from the old Figma file.](./media/early-card-sketch.webp)
+
+![Card frames for four card types, from the old Figma file.](./media/early-card-frames.webp)
+
+In 2024 there was even a script that saves the whole Figma file as JSON. The design grew into a vault of hundreds of notes.
+
+There were long gaps. Nour would leave the project for months, then come back. They say it is the one thing they love above all:
+
+> It's my passion project. It's the one thing I love above all.
+
+## 2026: two demos
+
+In spring 2026 an earlier demo ([code](https://github.com/nourgaser/cmd-hero-fights-demo)) appeared, built with AI coding agents. Its look was plain: parchment, icons, a grid.
+
+![The earlier demo, spring 2026.](./media/earlier-demo-2026.webp)
+
+The current demo is a rebuild that keeps that demo's rules engine. It has two heroes (Commander X and Cloud), over 120 cards, a boss campaign for each hero, and bots up to a small neural network that runs in the browser. Everything is deterministic, so a match is just its setup plus its list of moves.
+
+![The campaign map.](./media/live-campaign.webp)
+
+![The first fight.](./media/live-battle.webp)
+
+## Made with AI
+
+Nour is clear about this part:
+
+> This current version is made possible only because of AI. It would have taken me ages.
+
+Nour directs everything (rules, numbers, cards, how the campaign teaches). The AI implements most of it, and the art is AI generated.
+
+## What next
+
+No promises. With time, resources and maybe a team, there could be artists, original music, more story, and probably a proper game engine. The look might change completely.
+
+> It's always been like Pokémon abilities for me.
+
+What stays is the engine and the design:
+
+> The engine kind of is my vision. The visualization is mostly just my AI direction.
+
+Until then, it is a demo.
+
+[Play the demo](https://cmdherofights.com) or see the [project page](/portfolio/cmd-hero-fights/).

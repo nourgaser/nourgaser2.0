@@ -14,6 +14,7 @@ export const siteShellContent = {
     { href: '/', label: 'home' },
     { href: '/about', label: 'about' },
     { href: '/portfolio', label: 'portfolio' },
+    { href: '/blog', label: 'blog' },
     { href: '/hobbies', label: 'hobbies' },
     { href: '/business', label: 'business' },
     { href: '/resume', label: 'resume' },

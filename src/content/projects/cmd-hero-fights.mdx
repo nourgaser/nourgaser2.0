@@ -11,66 +11,40 @@ featured: true
 order: 0
 links:
   live: "https://cmdherofights.com"
-  source: "https://github.com/nourgaser/cmd-hero-fights-demo"
 media:
+  - path: "./media/cmd/media/evo-2020-cmd.webp"
+    alt: "2020: the first version, a command-line game in C++."
+    caption: "2020: the first version, a command-line game in C++."
+  - path: "./media/cmd/media/evo-figma-sketch.webp"
+    alt: "The early card designs, from the old Figma file."
+    caption: "The early card designs, from the old Figma file."
+  - path: "./media/cmd/media/evo-2026-earlier-demo.webp"
+    alt: "2026: the previous demo."
+    caption: "2026: the previous demo."
   - path: "./media/cmd/media/live-menu.webp"
-    alt: "CMD Hero Fights main menu with Cloud standing in the snow."
+    alt: "Today: the main menu."
+    caption: "Today: the main menu."
   - path: "./media/cmd/media/live-campaign.webp"
-    alt: "The campaign map. Commander X and Cloud each have eight boss fights."
+    alt: "Today: the campaign map. Commander X and Cloud each have eight boss fights."
+    caption: "Today: the campaign map. Commander X and Cloud each have eight boss fights."
   - path: "./media/cmd/media/live-battle.webp"
-    alt: "The first campaign fight on the small grid board, with the hero about to attack."
+    alt: "Today: the first campaign fight on the small grid board."
+    caption: "Today: the first campaign fight on the small grid board."
   - path: "./media/cmd/media/live-cards.webp"
-    alt: "The card library, with Commander X's cards."
+    alt: "Today: the card library."
+    caption: "Today: the card library."
 coverImage: "./media/cmd/media/live-menu.webp"
 ---
 
-{/* TEASER: place the vertical teaser (teaser-v4.mp4, 27.5 s, 1080x1920) here, or add it as the first media item above once it is hosted. Nothing below depends on it. */}
+{/* TEASER: place the vertical teaser here, or add it as the first media item above once it is hosted. A newer version is coming. Nothing below depends on it. */}
 
-CMD Hero Fights is a tactical card game for two players. Each hero has a deck and a small grid board, and you win by bringing the other hero to zero health. It is the project I love most, and I have been working on it, on and off, for over five years. What you can play today is a demo: a very high-fidelity first version of my vision, not the final game.
+CMD Hero Fights is a tactical card game for two players. Each hero has a deck and a small grid board, and you win by bringing the other hero to zero health. What you can play today is a demo: a high-fidelity first version of the idea, not the final game.
 
-## How it started
+- **One move budget.** Every attack, card and luck press spends from the same moves each turn, so the order is most of the game.
+- **A custom rules engine.** It is deterministic: a match is just its setup plus its list of actions.
+- **A campaign** of eight boss fights per hero, built to teach the game without explaining it.
+- **Tools for balance.** Bots up to a small neural network, and Studio, where I change any card or number without touching code.
 
-{/* NOUR: story in your words, please check every line. Verified: C++ source dated 2020 with five classes (the "then" block is a real run of it), Unity online demo repo Mar-Aug 2021 (commits are under your account only). Not verifiable from files: the Figma years, your time at university. */}
+I design all of it. The demo is mostly implemented by AI coding agents that I direct, and the art is AI generated.
 
-It started in 2020 as a tiny command-line game in C++, while I was learning the language from a YouTube tutorial. Two players sat at one Windows console and typed commands like /sword_attack and /hunker_down. It had a warrior, a mage, a rogue, a tank and a psychic, and I kept adding to it.
-
-```text
-Turn 1 - Ana - 310 HP
-Bo has 240 HP.
-
-Available actions:
-
-/sword_attack	(20-60 physical damage)
-/hunker_down	increase dodge chance
-/stats	view your stats
-/battle_log
-/help
-
-What would you like to do, Ana?
-Ana swings his sword at Bo and deals 50 damage.
-```
-
-That is real output from the 2020 code. The hero names are ones I typed in.
-
-{/* PLAYABLE-TERMINAL (enable when the terminal prototype exists): You can still play it: open the terminal and type ... */}
-
-Then I fell for the idea. I took what I love from XCOM, Hearthstone and League of Legends, and started designing cards in Figma: numbers, names, effects. That grew into a big design vault that I worked on through university.
-
-The first online version was a Unity demo that my brother, [Ziad Gaser](https://ziadgaser.com), and I wrote completely by hand in 2021, before AI. Then came another demo, and then this one.
-
-## Made with AI
-
-This version exists only because of AI. It would have taken me ages without it. I am the director of everything in it: the rules, the numbers, the cards, how it looks and how the campaign teaches. But it is mostly implemented by AI coding agents that I direct and review, and the art is AI generated.
-
-## What is in the demo
-
-- **Two heroes**, Commander X and Cloud, with over 120 cards between them. Every action spends from one move budget per turn, so the order you spend it in is most of the game.
-- **A custom rules engine.** The same seed, content and actions give the same result on every machine, so a match is just its setup plus its list of actions.
-- **A campaign** of eight boss fights per hero. They teach the game by playing it, and the bosses never explain themselves.
-- **Bots** in four levels, up to a small neural network that runs in the browser.
-- **Studio**, my tool for balancing: I change any card or number, with versions, without touching code.
-- **A web app** you can install and play on a phone, as a guest or with a Google account.
-
-## Where it could go
-
-I don't know yet. With time, resources and maybe a team, I would like to work with artists and write original music and more story, and probably move to a proper game engine. The look could change completely, and it does not even have to be cards. For me it has always been like Pokémon abilities. What stays is the engine and the design: the engine is, more or less, my vision.
+The idea started as a command-line game in 2020. [Read the history](/blog/cmd-hero-fights-history/).

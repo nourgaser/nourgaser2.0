@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+import PageHero from '../../components/astro/PageHero.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toISOString().slice(0, 10);
+---
+
+<MainLayout title={post.data.title} description={post.data.summary} ogImage={post.data.cover} ogType="article">
+  <main class="post-page" data-ngx-section="blog-post" data-ngx-label={post.data.title} data-ngx-route={`/blog/${post.id}`}>
+    <PageHero
+      kicker={date}
+      title={post.data.title}
+      description={post.data.summary}
+      image={post.data.cover}
+      imageAlt={post.data.coverAlt}
+      sectionId="post-hero"
+      sectionLabel="Post Hero"
+    />
+    <article class="post-shell">
+      <a class="post-back" href="/blog/">All posts</a>
+      <div class="post-body"><Content /></div>
+    </article>
+  </main>
+</MainLayout>
+
+<style>
+  .post-page { background: #03070f; padding-bottom: var(--space-12); }
+  .post-shell { width: var(--content-shell-width-desktop); margin: var(--space-8) auto; display: grid; gap: var(--space-5); }
+  .post-back {
+    width: fit-content; padding: var(--space-2) var(--space-3); color: var(--text-accent); text-decoration: none;
+    border: 1px solid var(--border-muted-strong);
+  }
+  .post-body { max-width: 70ch; display: grid; gap: var(--space-4); min-width: 0; }
+  .post-body :global(p), .post-body :global(h2), .post-body :global(blockquote), .post-body :global(figure) { margin: 0; }
+  .post-body :global(h2) { margin-top: var(--space-4); }
+  .post-body :global(img) { max-width: 100%; height: auto; display: block; border: 1px solid var(--border-muted-strong); }
+  .post-body :global(blockquote) { padding-left: var(--space-4); border-left: 2px solid var(--text-accent); }
+  .post-body :global(pre) { overflow-x: auto; max-width: 100%; }
+  .post-body :global(em) { color: color-mix(in srgb, var(--text-primary) 70%, transparent); }
+  @media (max-width: 960px) { .post-shell { width: var(--content-shell-width-mobile); } }
+</style>

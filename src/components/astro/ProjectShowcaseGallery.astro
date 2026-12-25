@@ -87,6 +87,7 @@ const liveLinks = [links?.live].filter((value): value is string => Boolean(value
                   />
                 </a>
               )}
+              {item.caption && <p class="showcase-caption">{item.caption}</p>}
             </div>
           ))}
           {media.length > 1 && (
@@ -177,6 +178,7 @@ const liveLinks = [links?.live].filter((value): value is string => Boolean(value
 </section>
 
 <style>
+  .showcase-caption { margin: var(--space-2) 0 0; padding: 0 var(--space-3); font-size: 0.9em; opacity: 0.8; }
   .project-showcase {
     display: grid;
     gap: var(--space-3);

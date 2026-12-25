@@ -6,6 +6,7 @@ import FeaturedGame from '../../components/astro/FeaturedGame.astro';
 import PageHero from '../../components/astro/PageHero.astro';
 import { portfolioCategoryMeta, portfolioCategoryOrder, portfolioPageContent } from '../../data/pages/portfolio';
 
+const visibleTagCount = 3;
 const projects = (await getCollection('projects')).sort((left, right) => {
   const leftOrder = left.data.order ?? Number.MAX_SAFE_INTEGER;
   const rightOrder = right.data.order ?? Number.MAX_SAFE_INTEGER;
@@ -78,12 +79,17 @@ const groupedProjects = portfolioCategoryOrder
                     <a href={`/portfolio/${project.id}/`}>{project.data.title}</a>
                   </h3>
 
-                  <p>{project.data.summary}</p>
+                  <p class="portfolio-summary">{project.data.summary}</p>
 
-                  {project.data.note && <p class="portfolio-note">{project.data.note}</p>}
+                  {project.data.note && <p class="visually-hidden">{project.data.note}</p>}
 
                   <ul class="portfolio-tags" aria-label={`${project.data.title} tags`}>
-                    {project.data.tags.map((tag) => <li>{tag}</li>)}
+                    {project.data.tags.map((tag, index) => (
+                      <li class:list={{ 'visually-hidden': index >= visibleTagCount }}>{tag}</li>
+                    ))}
+                    {project.data.tags.length > visibleTagCount && (
+                      <li aria-hidden="true">+{project.data.tags.length - visibleTagCount}</li>
+                    )}
                   </ul>
 
                   <div class="portfolio-links" aria-label={`${project.data.title} links`}>
@@ -140,11 +146,14 @@ const groupedProjects = portfolioCategoryOrder
 
   .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-8);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 276px), 1fr));
+    gap: var(--space-6);
   }
 
   .portfolio-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     background: var(--surface-panel);
     border: 1px solid var(--border-muted-strong);
     overflow: hidden;
@@ -168,7 +177,10 @@ const groupedProjects = portfolioCategoryOrder
   }
 
   .portfolio-card-body {
-    padding: var(--space-6);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: var(--space-5);
   }
 
   .portfolio-card-meta,
@@ -180,7 +192,8 @@ const groupedProjects = portfolioCategoryOrder
   }
 
   .portfolio-card-body h3 {
-    margin: var(--space-4) 0 var(--space-3);
+    margin: var(--space-2) 0;
+    line-height: 1.2;
     font-size: var(--text-xl);
   }
 
@@ -189,25 +202,40 @@ const groupedProjects = portfolioCategoryOrder
     text-decoration: none;
   }
 
-  .portfolio-note {
-    color: color-mix(in srgb, var(--text-primary) 76%, transparent);
+  .portfolio-summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .portfolio-tags {
     list-style: none;
     padding: 0;
-    margin: var(--space-5) 0 0;
+    margin: auto 0 0;
+    padding-top: var(--space-4);
+    gap: var(--space-2);
   }
 
-  .portfolio-tags li {
-    padding: var(--space-1) var(--space-3);
+  .portfolio-tags li:not(.visually-hidden) {
+    overflow-wrap: anywhere;
+    padding: var(--space-1) var(--space-2);
     border: 1px solid color-mix(in srgb, var(--text-accent) 40%, transparent);
     font-size: var(--text-sm);
     color: color-mix(in srgb, var(--text-primary) 88%, transparent);
   }
 
   .portfolio-links {
-    margin-top: var(--content-shell-margin-top-mobile);
+    margin-top: var(--space-3);
   }
 
   .portfolio-links a {

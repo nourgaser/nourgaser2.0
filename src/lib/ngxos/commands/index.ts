@@ -9,6 +9,7 @@ import { neofetchCommand } from './neofetch';
 import { exitCommand } from './exit';
 import { poweroffCommand } from './poweroff';
 import { cmdCommand } from './cmd';
+import { musicCommand } from './music';
 
 let registered = false;
 
@@ -29,4 +30,5 @@ export function registerBaseCommands(): void {
   registerCommand(exitCommand);
   registerCommand(poweroffCommand);
   registerCommand(cmdCommand);
+  registerCommand(musicCommand);
 }

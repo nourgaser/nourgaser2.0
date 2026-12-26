@@ -1,12 +1,10 @@
-import { heroImages } from '../image-assets';
-
 export const businessPageContent = {
   seoDescription:
     'Business and academic profile, expertise, and experience for technical consultancy and engineering work.',
   hero: {
     kicker: 'Business and Profession',
     title: 'Business',
-    image: heroImages.massiveSpaceship,
+    art: 'business' as const,
     sectionId: 'business-hero',
     sectionLabel: 'Business Hero',
     ctaHref: '#business-profile',

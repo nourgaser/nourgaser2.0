@@ -1,0 +1,21 @@
+---
+// A set of single items. In the normal themes each is one ink colour and shows
+// its real colours on hover; in the game's theme it is always in colour.
+import { itemArt, type ItemScene } from '../../../data/site-art';
+
+interface Props { scene: ItemScene }
+const { scene } = Astro.props;
+---
+
+{scene.items.map(([name, x, y, size, turn], index) => {
+  const { image, ink } = itemArt(name);
+  const width = (size * image.width) / Math.max(image.width, image.height);
+  return (
+    <span
+      class="art-item"
+      style={`left:${((x / scene.w) * 100).toFixed(2)}%;top:${((y / scene.h) * 100).toFixed(2)}%;width:${((width / scene.w) * 100).toFixed(2)}%;aspect-ratio:${image.width}/${image.height};--turn:${-turn}deg;--ink:url(${ink.src});--colour:url(${image.src})`}
+    >
+      <span class={`art-drift art-drift--${index % 4}`}><span class="art-lift"><i class="art-glow" /><i class="art-ink" /><i class="art-colour" /></span></span>
+    </span>
+  );
+})}

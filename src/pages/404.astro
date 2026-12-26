@@ -11,21 +11,41 @@ import MainLayout from '../layouts/MainLayout.astro';
     <section class="not-found-card" data-ngx-frame>
       <p class="not-found-kicker">404 Error</p>
       <h1>Page not found</h1>
-      <p>
-        The URL you requested does not exist, moved, or was removed.
-        You can continue from one of the links below.
-      </p>
+      <pre class="not-found-term"><code><b>visitor@nourgaser.com:~$</b> cd <span data-missing-path>./that-page</span>
+cd: no such file or directory
+<b>visitor@nourgaser.com:~$</b> ls</code></pre>
       <nav aria-label="Suggested links" class="not-found-links">
         <a href="/">Home</a>
         <a href="/portfolio">Portfolio</a>
-        <a href="/skills">Skills</a>
         <a href="/business">Business</a>
+        <a href="/blog">Blog</a>
       </nav>
     </section>
   </main>
 </MainLayout>
 
+<script>
+  // Show the address that failed (as plain text, cut to a sensible length).
+  const missing = document.querySelector('[data-missing-path]');
+  const path = location.pathname.replace(/\/+$/, '');
+  if (missing && path && path !== '/404.html' && path !== '/404') missing.textContent = `.${path.slice(0, 60)}`;
+</script>
+
 <style>
+  .not-found-term {
+    margin: 0;
+    padding: var(--space-4);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #0c0c0d;
+    color: #e8e8e8;
+    border: 1px solid var(--border-muted-strong);
+    font-size: var(--text-base);
+    line-height: 1.7;
+  }
+
+  .not-found-term b { color: var(--art-accent); font-weight: 400; }
+
   .not-found {
     padding: calc(var(--nav-height) + var(--space-8)) var(--space-4) var(--space-16);
     background: var(--bg-page);

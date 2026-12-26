@@ -26,13 +26,13 @@ const groupedProjects = portfolioCategoryOrder
   .filter((entry) => entry.projects.length > 0);
 ---
 
-<MainLayout title="Portfolio" description={portfolioPageContent.seoDescription} ogImage={portfolioPageContent.hero.image}>
+<MainLayout title="Portfolio" description={portfolioPageContent.seoDescription}>
   <main class="portfolio-page" data-ngx-section="portfolio" data-ngx-label="Portfolio" data-ngx-focusable="true" data-ngx-route="/portfolio">
     <PageHero
       kicker={portfolioPageContent.hero.kicker}
       title={portfolioPageContent.hero.title}
       description={portfolioPageContent.hero.description}
-      image={portfolioPageContent.hero.image}
+      art={portfolioPageContent.hero.art}
       sectionId={portfolioPageContent.hero.sectionId}
       sectionLabel={portfolioPageContent.hero.sectionLabel}
       featuredHref="/portfolio/cmd-hero-fights/"

@@ -1,0 +1,18 @@
+---
+// The item sword lying down: home tile, and the home hero on small screens.
+import { swordWide } from '../../../data/site-art';
+import Items from './Items.astro';
+import Rings from './Rings.astro';
+
+interface Props { rings?: boolean }
+const { rings } = Astro.props;
+---
+
+<div class="art-box art-box--row" style={`--w:${swordWide.w};--h:${swordWide.h}`}>
+  {rings && <Rings x={26.5} y={50} size={66} />}
+  <svg class="art-lines" viewBox="0 0 1310 380">
+    <path class="art-dash" d="M88 166C200 154 260 158 322 162C326 94 306 60 304 52C340 14 370 18 388 52C370 90 374 104 374 114L1054 122C1190 132 1260 160 1292 190C1260 220 1190 248 1054 258L374 266C374 276 370 290 388 328C370 362 340 366 304 328C306 320 326 286 322 218C260 222 200 226 88 214" />
+    <circle class="art-dash" cx="50" cy="190" r="42" />
+  </svg>
+  <Items scene={swordWide} />
+</div>

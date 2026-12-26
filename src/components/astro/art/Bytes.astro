@@ -1,0 +1,113 @@
+---
+// Blog heading: hex bytes that turn into a letter. The bytes spell a sentence,
+// so when a few of them flip now and then, they always settle back.
+import data from '../../../data/bytes.json';
+import farA from '../../../assets/art/bytes-far-a.webp';
+import farB from '../../../assets/art/bytes-far-b.webp';
+import letterInk from '../../../assets/art/letter.ink.webp';
+import letter from '../../../assets/art/letter.webp';
+---
+
+{/* Pictures first, so the bytes are there without JavaScript; the script redraws the same field on canvas. */}
+<i class="art-bytes" data-bytes="a" style={`--ink:url(${farA.src})`}><canvas></canvas></i>
+<i class="art-bytes art-bytes--late" data-bytes="b" style={`--ink:url(${farB.src})`}><canvas></canvas></i>
+<span class="art-item art-item--whole" style={`--turn:0deg;--ink:url(${letterInk.src});--colour:url(${letter.src})`}>
+  <span class="art-drift art-drift--2"><span class="art-lift">
+    <i class="art-ink" /><i class="art-colour" />
+    <svg class="art-lines art-letter-bytes" viewBox="0 0 1000 760">
+      {data.letter.map(([x, y, byte, alpha]) => <text x={x} y={y} opacity={alpha} data-byte>{byte}</text>)}
+    </svg>
+  </span></span>
+</span>
+
+<script>
+  import data from '../../../data/bytes.json';
+
+  const TILE_W = 1200, TILE_H = 900, CELL_W = 33, CELL_H = 30, FONT = '700 18px "Ubuntu Mono", monospace';
+  const root = document.querySelector<HTMLElement>('.site-art--blog');
+  const layers = [...(root?.querySelectorAll<HTMLElement>('[data-bytes]') ?? [])].map((el) => ({
+    el,
+    ctx: el.querySelector('canvas')!.getContext('2d')!,
+    cells: data.field[el.dataset.bytes as 'a' | 'b'] as [number, number, string, number][],
+  }));
+  type Cell = { byte: string; show: (text: string) => void };
+  let field: Cell[] = [];
+  const letter: Cell[] = [...(root?.querySelectorAll('[data-byte]') ?? [])].map((el) => ({
+    byte: el.textContent!, show: (text) => { el.textContent = text; },
+  }));
+
+  function draw() {
+    if (!root) return;
+    const { width, height, top } = root.getBoundingClientRect();
+    if (!width || !height) return;
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const colour = getComputedStyle(root).getPropertyValue('color');
+    const band = document.querySelector('.page-hero-inner')!.getBoundingClientRect();
+    flipping = [];
+    field = [];
+    for (const { el, ctx, cells } of layers) {
+      ctx.canvas.width = Math.round(width * ratio);
+      ctx.canvas.height = Math.round(height * ratio);
+      ctx.scale(ratio, ratio);
+      ctx.font = FONT;
+      ctx.fillStyle = colour;
+      for (let ty = 0; ty < height; ty += TILE_H) for (let tx = 0; tx < width; tx += TILE_W) for (const [q, r, byte, alpha] of cells) {
+        const x = tx + q * CELL_W, y = ty + r * CELL_H;
+        if (x > width || y > height) continue;
+        const show = (text: string) => {
+          ctx.clearRect(x, y, CELL_W, CELL_H);
+          ctx.globalAlpha = alpha;
+          ctx.fillText(text, x + 8, y + 22);
+        };
+        show(byte);
+        // Behind the blurred band nobody can see a flip.
+        const seen = y + CELL_H < band.top - top || y > band.bottom - top;
+        if (seen && x + CELL_W < width) field.push({ byte, show });
+      }
+      el.classList.add('is-live');
+    }
+  }
+
+  // One timer: a few bytes scramble, hold a wrong value, then settle back.
+  const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
+  const noise = () => Math.floor(Math.random() * 256).toString(16).padStart(2, '0');
+  const steps = [80, 80, 1500, 80, 80];
+  let flipping: Cell[] = [], step = 0, timer = 0;
+
+  function tick() {
+    if (step === 0) {
+      flipping = Array.from({ length: 2 + Math.floor(Math.random() * 3) }, () => pick(field)).filter(Boolean);
+      if (letter.length && Math.random() < 0.5) flipping.push(pick(letter));
+    }
+    const done = step === steps.length;
+    for (const cell of flipping) cell.show(done ? cell.byte : noise());
+    timer = window.setTimeout(tick, done ? 900 + Math.random() * 1600 : steps[step]);
+    step = done ? 0 : step + 1;
+  }
+  function stop() {
+    clearTimeout(timer);
+    for (const cell of flipping) cell.show(cell.byte);
+    flipping = [];
+    timer = step = 0;
+  }
+
+  if (root && layers.length) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let onScreen = false;
+    const update = () => {
+      const run = onScreen && !document.hidden && !still.matches;
+      if (run && !timer) timer = window.setTimeout(tick, 1200);
+      if (!run) stop();
+    };
+    const redraw = () => { stop(); draw(); update(); };
+    document.fonts.load(FONT).catch(() => {}).then(() => {
+      new ResizeObserver(redraw).observe(root);
+      new MutationObserver(redraw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+      new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); }).observe(root);
+      // The web font can arrive after the first drawing.
+      document.fonts.addEventListener('loadingdone', redraw);
+      document.addEventListener('visibilitychange', update);
+      still.addEventListener('change', update);
+    });
+  }
+</script>

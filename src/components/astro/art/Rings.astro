@@ -1,0 +1,15 @@
+---
+// Slow blueprint rings, centred on x/y (percent of the box).
+interface Props { x: number; y: number; size: number }
+const { x, y, size } = Astro.props;
+const ticks = Array.from({ length: 36 }, (_, i) => i * 10);
+---
+
+<span class="art-rings" style={`left:${x}%;top:${y}%;width:${size}%`}>
+  <svg class="art-ring art-ring--slow" viewBox="-100 -100 200 200">
+    <circle r="66" />
+    {ticks.map((t) => <path d={`M0 -66V-${t % 30 === 0 ? 72 : 69}`} transform={`rotate(${t})`} />)}
+  </svg>
+  <svg class="art-ring art-ring--back" viewBox="-100 -100 200 200"><circle r="82" stroke-dasharray="5 4" opacity=".6" /></svg>
+  <svg class="art-ring art-ring--slow" viewBox="-100 -100 200 200"><circle r="98" stroke-dasharray="3 5" opacity=".36" /></svg>
+</span>

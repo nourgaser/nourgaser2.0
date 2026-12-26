@@ -1,0 +1,255 @@
+/*
+  Site art. Everything is coloured from the theme's own tokens, so a theme switch
+  repaints it at once. The game's theme shows the full-colour pictures instead.
+  Motion: transform and opacity only, paused off screen, off with reduced motion.
+*/
+:root,
+[data-theme] {
+  --art-ink:    color-mix(in srgb, var(--swatch-0) 62%, #ffffff);
+  --art-accent: #eeb06a;
+  --art-paper:  #0c0c0d;
+}
+[data-theme="vgcolors"] { --art-ink: color-mix(in srgb, var(--swatch-1) 46%, #ffffff); --art-accent: #e0709a; --art-paper: color-mix(in srgb, var(--swatch-2) 10%, #07080f); }
+[data-theme="ubuntu"]   { --art-ink: #f6d8c6; --art-accent: color-mix(in srgb, var(--text-accent-2) 80%, #ffffff); --art-paper: color-mix(in srgb, var(--border-terminal) 14%, #0d0608); }
+[data-theme="fedora"]   { --art-ink: color-mix(in srgb, var(--swatch-0) 34%, #ffffff); --art-accent: #7cb8ff; --art-paper: color-mix(in srgb, var(--swatch-0) 9%, #06090f); }
+[data-theme="cmd"]      { --art-ink: #fff3dc; --art-accent: #facb54; --art-paper: #1b1838; }
+
+/* The landscape: night sky, moon, castle, hills, people round the fire. */
+[data-theme] {
+  --land-sky:    linear-gradient(var(--art-paper), color-mix(in srgb, var(--art-ink) 17%, var(--art-paper)));
+  --land-moon:   color-mix(in srgb, var(--art-ink) 88%, #ffffff);
+  --land-hill:   var(--art-ink);
+  --land-dark:   color-mix(in srgb, var(--art-ink) 7%, var(--art-paper));
+  --land-wall:   color-mix(in srgb, var(--art-ink) 34%, var(--art-paper));
+  --land-lit:    color-mix(in srgb, var(--art-ink) 86%, var(--art-paper));
+  --land-fire:   var(--art-accent);
+}
+[data-theme="cmd"] { --land-sky: linear-gradient(#1b1838, #2b2653 62%, #463e7c); --land-moon: #ffe9b8; --land-dark: #322b62; --land-wall: #6a5fa8; --land-fire: #ff9e3e; }
+
+/* --z: free height between the heading's blurred band and the bottom edge.
+   --band: the tallest that band gets on each page. */
+.site-art { --band: 404px; }
+.site-art--about { --band: 440px; }
+.site-art--business, .site-art--blog, .site-art--resume { --band: 304px; }
+.page-hero--art .art-world { container-type: size; }
+.page-hero--art .art-world > * { --z: min((100cqh - var(--band)) / 2, 21cqw); }
+.site-art--front .art-world, .site-art--aboutHobbies .art-world { container-type: size; }
+.site-art--aboutHobbies .art-world > * { --z: min(84cqw, 72cqh); }
+
+.site-art, .art-world, .art-stage, .art-land { position: absolute; inset: 0; }
+.site-art { overflow: hidden; }
+.art-world { background: var(--art-paper); }
+.site-art i { display: block; }
+.art-world--cmd { display: none; }
+[data-theme="cmd"] .art-world--cmd { display: block; }
+
+/* The box keeps the scene's proportions and always fits whole. */
+.art-stage { container-type: size; display: grid; place-items: center; }
+.art-box { position: relative; aspect-ratio: var(--w) / var(--h); width: min(100cqw, calc(100cqh * var(--w) / var(--h))); }
+.art-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.art-grid {
+  --line: color-mix(in srgb, var(--art-ink) 5%, transparent);
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 34px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 34px 100%;
+}
+
+/* ---- items ---- */
+.art-item { position: absolute; transform: translate(-50%, -50%); }
+.art-drift, .art-lift, .art-ink, .art-colour, .art-glow { position: absolute; inset: 0; }
+.art-ink { transform: rotate(var(--turn)); background: var(--art-ink); -webkit-mask: var(--ink) center / contain no-repeat; mask: var(--ink) center / contain no-repeat; }
+.art-colour { transform: rotate(var(--turn)); opacity: 0; }
+.art-glow { inset: -45%; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--art-accent) 42%, transparent), transparent); }
+[data-theme="cmd"] .art-ink { display: none; }
+[data-theme="cmd"] .art-colour { opacity: 1; background: var(--colour) center / contain no-repeat; }
+
+.art-bytes { position: absolute; inset: 0; background: var(--art-ink); opacity: 0.8; -webkit-mask: var(--ink) 0 0 / 1200px 900px; mask: var(--ink) 0 0 / 1200px 900px; }
+.art-bytes.is-live { background: none; -webkit-mask: none; mask: none; }
+.art-bytes canvas { display: none; }
+.art-bytes.is-live canvas { display: block; width: 100%; height: 100%; }
+.site-art--blog { color: var(--art-ink); }
+.art-letter-bytes { font: 700 40px "Ubuntu Mono", ui-monospace, monospace; fill: var(--art-ink); }
+.site-art--blog .art-item { left: 74%; bottom: calc(0.04 * var(--z)); height: calc(0.92 * var(--z)); aspect-ratio: 1000 / 760; transform: translateX(-50%); }
+
+/* ---- drawn lines ---- */
+.art-dash { fill: none; stroke: var(--art-ink); stroke-width: 2.4; stroke-dasharray: 13 8; stroke-linecap: round; opacity: 0.55; }
+.art-note text, .art-hand { font-family: 'Gochi Hand', cursive; font-size: 33px; fill: var(--art-accent); }
+.art-note path, .art-mark { fill: none; stroke: var(--art-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* ---- workbench: items standing on a line, the dial turning behind ---- */
+.art-dial { position: absolute; left: 50%; top: 50%; width: 88cqh; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.art-bench { position: absolute; left: 50%; bottom: calc(0.12 * var(--z)); display: flex; align-items: flex-end; gap: calc(0.11 * var(--z)); padding: 0 calc(0.2 * var(--z)) calc(0.05 * var(--z)); transform: translateX(-50%); border-bottom: 2px dashed color-mix(in srgb, var(--art-ink) 55%, transparent); }
+.art-bench .art-item { position: relative; flex: none; height: calc(var(--h) * var(--z)); transform: none; }
+.art-rings { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.art-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--art-ink); stroke-width: 0.45; opacity: 0.3; }
+
+.art-sheet { fill: color-mix(in srgb, var(--art-ink) 6%, var(--art-paper)); stroke: var(--art-ink); stroke-width: 2.5; opacity: 0.8; }
+.art-scribble { fill: none; stroke: var(--art-ink); stroke-width: 3; stroke-linecap: round; opacity: 0.32; }
+.art-hand { font-size: 38px; fill: var(--art-ink); }
+.art-cite { font: 27px "Ubuntu Mono", ui-monospace, monospace; fill: var(--art-accent); }
+
+/* ---- decision tree ---- */
+.art-tree { position: absolute; left: 50%; bottom: calc(0.05 * var(--z)); aspect-ratio: 1560 / 308; width: min(94cqw, 1400px, (100cqh - var(--band)) / 2 * 0.9 * 5.065); transform: translateX(-50%); }
+.art-tree .art-item { left: 96.4%; top: 17%; width: 4.6%; }
+.art-tree .a-line { fill: none; stroke: var(--art-ink); stroke-width: 2.2; opacity: 0.45; }
+.art-tree .a-cut { stroke-dasharray: 9 9; opacity: 0.24; }
+.art-tree .a-best { fill: none; stroke: var(--art-accent); stroke-width: 5; }
+.art-tree .a-node { fill: var(--art-paper); stroke: var(--art-ink); stroke-width: 2.6; }
+.art-tree .a-node-cut { stroke-opacity: 0.35; }
+.art-tree .a-node-on { fill: var(--art-accent); stroke: var(--art-accent); }
+.art-target { position: absolute; left: 92.31%; top: 22.73%; width: 2.3%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.art-target::before { content: ''; position: absolute; inset: 0; border: 2.5px solid var(--art-accent); border-radius: 50%; }
+
+/* ---- screenshots ---- */
+.art-shots { position: absolute; inset: 0; }
+.art-shot { position: relative; display: block; overflow: hidden; border: 1px solid color-mix(in srgb, var(--art-ink) 24%, transparent); background: #000; }
+.art-shot img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.art-shots--wall { inset: 50% auto auto 50%; width: max(114cqw, 138cqh); width: calc(round(up, max(114cqw, 138cqh), 24px) + 38px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; transform: translate(-50%, -50%) rotate(-7deg); }
+/* A column is one set tall and holds two, so sliding by its own height repeats exactly.
+   The rounded width above gives whole-pixel pictures, so the loop point is not even half a pixel off. */
+.art-shots-col { display: grid; align-content: start; }
+.art-shots-set { display: grid; gap: 16px; padding-bottom: 16px; }
+.art-shots--wall .art-shots-set + .art-shots-set { position: absolute; top: 100%; left: 0; right: 0; }
+.art-shots--wall .art-shots-col { position: relative; }
+.art-shots--wall .art-shot::after { content: ''; position: absolute; inset: 0; background: #05070c; opacity: 0.45; }
+.art-shots--stack .art-shots-col { height: 100%; align-content: stretch; }
+.art-shots--stack .art-shots-set { height: 100%; gap: 8px; padding: 0; grid-template-rows: repeat(3, 1fr); }
+.art-shots--stack .art-shot { min-height: 0; }
+.art-shots--stack .art-shot img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+
+/* ---- landscape ---- */
+.art-land { background: var(--land-sky); }
+.art-stars {
+  position: absolute; inset: 0 0 40%; opacity: 0.75;
+  background:
+    radial-gradient(circle, #fff6dc 0 1.2px, transparent 1.8px) 20px 104px / 293px 371px,
+    radial-gradient(circle, #cfc6f5 0 1px, transparent 1.6px) 97px 178px / 357px 283px,
+    radial-gradient(circle, #fff6dc 0 1px, transparent 1.5px) 240px 226px / 431px 337px,
+    radial-gradient(circle, #cfc6f5 0 1.2px, transparent 1.8px) 310px 131px / 521px 419px,
+    radial-gradient(circle, #fff6dc 0 1.7px, transparent 2.3px) 160px 260px / 619px 457px;
+  -webkit-mask: linear-gradient(#000 30%, transparent); mask: linear-gradient(#000 30%, transparent);
+}
+.art-moon { position: absolute; left: 81%; top: 51%; width: min(68cqh, 33cqw); aspect-ratio: 1; border-radius: 50%; background: var(--land-moon); transform: translate(-50%, -50%); }
+.art-moon::before { content: ''; position: absolute; inset: -42%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--land-moon) 32%, transparent) 48%, transparent); }
+.art-land--about .art-moon { left: 78%; top: 44%; }
+.art-land--hobbies .art-moon { left: 85%; top: calc(var(--nav-height) + 0.4 * var(--z)); width: calc(0.42 * var(--z)); }
+.art-land--aboutHobbies .art-moon { left: 72%; top: 18%; width: calc(0.34 * var(--z)); }
+
+/* Narrower screens: the title takes more of the width, so the moon moves over. */
+.art-land--home .art-castle { left: 81%; }
+@media (min-width: 861px) and (max-width: 1240px) {
+  .art-land--home .art-moon { left: 86%; top: auto; bottom: calc(0.5 * var(--z)); width: 26cqw; transform: translateX(-50%); }
+  .art-land--home .art-castle { left: 86%; }
+}
+
+/* The hills keep their drawing; only their hue follows the theme. */
+.art-hills { position: absolute; left: 0; right: 0; bottom: 0; background: var(--hills) 50% 0 / auto 100% repeat-x, linear-gradient(var(--land-hill) 0 0); background-blend-mode: luminosity; -webkit-mask: var(--hills) 50% 0 / auto 100% repeat-x; mask: var(--hills) 50% 0 / auto 100% repeat-x; }
+.art-hills--back { height: calc(0.6 * var(--z)); filter: brightness(0.62); }
+.art-hills--front { height: calc(0.36 * var(--z)); filter: brightness(0.5); }
+[data-theme="cmd"] .art-hills { background: var(--hills) 50% 0 / auto 100% repeat-x; -webkit-mask: none; mask: none; filter: none; }
+
+.art-castle, .art-sprite { position: absolute; bottom: calc(var(--base) * var(--z)); height: calc(var(--h) * var(--z)); transform: translateX(-50%); }
+.art-castle { aspect-ratio: 451 / 420; }
+.art-castle svg, .art-sprite img, .art-drawing { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.a-far, .a-near { fill: var(--land-dark); }
+.a-tower { fill: var(--land-wall); }
+.a-lit { fill: var(--land-lit); }
+.a-fire { fill: var(--land-fire); }
+.art-sprite img, .art-sprite--cmd, .art-fan { display: none; }
+[data-theme="cmd"] .art-sprite img, [data-theme="cmd"] .art-sprite--cmd, [data-theme="cmd"] .art-fan { display: block; }
+[data-theme="cmd"] .art-drawing { display: none; }
+.art-flip { scale: -1 1; }
+
+.art-wyrm { display: none; position: absolute; left: 74%; bottom: calc(0.3 * var(--z)); height: calc(100cqh - var(--nav-height) - 20px - 0.3 * var(--z)); aspect-ratio: var(--w) / var(--h); transform: translateX(-50%); }
+[data-theme="cmd"] .art-wyrm { display: block; }
+.art-wyrm img { display: block; width: 100%; height: 100%; }
+
+.art-fan { position: absolute; left: 30%; bottom: calc(0.4 * var(--z)); width: calc(0.3 * var(--z)); aspect-ratio: 300 / 420; transform: translateX(-50%); }
+.art-card { position: absolute; inset: 0; transform-origin: 50% 230%; transform: rotate(calc(var(--at) * 13deg)); }
+.art-card-lift { position: absolute; inset: 0; }
+.art-card img { position: relative; display: block; width: 100%; height: 100%; }
+.art-firelight { position: absolute; left: 50%; bottom: calc(0.25 * var(--z)); width: calc(3.6 * var(--z)); height: calc(1.5 * var(--z)); border-radius: 50%; transform: translate(-50%, 50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--land-fire) 58%, transparent), color-mix(in srgb, var(--land-fire) 18%, transparent) 55%, transparent); }
+.art-land--aboutHobbies .art-firelight { left: calc(50% + 0.36 * var(--z)); width: calc(2 * var(--z)); }
+
+/* ---- hover: a real pointer only, so touch never sticks ---- */
+@media (hover: hover) and (pointer: fine) {
+  .site-art:hover .art-colour { background: var(--colour) center / contain no-repeat; }
+  .art-ink, .art-colour, .art-glow { transition: opacity 0.3s ease; }
+  .art-shot::after { transition: opacity 0.3s ease; }
+  .art-item:hover, .art-card:hover { z-index: 3; }
+  .art-item:hover .art-colour, .art-item:hover .art-glow, .art-card:hover .art-glow { opacity: 1; }
+  .art-item:hover .art-ink { opacity: 0; }
+  .art-item--whole:hover .art-glow { opacity: 0; }
+  .art-shots--wall .art-shot:hover::after { opacity: 0; }
+}
+
+/* ---- motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    .art-lift, .art-card-lift, .art-shots--stack .art-shot { transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.25); }
+    .art-item:not(.art-item--whole):hover .art-lift { transform: translateY(-7%) scale(1.08); }
+    .art-card:hover .art-card-lift { transform: translateY(-13%) scale(1.05); }
+    .art-shots--stack .art-shot:hover { transform: scale(1.03); z-index: 1; }
+  }
+  .art-drift { animation: art-drift 9s ease-in-out infinite; }
+  .art-drift--1 { animation-duration: 11s; animation-direction: reverse; }
+  .art-drift--2 { animation-duration: 13s; }
+  .art-drift--3 { animation-duration: 10s; animation-direction: reverse; }
+  .art-item--whole .art-drift { animation-name: art-float; }
+  .art-ring--slow { animation: art-turn 180s linear infinite; }
+  .art-ring--back { animation: art-turn 240s linear infinite reverse; }
+  .art-bytes { animation: art-dim 9s ease-in-out infinite; }
+  .art-bytes--late { animation-duration: 7s; }
+  .art-target::before { animation: art-pulse 5s ease-in-out infinite; }
+  .art-moon::before { animation: art-dim 10s ease-in-out infinite; }
+  .art-firelight { animation: art-fire 3.4s ease-in-out infinite; }
+  .art-breathe { animation: art-breathe 6s ease-in-out infinite; }
+  .art-breathe--late { animation-duration: 7.4s; }
+  .art-rise { animation: art-rise 16s cubic-bezier(0.4, 0.15, 0.35, 1) both; }
+  .art-shots--wall .art-shots-col--0, .art-shots--wall .art-shots-col--2 { animation: art-slide 230s linear infinite; }
+  .art-shots--wall .art-shots-col--1 { animation: art-slide 260s linear infinite reverse; }
+  [data-art-still] *,
+  [data-art-still] *::before { animation-play-state: paused !important; }
+}
+@keyframes art-drift { 50% { transform: translateY(-3.5%) rotate(1.2deg); } }
+@keyframes art-float { 50% { transform: translateY(-1%); } }
+@keyframes art-turn { to { transform: rotate(360deg); } }
+@keyframes art-dim { 50% { opacity: 0.55; } }
+@keyframes art-pulse { 50% { transform: scale(1.35); opacity: 0.35; } }
+@keyframes art-breathe { 50% { transform: scaleY(1.014); } }
+@keyframes art-rise { from { transform: translateY(108%); } }
+@keyframes art-slide { to { transform: translateY(-100%); } }
+@keyframes art-fire { 30% { opacity: 0.82; transform: translate(-50%, 50%) scale(0.97); } 65% { opacity: 0.94; transform: translate(-50%, 50%) scale(1.02); } }
+
+/* The game theme's Mana Wyrm. Wide screens: in front of the band, in the space right
+   of the text (--text-end), never wider than that space. Below 861px the heading
+   itself changes shape and has no free space, so it stays behind the band. */
+.site-art--youAreHere .art-world { background: none; }
+.site-art--front { z-index: 3; pointer-events: none; }
+.site-art--front .art-world, .site-art--front .art-land { background: none; }
+@media (max-width: 860px) { .site-art--front { display: none; } }
+@media (min-width: 861px) {
+  [data-theme="cmd"] .page-hero-media .art-wyrm { display: none; }
+  .site-art--front .art-wyrm {
+    --text-end: calc(max(32px, (100cqw - 1240px) / 2) + 24 * clamp(16px, 2cqw, 20px));
+    --space: calc(100cqw - var(--text-end) - 4cqw - 24px);
+    left: auto; right: 4cqw; transform: none;
+    height: min(100cqh - var(--nav-height) - 20px - 0.3 * var(--z), var(--space) * var(--h) / var(--w));
+  }
+}
+
+/* The drawings are already dark: only phones, with the text right on top, keep the shade. */
+.page-hero.page-hero--art::before { display: none; }
+@media (max-width: 860px) { [data-theme]:not([data-theme="cmd"]) .page-hero.page-hero--art::before { display: block; } }
+
+/* ---- phones and small tablets: the band covers the whole heading, so the
+   scene is larger and lies behind the text, blurred, like any heading picture ---- */
+@media (max-width: 860px) {
+  .page-hero--art .art-world > * { --z: min(66cqh, 34cqw); }
+  .art-land--home .art-moon, .art-land--about .art-moon { top: 50%; width: 78cqh; opacity: 0.6; }
+  .art-land--hobbies .art-moon { top: 26%; opacity: 0.6; }
+  .art-tree { width: 76cqw; }
+  .art-tree .art-note { display: none; }
+  .art-wyrm { height: 72cqh; }
+}

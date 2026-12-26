@@ -2,7 +2,7 @@
 import FeaturedGame from "../components/astro/FeaturedGame.astro";
 import PageHero from "../components/astro/PageHero.astro";
 import MainLayout from "../layouts/MainLayout.astro";
-import { heroImages } from "../data/image-assets";
+import SiteArt from "../components/astro/SiteArt.astro";
 
 const homeSections = [
   {
@@ -45,7 +45,6 @@ const homeSections = [
   title="Home"
   seoTitle="Nour Gaser | Home"
   description="Welcome to nourgaser.com. Explore personal and professional pages including portfolio, skills, business profile, hobbies, resume, and writing."
-  ogImage={heroImages.space3}
 >
   <main
     class="home-page"
@@ -58,8 +57,7 @@ const homeSections = [
       kicker="Hello, stranger"
       title="Welcome to nourgaser.com"
       description="Glad you found my neck of the woods. Here you'll find both personal and professional information about me, alongside some other random fun (in my opinion) things."
-      image={heroImages.space3}
-      imageAlt="Hero artwork with a sword in a cosmic landscape"
+      art="home"
       ctaHref="#site-map"
       ctaLabel="Explore sections"
       sectionId="home-intro"
@@ -68,7 +66,6 @@ const homeSections = [
       featuredLabel="Featured: CMD Hero Fights"
       copyWidth="min(640px, 100%)"
       descriptionMaxWidth="52ch"
-      mobileImagePosition="62% center"
     />
 
     <FeaturedGame />
@@ -91,14 +88,11 @@ const homeSections = [
               section.isCurrent ? (
                 <div
                   class="home-link-card home-link-card--home"
-                  style={`--home-link-bg-image: url(${heroImages.sword.src});`}
                   aria-current="page"
                   data-ngx-frame
                 >
-                  <span class="home-link-inner">
-                    <span class="home-link-title">{section.title}</span>
-                    <span class="home-link-description">{section.description}</span>
-                  </span>
+                  <SiteArt name="youAreHere" />
+                  <span class="home-link-here">{section.title}: you are here</span>
                 </div>
               ) : (
                 /* Frame lives on the <div>, not the <a>: framed anchors hit a
@@ -180,21 +174,22 @@ const homeSections = [
   }
 
   .home-link-card--home {
-    background-color: transparent;
-    background-image: var(--home-link-bg-image);
-    background-size: cover;
-    background-position: center 45%;
-    background-repeat: no-repeat;
-    filter: brightness(1.22) contrast(1.1);
+    overflow: hidden;
+    background: #0c0c0d;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .home-link-card--home:hover {
-      border-color: color-mix(in srgb, var(--text-accent) 56%, transparent);
-      background-color: transparent;
-      background-image: var(--home-link-bg-image);
-      filter: brightness(1.26) contrast(1.12);
-    }
+  .home-link-card--home :global(.art-stage) {
+    inset: 10px 16px;
+  }
+
+  /* The sword shows it; this says it to screen readers. */
+  .home-link-here {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .home-link-title {

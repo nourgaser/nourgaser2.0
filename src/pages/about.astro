@@ -1,6 +1,6 @@
 ---
-import { Picture } from 'astro:assets';
 import PageHero from '../components/astro/PageHero.astro';
+import SiteArt from '../components/astro/SiteArt.astro';
 import MainLayout from '../layouts/MainLayout.astro';
 import { aboutPageContent } from '../data/pages/about';
 ---
@@ -9,22 +9,19 @@ import { aboutPageContent } from '../data/pages/about';
 	title="About"
 	seoTitle={aboutPageContent.seoTitle}
 	description={aboutPageContent.seoDescription}
-	ogImage={aboutPageContent.hero.image}
 >
 	<main class="about-page" data-ngx-section="about" data-ngx-label="About Me" data-ngx-focusable="true" data-ngx-route="/about">
 		<PageHero
 			title="About"
 			kicker={aboutPageContent.hero.kicker}
 			description={aboutPageContent.hero.introText}
-			image={aboutPageContent.hero.image}
-			imageAlt={aboutPageContent.hero.imageAlt}
+			art={aboutPageContent.hero.art}
 			ctaHref={aboutPageContent.hero.ctaHref}
 			ctaLabel={aboutPageContent.hero.ctaLabel}
 			sectionId="about-intro"
 			sectionLabel="About Intro"
 			copyWidth="min(560px, 100%)"
 			descriptionMaxWidth="36ch"
-			mobileImagePosition="62% center"
 		/>
 
 		{
@@ -49,17 +46,11 @@ import { aboutPageContent } from '../data/pages/about';
 									)
 								}
 							</div>
-							<div class="about-box-media" aria-hidden="true">
-								<Picture
-									src={section.image}
-									alt={section.imageAlt}
-									formats={['avif', 'webp']}
-									widths={[320, 480, 640]}
-									sizes="(max-width: 720px) 100vw, 280px"
-									loading="lazy"
-									decoding="async"
-								/>
-							</div>
+							{section.art && (
+								<div class="about-box-media" aria-hidden="true">
+									<SiteArt name={section.art} />
+								</div>
+							)}
 						</div>
 					</div>
 				</section>
@@ -111,43 +102,13 @@ import { aboutPageContent } from '../data/pages/about';
 	.about-box-media {
 		position: relative;
 		overflow: hidden;
-		background-size: cover;
-		background-repeat: no-repeat;
-		background-position: center;
 		border-left: 0;
 		flex: 0 0 auto;
-		background-color: rgba(2, 8, 20, 0.62);
-	}
-
-	.about-box-media::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-	}
-
-	.about-box-media :global(picture),
-	.about-box-media :global(img) {
-		display: block;
-		width: 100%;
-		height: 100%;
-	}
-
-	.about-box-media :global(img) {
-		object-fit: contain;
-		object-position: center;
+		background-color: var(--art-paper);
 	}
 
 	.about-box--who .about-box-media {
 		width: 250px;
-	}
-
-	.about-box--who .about-box-media::after {
-		background: linear-gradient(to left, rgba(4, 8, 16, 0.1), rgba(4, 8, 16, 0.88));
-	}
-
-	.about-box--who .about-box-media :global(img) {
-		object-position: 72% center;
 	}
 
 	.about-box--productivity {
@@ -159,38 +120,10 @@ import { aboutPageContent } from '../data/pages/about';
 		width: 272px;
 		border-left: 0;
 		border-right: 0;
-		background-color: rgba(2, 8, 20, 0.55);
-	}
-
-	.about-box--productivity .about-box-media::after {
-		background: linear-gradient(to right, rgba(4, 8, 16, 0.15), rgba(4, 8, 16, 0.78));
-	}
-
-	.about-box--productivity .about-box-media :global(img) {
-		object-position: 52% center;
 	}
 
 	.about-box--hobbies .about-box-media {
 		width: 236px;
-	}
-
-	.about-box--hobbies .about-box-media::after {
-		background: linear-gradient(to left, rgba(4, 8, 16, 0.1), rgba(4, 8, 16, 0.9));
-	}
-
-	.about-box--hobbies .about-box-media :global(img) {
-		object-position: right center;
-	}
-
-	.about-box--business .about-box-media {
-		order: -1;
-		width: 216px;
-		border-left: 0;
-		border-right: 0;
-	}
-
-	.about-box--business .about-box-media::after {
-		background: linear-gradient(to left, rgba(4, 8, 16, 0.2), rgba(4, 8, 16, 0.94));
 	}
 
 	.about-box p {
@@ -240,16 +173,11 @@ import { aboutPageContent } from '../data/pages/about';
 
 		.about-box-media {
 			width: 100% !important;
-			min-height: 120px;
+			aspect-ratio: 16 / 9;
 			margin-top: var(--space-3);
 			border-left: 0;
 			border-right: 0;
 			border-top: 0;
-		}
-
-		.about-box-media :global(img) {
-			object-fit: cover !important;
-			object-position: center !important;
 		}
 
 		.about-box--productivity .about-box-media {

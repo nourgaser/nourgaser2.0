@@ -1,0 +1,77 @@
+---
+// The game's landscape. Every theme gets the moon, castle, hills and campfire in
+// its own colours (two-tone drawings); the `cmd` theme gets the full-colour
+// pictures, plus the duel's heroes and cards, and the wyrm. Hidden pictures are
+// lazy, so they never load. Sizes are in --z: the free height under the heading.
+import type { ImageMetadata } from 'astro';
+import commander from '../../../assets/art/cmd/hero-commander-x.webp';
+import cloud from '../../../assets/art/cmd/hero-cloud.webp';
+import squire from '../../../assets/art/cmd/squire.webp';
+import riquier from '../../../assets/art/cmd/riquier-the-bear.webp';
+import brazier from '../../../assets/art/cmd/brazier.webp';
+import wyrm from '../../../assets/art/cmd/mana-wyrm.webp';
+import hillsBack from '../../../assets/art/cmd/cloud-hills-back.webp';
+import hillsFront from '../../../assets/art/cmd/cloud-hills-front.webp';
+import cardSword from '../../../assets/art/cmd/card-corroded-shortsword.webp';
+import cardShield from '../../../assets/art/cmd/card-saers-shield-of-tenacity.webp';
+import cardLuck from '../../../assets/art/cmd/card-reset-luck.webp';
+import cardFire from '../../../assets/art/cmd/card-fireball.webp';
+import cardStaff from '../../../assets/art/cmd/card-archmage-staff.webp';
+import Castle from '../../../assets/art/castle.svg';
+import FigCommander from '../../../assets/art/fig-commander-x.svg';
+import FigCloud from '../../../assets/art/fig-cloud.svg';
+import FigSquire from '../../../assets/art/fig-squire.svg';
+import FigRiquier from '../../../assets/art/fig-riquier-the-bear.svg';
+import FigBrazier from '../../../assets/art/fig-brazier.svg';
+import Card from './Card.astro';
+
+interface Props { scene: 'home' | 'about' | 'aboutFront' | 'hobbies' | 'aboutHobbies' }
+const { scene } = Astro.props;
+
+type Sprite = {
+  /** left edge anchor (%), offset from it (in z), where the feet stand, height (in z) */
+  x: number; dx?: number; base: number; h: number;
+  image: ImageMetadata; Drawing?: typeof Castle; motion: string; flip?: boolean;
+};
+const sprites: Record<Props['scene'], Sprite[]> = {
+  home: [
+    { x: 14, base: 0.05, h: 0.9, image: commander, motion: 'art-breathe' },
+    { x: 46, base: 0.05, h: 0.92, image: cloud, motion: 'art-breathe art-breathe--late', flip: true },
+  ],
+  about: [],
+  aboutFront: [],
+  hobbies: [
+    { x: 50, dx: -1.5, base: 0.05, h: 0.6, image: squire, Drawing: FigSquire, motion: 'art-breathe' },
+    { x: 50, dx: -0.76, base: 0.1, h: 0.84, image: commander, Drawing: FigCommander, motion: 'art-breathe art-breathe--late' },
+    { x: 50, dx: 0.74, base: 0.1, h: 0.86, image: cloud, Drawing: FigCloud, motion: 'art-breathe', flip: true },
+    { x: 50, dx: 1.52, base: 0.05, h: 0.7, image: riquier, Drawing: FigRiquier, motion: 'art-breathe art-breathe--late', flip: true },
+    { x: 50, base: 0.04, h: 0.5, image: brazier, Drawing: FigBrazier, motion: 'art-fire' },
+  ],
+  aboutHobbies: [
+    { x: 50, dx: -0.27, base: 0.1, h: 0.84, image: commander, Drawing: FigCommander, motion: 'art-breathe' },
+    { x: 50, dx: 0.36, base: 0.06, h: 0.5, image: brazier, Drawing: FigBrazier, motion: 'art-fire' },
+  ],
+};
+const castle = { home: [81, 0.24, 0.78], hobbies: [89, 0.36, 0.3] }[scene as 'home'];
+const fire = scene === 'hobbies' || scene === 'aboutHobbies';
+---
+
+<div class={`art-land art-land--${scene}`}>
+  {scene !== 'aboutFront' && <><i class="art-stars" /><span class="art-moon" /></>}
+  {(scene === 'about' || scene === 'aboutFront') && <span class="art-wyrm" style={`--w:${wyrm.width};--h:${wyrm.height}`}><img class="art-rise" src={wyrm.src} width={wyrm.width} height={wyrm.height} alt="" loading="lazy" decoding="async" /></span>}
+  {castle && <span class="art-castle" style={`${scene === 'home' ? '' : `left:${castle[0]}%;`}--base:${castle[1]};--h:${castle[2]}`}><Castle /></span>}
+  <span class="art-hills art-hills--back" style={`--hills:url(${hillsBack.src})`} />
+  {fire && <span class="art-firelight" />}
+  <span class="art-hills art-hills--front" style={`--hills:url(${hillsFront.src})`} />
+  {scene === 'home' && (
+    <span class="art-fan">
+      {[cardSword, cardShield, cardLuck, cardFire, cardStaff].map((image, i) => <Card image={image} at={i - 2} />)}
+    </span>
+  )}
+  {sprites[scene].map(({ x, dx = 0, base, h, image, Drawing, motion, flip }) => (
+    <span class:list={['art-sprite', !Drawing && 'art-sprite--cmd']} style={`left:calc(${x}% + ${dx} * var(--z));--base:${base};--h:${h};aspect-ratio:${image.width}/${image.height}`}>
+      <img class:list={[motion, flip && 'art-flip']} src={image.src} width={image.width} height={image.height} alt="" loading="lazy" decoding="async" />
+      {Drawing && <Drawing class={`art-drawing ${motion}`} />}
+    </span>
+  ))}
+</div>

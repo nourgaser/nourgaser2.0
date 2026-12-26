@@ -1,12 +1,18 @@
 ---
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import SiteArt from "./SiteArt.astro";
+import Scenes from "./art/Scenes.astro";
+import type { SiteArtName } from "../../data/site-art";
 
 interface Props {
   kicker: string;
   title?: string;
   description?: string;
-  image: ImageMetadata;
+  /** A real picture (project and post covers)... */
+  image?: ImageMetadata;
+  /** ...or one of the site's own drawings, which follow the theme. */
+  art?: SiteArtName;
   mobileImage?: ImageMetadata;
   imageAlt?: string;
   ctaHref?: string;
@@ -26,6 +32,7 @@ const {
   title,
   description,
   image,
+  art,
   mobileImage,
   imageAlt,
   ctaHref,
@@ -41,7 +48,7 @@ const {
 } = Astro.props;
 
 const shouldRenderCta = Boolean(ctaHref && ctaLabel);
-const heroClasses = ["page-hero", className].filter(Boolean).join(" ");
+const heroClasses = ["page-hero", art && "page-hero--art", className].filter(Boolean).join(" ");
 const heroStyle = [
   copyWidth && `--page-hero-copy-width: ${copyWidth}`,
   descriptionMaxWidth && `--page-hero-description-max-width: ${descriptionMaxWidth}`,
@@ -58,7 +65,8 @@ const heroStyle = [
   data-ngx-label={sectionLabel ?? title ?? kicker}
 >
   <div class="page-hero-media" aria-hidden="true">
-    <Picture
+    {art && <SiteArt name={art} />}
+    {image && <Picture
       class={mobileImage ? "page-hero-img-desktop" : undefined}
       src={image}
       alt={imageAlt ?? `${title ?? kicker} hero image`}
@@ -68,7 +76,7 @@ const heroStyle = [
       loading="eager"
       decoding="async"
       fetchpriority="high"
-    />
+    />}
     {mobileImage && (    <Picture
       class="page-hero-img-mobile"
       src={mobileImage}
@@ -116,6 +124,12 @@ const heroStyle = [
       </div>
     </div>
   </div>
+  {art === "about" && (
+    /* Wide screens, game theme: the wyrm rises in front of the band, beside the text. */
+    <div class="site-art site-art--about site-art--front" data-site-art aria-hidden="true">
+      <div class="art-world art-world--cmd"><Scenes scene="aboutFront" /></div>
+    </div>
+  )}
 </section>
 
 <script>

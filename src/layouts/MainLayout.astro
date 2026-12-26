@@ -11,13 +11,14 @@ import SiteNgxos from '../components/svelte/SiteNgxos.svelte';
 import '../styles/reset.css';
 import '../styles/tokens.css';
 import '../styles/themes.css';
+import '../styles/art.css';
 import '../themes/cmd/theme.css';
 import { registerSiteThemes, season } from '../site/themes';
 import { themeIds } from '../lib/ngxos/themes/registry';
 import '../styles/ngxos.css';
 import '../styles/global.css';
 import '../styles/animations.css';
-import { heroImages } from '../data/image-assets';
+import { shareImage } from '../data/image-assets';
 import { siteShellContent } from '../data/site-shell';
 
 export interface Props {
@@ -32,7 +33,7 @@ const {
   title,
   seoTitle,
   description = 'nourgaser.com — personal portfolio',
-  ogImage = heroImages.spaceship,
+  ogImage = shareImage,
   ogType = 'website',
 } = Astro.props;
 

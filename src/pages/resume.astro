@@ -4,13 +4,13 @@ import PageHero from '../components/astro/PageHero.astro';
 import { resumePageContent } from '../data/pages/resume';
 ---
 
-<MainLayout title="Resume" description={resumePageContent.seoDescription} ogImage={resumePageContent.hero.image}>
+<MainLayout title="Resume" description={resumePageContent.seoDescription}>
   <main class="resume-page" data-ngx-section="resume" data-ngx-label="Resume" data-ngx-focusable="true" data-ngx-route="/resume">
     <PageHero
       kicker={resumePageContent.hero.kicker}
       title={resumePageContent.hero.title}
       description={resumePageContent.hero.description}
-      image={resumePageContent.hero.image}
+      art={resumePageContent.hero.art}
       sectionId={resumePageContent.hero.sectionId}
       sectionLabel={resumePageContent.hero.sectionLabel}
     />

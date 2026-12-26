@@ -1,0 +1,37 @@
+---
+// Real screenshots of the author's own projects and games (no client work).
+// The wall holds every column twice, so it can slide by exactly one set, forever.
+import { Image } from 'astro:assets';
+import battle from '../../../content/projects/media/cmd/media/live-battle.webp';
+import cards from '../../../content/projects/media/cmd/media/live-cards.webp';
+import menu from '../../../content/projects/media/cmd/media/live-menu.webp';
+import lanterns from '../../../content/projects/media/dl/media/screenshot04.webp';
+import lanternsMenu from '../../../content/projects/media/dl/media/screenshot01.webp';
+import terminal from '../../../content/projects/media/site/media/terminal-neofetch-portfolio-vgcolors.webp';
+import diagram from '../../../content/projects/media/site/media/diagram-two-layer-architecture.webp';
+import fragment from '../../../content/projects/media/fot/media/design.webp';
+import charged from '../../../content/projects/media/cl/media/image.webp';
+import root from '../../../content/projects/media/rp/media/screenshot.webp';
+import brain from '../../../content/projects/media/ng-brain/media/screenshot.webp';
+import skill from '../../../content/projects/media/simpleskill/media/screenshot1.webp';
+
+interface Props { layout: 'wall' | 'stack' }
+const { layout } = Astro.props;
+const columns = layout === 'wall'
+  ? [[lanterns, charged, brain, cards], [battle, terminal, fragment, skill], [root, menu, diagram, lanternsMenu]]
+  : [[lanterns, battle, terminal]];
+---
+
+<div class={`art-shots art-shots--${layout}`}>
+  {columns.map((shots, i) => (
+    <div class={`art-shots-col art-shots-col--${i}`}>
+      {(layout === 'wall' ? [0, 1] : [0]).map(() => (
+        <div class="art-shots-set">
+          {shots.map((shot) => (
+            <span class="art-shot"><Image src={shot} alt="" widths={[360, 640, 960]} sizes={layout === 'wall' ? '45vw' : '(max-width: 720px) 90vw, 300px'} width={960} height={600} fit="cover" position={layout === 'wall' ? 'top' : 'center'} format="webp" loading={layout === 'wall' ? 'eager' : 'lazy'} decoding="async" /></span>
+          ))}
+        </div>
+      ))}
+    </div>
+  ))}
+</div>

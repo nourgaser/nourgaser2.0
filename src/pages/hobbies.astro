@@ -13,14 +13,13 @@ const initialGamesState = parseGamesListState(Astro.url.searchParams, games);
 <MainLayout
   title="Hobbies"
   description={hobbiesPageContent.seoDescription}
-  ogImage={hobbiesPageContent.hero.image}
 >
   <main class="hobbies-page" data-ngx-section="hobbies" data-ngx-label="Hobbies" data-ngx-focusable="true" data-ngx-route="/hobbies">
     <PageHero
       kicker={hobbiesPageContent.hero.kicker}
       title={hobbiesPageContent.hero.title}
       description={hobbiesPageContent.hero.description}
-      image={hobbiesPageContent.hero.image}
+      art={hobbiesPageContent.hero.art}
       sectionId={hobbiesPageContent.hero.sectionId}
       sectionLabel={hobbiesPageContent.hero.sectionLabel}
     />

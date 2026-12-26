@@ -1,0 +1,86 @@
+---
+// The site's own decorative pictures, coloured by the theme (src/styles/art.css).
+// Behind a page heading, the blurred band covers the middle, so the main shapes
+// stand in the free space under it.
+import { bench, itemArt, type SiteArtName } from '../../data/site-art';
+import Tree from '../../assets/art/decision-tree.svg';
+import Bytes from './art/Bytes.astro';
+import Rings from './art/Rings.astro';
+import Scenes from './art/Scenes.astro';
+import Shots from './art/Shots.astro';
+import SwordRow from './art/SwordRow.astro';
+
+interface Props { name: SiteArtName }
+const { name } = Astro.props;
+const prize = itemArt('glinting-adamantite-blade');
+const row = name === 'resume' ? bench : undefined;
+const grid = ['resume', 'business', 'blog', 'aboutWho'].includes(name);
+---
+
+<div class:list={['site-art', `site-art--${name}`]} data-site-art aria-hidden="true">
+  <div class="art-world">
+    {grid && <i class="art-grid" />}
+
+    {(name === 'home' || name === 'about' || name === 'hobbies' || name === 'aboutHobbies') && <Scenes scene={name} />}
+
+    {name === 'youAreHere' && <div class="art-stage"><SwordRow /></div>}
+
+    {row && (
+      <>
+        <span class="art-dial"><Rings x={50} y={50} size={100} /></span>
+        <div class="art-bench">
+          {row.map(([item, height], i) => {
+            const { image, ink } = itemArt(item);
+            return (
+              <span class="art-item" style={`--h:${height};aspect-ratio:${image.width}/${image.height};--turn:0deg;--ink:url(${ink.src});--colour:url(${image.src})`}>
+                <span class={`art-drift art-drift--${i % 4}`}><span class="art-lift"><i class="art-glow" /><i class="art-ink" /><i class="art-colour" /></span></span>
+              </span>
+            );
+          })}
+        </div>
+      </>
+    )}
+
+    {name === 'business' && (
+      <div class="art-tree">
+        <Tree class="art-lines" />
+        <svg class="art-lines" viewBox="0 0 1560 308">
+          <g class="art-note"><text x="4" y="212">your move</text><text x="1456" y="118">best move</text></g>
+        </svg>
+        <span class="art-target" />
+        <span class="art-item" style={`aspect-ratio:${prize.image.width}/${prize.image.height};--turn:0deg;--ink:url(${prize.ink.src});--colour:url(${prize.image.src})`}>
+          <span class="art-drift art-drift--1"><span class="art-lift"><i class="art-glow" /><i class="art-ink" /><i class="art-colour" /></span></span>
+        </span>
+      </div>
+    )}
+
+    {name === 'blog' && <Bytes />}
+
+    {name === 'aboutWho' && (
+      <div class="art-stage">
+        <div class="art-box" style="--w:500;--h:620">
+          <svg class="art-lines art-page" viewBox="0 0 500 620">
+            <path class="art-sheet" d="M58 40H392L446 94V584H58Z" />
+            <path class="art-sheet" d="M392 40V94H446" />
+            <path class="art-scribble" d="M96 130q24-9 46 0t46 0 46 0 46 0 46 0M96 174q30-8 58 0t58 0 58 0 58 0 58 0M96 218q22-9 42 0t42 0 42 0" />
+            <text class="art-hand" x="96" y="292">Horoscopes work.</text>
+            <text class="art-cite" x="96" y="330">[citation needed]</text>
+            <path class="art-mark" d="M92 342q90 12 196-2" />
+            <path class="art-scribble" d="M96 388q28-8 54 0t54 0 54 0 54 0 54 0M96 432q24-9 46 0t46 0 46 0M96 476q30-8 58 0t58 0 58 0 58 0M96 520q22-9 42 0t42 0" />
+          </svg>
+        </div>
+      </div>
+    )}
+
+    {name === 'portfolio' && <Shots layout="wall" />}
+    {name === 'aboutProjects' && <Shots layout="stack" />}
+  </div>
+</div>
+
+<script>
+  // Nothing moves while it is off screen. Without JavaScript it just keeps going.
+  const watcher = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) target.toggleAttribute('data-art-still', !isIntersecting);
+  }, { rootMargin: '80px' });
+  document.querySelectorAll('[data-site-art]').forEach((art) => watcher.observe(art));
+</script>

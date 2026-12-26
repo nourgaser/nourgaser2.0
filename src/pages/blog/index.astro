@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import { Picture } from 'astro:assets';
 import MainLayout from '../../layouts/MainLayout.astro';
 import PageHero from '../../components/astro/PageHero.astro';
-import { heroImages } from '../../data/image-assets';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
@@ -15,7 +14,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
       kicker="Notes and histories"
       title="Blog"
       description="Reports and history from my projects."
-      image={heroImages.controlRoom}
+      art="blog"
       sectionId="blog-hero"
       sectionLabel="Blog Hero"
     />

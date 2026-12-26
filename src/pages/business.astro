@@ -11,13 +11,13 @@ import {
 import { businessPageContent } from '../data/pages/business';
 ---
 
-<MainLayout title="Business" description={businessPageContent.seoDescription} ogImage={businessPageContent.hero.image}>
+<MainLayout title="Business" description={businessPageContent.seoDescription}>
   <main class="business-page" data-ngx-section="business" data-ngx-label="Business" data-ngx-focusable="true" data-ngx-route="/business">
     <PageHero
       kicker={businessPageContent.hero.kicker}
       title={businessPageContent.hero.title}
       description={professionalSummary.headline}
-      image={businessPageContent.hero.image}
+      art={businessPageContent.hero.art}
       sectionId={businessPageContent.hero.sectionId}
       sectionLabel={businessPageContent.hero.sectionLabel}
       ctaHref={businessPageContent.hero.ctaHref}

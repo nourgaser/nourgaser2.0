@@ -8,7 +8,6 @@ import ProjectNav from '../../components/astro/ProjectNav.astro';
 import ThemeOffer from '../../themes/cmd/ThemeOffer.svelte';
 import PortfolioProjectEnhancer from '../../components/svelte/PortfolioProjectEnhancer.svelte';
 import { GAME_URL, GAME_LINK_PUBLIC, CONTACT_EMAIL, CONTACT_LINKEDIN } from '../../data/game-link';
-import { heroImages } from '../../data/image-assets';
 import { portfolioCategoryLabels, portfolioCategoryOrder } from '../../data/pages/portfolio';
 
 export async function getStaticPaths() {
@@ -21,6 +20,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const heroImage = project.data.heroImage ?? project.data.coverImage;
 const { Content } = await render(project);
 const isGame = project.id === 'cmd-hero-fights';
 const projectLinks = isGame && GAME_LINK_PUBLIC ? { ...project.data.links, live: GAME_URL } : project.data.links;
@@ -60,7 +60,7 @@ const navGroups = portfolioCategoryOrder
 <MainLayout
   title={project.data.title}
   description={project.data.description ?? project.data.summary}
-  ogImage={project.data.socialImage ?? project.data.coverImage ?? heroImages.space3}
+  ogImage={project.data.socialImage ?? project.data.coverImage}
   ogType="article"
 >
   <main class="project-page" data-project-page="true" data-ngx-section="portfolio-detail" data-ngx-label={project.data.title} data-ngx-focusable="true" data-ngx-route={`/portfolio/${project.id}`}>
@@ -68,7 +68,7 @@ const navGroups = portfolioCategoryOrder
       kicker={project.data.status}
       title={project.data.title}
       description={project.data.summary}
-      image={project.data.heroImage ?? project.data.coverImage ?? heroImages.space3}
+      image={heroImage}
       mobileImage={project.data.heroTall}
       sectionId="project-hero"
       sectionLabel="Project Hero"
